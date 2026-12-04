@@ -1,5 +1,5 @@
 check_id,clip_id,frame_or_track,label_or_item,qc_code,severity,result,checker,note
-QC-E-01,c05,track 0 (f00-f19),drivable (occ=20),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.06px; phủ sau xe bật occluded=1 (chờ EC-03 chốt quy tắc xe đỗ/chạy ở v1)"
+QC-E-01,c05,track 0 (f00-f19),drivable (occ=20),QCV-24,chinh,loi,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.06px nhưng bật occluded=1 ở 20/20 shape và phủ qua xe: sai R1+R2 guideline_v1 (EC-09, EC-10); B sửa occluded=0 và khoét vòng tránh xe"
 QC-E-02,c05,track 1 (f00-f19),road_curb (trái),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.06px, bám mép dải phân cách bên trái (occ=20)"
 QC-E-03,c05,track 2 (f00-f19),road_curb (phải),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.10px; bật occ=1 f00-f17 khi xe tải xanh/ô tô che, tắt occ=0 f18-f19"
 QC-E-04,c05,track 3 (f00-f11),"lane (dut, trang)",QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Đúng thuộc tính trang+dut, max_accel=0.20px, đóng outside=1 đúng lúc tại f12 trước giao lộ"
@@ -7,7 +7,7 @@ QC-E-05,c05,track 4 (f00-f11),"lane (dut, trang)",QCV-21..24,chinh,dat,E (Bùi T
 QC-E-06,c05,track 5 (f08-f17),crosswalk,QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Khớp vạch người đi bộ mờ trên mặt đường c05_f10 (max_accel=6.50px < 10px), đóng outside=1 tại f18"
 QC-E-07,c05,track 6 (f00-f19),traffic_sign (chi_dan),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Hộp 10x12..17x19px >= 8px, max_accel=0.17px, đúng nhóm biển chỉ dẫn bên phải đường"
 QC-E-08,c05,track 7 (f00-f19),traffic_sign (cam),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Hộp 15x16..26x27px >= 8px, max_accel=0.08px, đúng nhóm biển cấm bên phải"
-QC-E-09,c06,track 0 (f00-f19),drivable (occ=20),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.02px; phủ sau xe máy/tải bật occluded=1 (chờ EC-03 chốt quy tắc ở v1)"
+QC-E-09,c06,track 0 (f00-f19),drivable (occ=20),QCV-24,chinh,loi,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.02px nhưng bật occluded=1 ở 20/20 shape và phủ qua xe máy/tải: sai R1+R2 guideline_v1 (EC-09, EC-10); B sửa occluded=0 và khoét vòng tránh xe"
 QC-E-10,c06,track 1 (f00-f19),road_curb (trái),QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, max_accel=0.06px, occ=5 khi xe tải che bó vỉa trái"
 QC-E-11,c06,track 2 (f00-f19),"lane (dut, trang)",QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, đúng trang+dut, max_accel=0.25px, occ=6 khi xe đi qua"
 QC-E-12,c06,track 3 (f00-f19),"lane (dut, trang)",QCV-21..24,chinh,dat,E (Bùi Thảo Linh),"Liên tục 20f, đúng trang+dut, max_accel=0.02px, occ=12 khi xe máy che"
