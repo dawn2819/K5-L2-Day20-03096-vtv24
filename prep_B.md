@@ -1,6 +1,6 @@
 # Hồ sơ khởi động & tác nghiệp vai B (`prep_B.md`)
 
-- **Vai trò:** `B` — Nhóm `vtv24` (tiền tố ảnh/XML hiện dùng: `teamA`)
+- **Vai trò:** `B` — **Vũ Văn Đằng (`2A202603046`)** · Nhóm `vtv24` (tiền tố ảnh/XML hiện dùng: `teamA`)
   - **Round 1 (T0–T5):** **Annotator 2** — kiểm pre-label `c03` (T2, track `0..4`), gán độc lập `c01_ann2`, `c02_ann2` (overlap) rồi `c05`, `c06` (riêng của B) — tổng `80` frame Round 1.
   - **Round 2 (Task 6):** **Guideline owner** — kiểm `QCD-25..27` (`code/check_dataset.py`), đối chiếu `team-gold` (`code/iaa_video.py --gold`), rà `qc2_sheet.csv` (≥ 60 nhãn không trùng) và chốt memo 5 dòng trong [decision.md](decision.md).
   - **Task 7:** **Slide 5** (Quyết định + bài học) trong [present_template.md](present_template.md) / [present_template.html](present_template.html).
@@ -16,11 +16,12 @@
   - Phân bố `sources.csv`: `giao lộ có đèn: 2` (`c01, c03`), `vạch rõ: 3` (`c04, c05, c10`), `hẻm/vạch mờ: 2` (`c02, c08`), `nhiều biển: 3` (`c06, c07, c09`); overlap: `c01, c02`.
   - Cảnh báo duy nhất từ script: `only 1 unique source video(s) across 10 clips` (cùng video YouTube `-dmbiBVPVZg`, `CC BY` — đã báo A/E; ghi nhận hướng xử lý của coach khi chốt `decision.md`).
 - **Kiểm tra `c07` (*Bưởi, Hà Nội*) theo lưu ý của C:**
-  - Qua kiểm tra trực quan `frames/c07/teamA_c07_001.jpg`, `010.jpg`, `020.jpg`: xe buýt `MINH TÂN` (`51B-013.39`) che giữa đường, nhưng phía lề phải vẫn thấy `2` biển (`trạm xe buýt` và biển cảnh báo tam giác vàng khuất tán cây ở `f010–f020`). Giữ `c07` là `nhiều biển` thì nhóm có `3` clip; kể cả khi đổi phân loại `c07` thì nhóm vẫn còn `c06` và `c09` (`2` clip `nhiều biển`, đạt ngưỡng `>= 2`).
-- **Hiện trạng thư mục nộp & mẫu phiếu:**
-  - `cvat_export/v0/`: hiện có `5` XML (`teamA_c01_ann3.xml`, `teamA_c02_ann3.xml`, `teamA_c07.xml`, `teamA_c08.xml` của C; `teamA_c10_ann5.xml` của E). Chưa có XML của B (`teamA_c01_ann2.xml`, `teamA_c02_ann2.xml`, `teamA_c05_ann2.xml`, `teamA_c06_ann2.xml`).
-  - `qc2_sheet.csv`: mới có 1 hàng tiêu đề.
-  - `group.md`: hàng **B** hiện vẫn ghi `[Điền tên thật]` — B cần điền họ tên thật trước khi trình bày/nộp.
+  - Qua kiểm tra trực quan `frames/c07/teamA_c07_001.jpg`, `010.jpg`, `020.jpg`: xe buýt `MINH TÂN` che giữa đường, nhưng phía lề phải vẫn thấy `2` biển (`trạm xe buýt` và biển cảnh báo tam giác vàng khuất tán cây ở `f010–f020`). Giữ `c07` là `nhiều biển` thì nhóm có `3` clip; kể cả khi đổi phân loại `c07` thì nhóm vẫn còn `c06` và `c09` (`2` clip `nhiều biển`, đạt ngưỡng `>= 2`).
+- **Hiện trạng thư mục nộp & mẫu phiếu (trên nhánh `feat/role-b-annotations-v0`):**
+  - `cvat_export/v0/`: đã bổ sung đủ `4` XML Round 1 của B (`teamA_c01_ann2.xml`, `teamA_c02_ann2.xml`, `teamA_c05_ann2.xml`, `teamA_c06_ann2.xml`) bên cạnh `4` XML của C (`c01_ann3`, `c02_ann3`, `c07`, `c08` — bản thủ công mới đang ở `origin/feat/role-c-annotations-v0`) và `teamA_c10_ann5.xml` của E.
+  - `qc2_sheet.csv`: mới có 1 hàng tiêu đề (chờ T6).
+  - `group.md`: đã điền hàng **B** = `Vũ Văn Đằng (2A202603046)`.
+  - **T2 (`c03`):** Đã gửi kết quả kiểm `c03` cho E.
 
 ---
 
@@ -85,7 +86,7 @@ python code/check_tracks.py cvat_export/v0/teamA_c01_ann2.xml cvat_export/v0/tea
 
 *(Ảnh preview đối chiếu đã lưu tại `prelabel_out/tool_b/refined_preview_c01.jpg`, `c02.jpg`, `c03.jpg`, `c05.jpg`, `c06.jpg`.)*
 
-### T2 · Kiểm 5 track đầu của `c03` (ID gốc `0, 1, 2, 3, 4` — gửi E)
+### T2 · Kiểm 5 track đầu của `c03` (ID gốc `0, 1, 2, 3, 4` — **đã gửi E**)
 
 | ID gốc | Lớp | Frame trong XML gốc | Kết quả (`giữ / sửa / xoá`) | Chi tiết kiểm tra & thao tác của B |
 | ---: | --- | --- | --- | --- |
@@ -105,3 +106,28 @@ python code/check_tracks.py cvat_export/v0/teamA_c01_ann2.xml cvat_export/v0/tea
 | `c01_ann2` | `lane` (`#2`), `traffic_sign` (`#9`) | `f00..f19` | Bỏ sót hoàn toàn `lane` (`0` track); `#12` gán nhầm hộp đếm ngược `21` là biển | Vẽ bổ sung `lane` (`dut/trang`, `occluded=1` `f09..19`), xoá `#12` đếm ngược & banner nhiễu `#9` |
 | `c02_ann2` | `drivable` (`#0`), `lane` (`#1`) | `f00..f19` | Khoét chữ V quanh xe máy giữa đường & lấy vào hàng xe máy đỗ lề phải; thiếu `lane` | Phủ mượt qua xe máy đi thẳng, trừ vùng xe máy đỗ sát lề; vẽ thêm `lane` trắng đứt mờ |
 | `c02_ann2` | `road_curb` (`#2, #3`) | `f00..f19` | `tool` bám lệch lên vỉa hè / cắt đứt nhiều mảnh | Kéo 2 polyline mượt từ gần ra xa bám đúng mép rãnh bó vỉa (`occluded=1` khi bị xe che) |
+
+---
+
+### T4 & T5 · Đối chiếu `B–C` mới nhất & nháp gửi D / E
+
+*(Đối chiếu `cvat_export/v0/teamA_c01_ann2.xml`, `teamA_c02_ann2.xml` của B với bản thủ công mới `source="manual"` trên nhánh `origin/feat/role-c-annotations-v0` bằng `iaa_video.py --pair`.)*
+
+| Clip | Cặp | F1 tổng | Lệch vạch (px) | Kappa | ID switch | 3 điểm đồng thuận thấp nhất |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `c01` | `B–C_v0` | `0.291` | `11.13` | `0.596` | `1` | `drivable` (`F1=0.000`), `road_curb` (`F1=0.000`), `lane.type` (`kappa=0.000`, `lane F1=0.367`), `traffic_light` (`0.192`), `traffic_sign` (`0.455`, `group kappa=0.000`) |
+| `c02` | `B–C_v0` | `0.500` | `14.59` | — | `0` | `drivable` (`F1=0.000`), `lane` (`F1=0.000`), `road_curb` (`1.000`) |
+
+- **Nội dung gợi ý cho D điền cột `ann2_action` (`edge_cases.csv`):**
+  - `EC-01` (`c10`, đèn xa `3–5 px`): Không gán đèn/biển `< 8 px` theo ngưỡng mở track `QCV-24` trong `guideline_v0.md` Mục 2.3.
+  - `EC-02` (`c10`, vạch đứt ngắt quãng): Gộp thành 1 track `lane` (`type=dut`) liên tục dọc tuyến từ gần ra xa, bật `occluded=1` khi bị che ≤ 5 frame.
+  - `EC-03` (`c02`/`c10`, xe đỗ sát lề): `c02_ann2` loại dải xe máy đỗ cố định sát lề phải khỏi `drivable`, còn xe đang di chuyển che tạm thời thì kéo mượt qua (`occluded=1`).
+  - `EC-04` (`c01`/`c10`, biển không thuộc QCVN 41 / quay lưng): Chỉ gán biển QCVN 41 thấy mặt trước rõ và cao `>= 8 px`; bỏ banner/biển tên ngõ.
+  - `EC-05` (`c03 f00–f04`, `traffic_sign`): Đã thêm track `#21` (`cam`, `f00..f01`, `outside=1` tại `f02`).
+  - `EC-06` (`c03 f00–f19`, `lane`): Đã vẽ tay bổ sung track `#20` (`lien/vang`, `f00..f19`).
+  - `EC-07` (`c03`, `traffic_light` & `drivable`): Đã xoá hộp đếm ngược `#8` và kéo thẳng `drivable` `#0` phủ qua 3 xe máy (`occluded=1`).
+- **Nháp Form số 2 của B (chọn bất đồng `B–C` lớn nhất trên `c01`/`c02` để gửi E sau khi D kiểm `QCD-26`):**
+  - **Bằng chứng:** `c02` (Chùa Láng, `f00–f19`, `drivable`) & `c01` (`f00–f19`, `drivable` / `lane`). *(Ảnh cắt làm mờ biển số/mặt người cần D kiểm `QCD-26` trước khi gửi Form).*
+  - **Quy tắc v0 và bất đồng:** Mục 1 `guideline_v0.md` quy định không gán xe và *"giữ nguyên nhãn phần tử đường đó và bật cờ `occluded`"*, nhưng chưa nêu rõ trên hẻm 2 chiều không dải phân cách (`c02`) thì `drivable` khoanh **toàn mặt đường giữa 2 lề** (cách của B, `F1=0.000`) hay **chỉ khoanh nửa đường bên phải vạch tim** (cách của C), và có tính phần dưới xe đỗ sát lề hay không; đồng thời ở `c01`, B không khoét lỗ quanh xe ô tô (phủ qua + `occluded=1`) và gán vạch tim là `dut`, còn C khoét quanh xe và gán `lien`.
+  - **Quy tắc đề xuất:** Trên đường không có dải phân cách cứng giữa 2 chiều, `drivable` khoanh **toàn bộ mặt đường lưu thông được giữa hai `road_curb`** (loại trừ phần xe đỗ cố định thành hàng sát lề), **không khoét lỗ** quanh xe đang chạy/đứng chờ ngắn hạn mà kéo thẳng polygon qua và bật `occluded=1`. Kiểm lại bằng cách rà `20` frame trên CVAT không thấy vết khoét chữ V và đo lại `iaa_video.py` lớp `drivable`.
+  - **Ảnh hưởng:** Tối thiểu `2` track `drivable` ở clip chung (`c01`, `c02`) + các clip `c08`, `c10` ở vòng 2 nếu coach duyệt.
