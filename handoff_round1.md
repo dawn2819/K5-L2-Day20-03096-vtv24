@@ -36,7 +36,8 @@ Sửa xong thì export **CVAT for video 1.1**, đặt tên `vtv24_cNN_annN.xml` 
 |---|---|---|
 | 1 | Cập nhật `guideline_v1`: thêm R1, R2 vào mục lớp `drivable` và mục `occluded` | Có `guideline_v1.pdf` |
 | 2 | Ghi `changelog.md`: 2 dòng R1, R2. Cột nguồn ghi `review_D_round1.md` (nhóm không gửi form) | Mỗi dòng có lý do và bằng chứng (clip + số liệu) |
-| 3 | Thêm 2 ca vào `edge_cases.csv`: drivable-occluded (B 100%) và phạm vi drivable (C chỉ vẽ làn đang chạy, B–C F1 `drivable` = 0,000 trên c01) | Có `disagreement_type` = B (quy tắc chưa rõ) |
+| 3 | Lấy `edge_cases.csv` bản của D (nhánh `feat/role-d-annotations-v0`) thay cho bản trên nhánh E | Chỉ còn một bản trên `main` |
+| 5 | Tắt `occluded` ở 7/20 shape `drivable` trong `teamA_c10_ann5.xml` (theo R1, xem EC-09) | 0% shape `drivable` còn bật `occluded` |
 | 4 | `iaa_report.md`: ghi rõ A **bỏ qua** (chỉ có pre-label), v0 chỉ có cặp B–C; v1 đo lại B–C sau khi B, C sửa xong | Không còn ô "Chờ ann1" |
 
 ## A
