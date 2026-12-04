@@ -3,7 +3,7 @@
 - **Nhóm (`teamX`):** `vtv24` (tiền tố file hiện tại: `teamA`)
 - **Ngày:** 04/12/2026
 - **Phụ trách Round 1 (10:05–11:50):** E
-- **Bàn giao Round 2 (11:50–12:10):** B
+- **Bàn giao Round 2 (11:50–12:10):** B (Vũ Văn Đằng)
 
 > [!IMPORTANT]
 > Không sửa quy tắc bằng lời nói (`-5` điểm). Mọi thay đổi trong `guideline_v1.pdf` **bắt buộc** phải đi qua Google Form và ghi kèm mã `cr_id` (`CR-nhóm-số`) được coach `Approve`.
@@ -15,8 +15,10 @@
 - **File xuất:** [guideline_v0.pdf](guideline_v0.pdf) (1 trang A4, tổng hợp từ [guideline_v0.md](guideline_v0.md) và đóng góp 5 quy tắc video của vai A)
 - **5 lớp chính Road v2.0 đã chọn:** `drivable` (`10/10` clip), `lane` (`8/10` rõ + `2/10` mờ/che), `road_curb` (`10/10` clip), `traffic_light` (`3/10` giao lộ), `traffic_sign` (`7/10` clip); chuẩn thuộc tính tiếng Việt theo [cvat_labels.json](cvat_labels.json).
 - **Vùng loại trừ ban đầu:** Chữ ngày/giờ, tốc độ, GPS in trên hình; nắp capo, tay lái/gương; vết bẩn/phản chiếu kính; biển báo in trên thân xe buýt/tải; không gán xe máy, ô tô, xe buýt, người đi bộ, xe đạp (chỉ bật cờ `occluded`).
-- **Câu hỏi mở / ca đề xuất chờ xử lý ở Task 5:** Đã ghi nhận `7` ca vào [edge_cases.csv](edge_cases.csv) (`EC-01..04` từ `c10`, `EC-05..07` từ pre-label `c03`).
-- **Cảnh báo đồng bộ kỹ thuật:** Trên nhánh `origin/feat/role-a-prelabel-and-code` của A, pre-label dùng `configs/road_v2_video_labels.json` (thuộc tính tiếng Anh `red`/`dashed`/`white`) còn các XML đã export trong `cvat_export/v0/` dùng `cvat_labels.json` (`do`/`dut`/`trang`). Cần thống nhất 1 schema trước khi chạy `iaa_video` ở Task 4.
+- **Tiến độ sau T2 & gom T3:**
+  - Hoàn tất [prelabel_report.md](prelabel_report.md) với số đếm `c03` của B (`id=0..4`) và `prelabel_eval.py` (`accept=2 [13.3%], edit=3 [20.0%], delete=10 [66.7%], missed=4, ID switch=0`).
+  - Đã gom **`9/14` XML** trong `cvat_export/v0/` (B: `4` file; C bản `vietanhngx`: `4` file; E: `1` file). Đã đo cặp **`B–C`** ở [iaa_report.md](iaa_report.md) (`c01 F1=0.291`, `c02 F1=0.500`).
+- **Câu hỏi mở / ca đề xuất chờ xử lý ở Task 5:** Đã ghi nhận `8` ca vào [edge_cases.csv](edge_cases.csv) (`EC-01..08`), kèm nháp **Form #2** của B (`EC-03` / `c02` & `c01` `drivable`, đang chờ D kiểm làm mờ ảnh `QCD-26` và chờ A/C gửi thêm 2 form).
 
 ---
 

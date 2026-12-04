@@ -2,55 +2,65 @@
 
 - **Nhóm:** `vtv24` (`teamA`)
 - **Clip thử (Task 2 · 10:20–10:35):** `c03` (Hùng Vương, Hà Nội — `20` frame, `1280×720`, giao lộ có đèn)
-- **Phụ trách tổng hợp:** Vai E (nhận model & bản XML pre-label `prelabel_out/vtv24_c03_prelabel.xml` trên nhánh `origin/feat/role-a-prelabel-and-code` từ vai A — Đinh Hồng Hải; đang chờ bản sửa tay `c03` + bảng đếm của B [track 1–5] và D [track 6–10])
+- **Phụ trách tổng hợp:** Vai E (nhận model & `prelabel_out/vtv24_c03_prelabel.xml` từ vai A — Đinh Hồng Hải; nhận bản quy đổi `prelabel_out/teamA_c03_prelabel_cvat.xml`, bản sửa `prelabel_out/teamA_c03_edited_b.xml`, bảng kiểm 5 track đầu `id=0..4` và kết quả `prelabel_eval.py` từ vai B — Vũ Văn Đằng)
 
 ---
 
 ## 1. Model thực chạy & phạm vi áp dụng
 
-| Lớp nhãn (Road v2.0) | Model thực chạy (offline · RTX 2050) | Thời gian `c03` | Ghi chú kỹ thuật & sai khác schema |
+| Lớp nhãn (Road v2.0) | Model thực chạy (offline · RTX 2050) | Thời gian `c03` | Ghi chú kỹ thuật & quy đổi schema |
 | --- | --- | --- | --- |
-| `traffic_light` | `yolo26s.pt` (+ HSV color smoothing) | gộp `12.95s` | Chỉ phát hiện theo COCO; có gộp nhầm đồng hồ đếm ngược (`track #8`). |
-| `traffic_sign`, `lane` | `yoloe-26s-seg.pt` | gộp `12.95s` | Trên `c03`, `lane` ra **0 track**; `traffic_sign` ra 3 track (`group` dạng tiếng Anh `information`/`other`). |
-| `drivable`, `road_curb` | `sam2.1_b.pt` | gộp `12.95s` | `drivable` tự khoét lõm quanh 3 xe máy đứng chờ đèn đỏ; `road_curb` mới bắt 1 đoạn `f12..f19`. |
+| `traffic_light` | `yolo26s.pt` (+ HSV color smoothing) | gộp `12.95s` | Chỉ phát hiện theo COCO; có gộp nhầm đồng hồ đếm ngược (`track #8`) và sinh nhiều box rời. |
+| `traffic_sign`, `lane` | `yoloe-26s-seg.pt` | gộp `12.95s` | Trên `c03`, `lane` ra **0 track**; `traffic_sign` ra 3 track (`id=15, 17, 19`). |
+| `drivable`, `road_curb` | `sam2.1_b.pt` | gộp `12.95s` | `drivable` tự khoét lõm quanh 3 xe máy đứng chờ đèn đỏ; `road_curb` chỉ bắt `f12..f19` bám lệch. |
 
-> **Lưu ý đồng bộ schema trước khi chạy `prelabel_eval.py` / `iaa_video.py`:** `vtv24_c03_prelabel.xml` đang xuất thuộc tính tiếng Anh theo `configs/road_v2_video_labels.json` (`color=red`, `group=information`), trong khi các task trên CVAT local (`cvat_labels.json`) dùng giá trị tiếng Việt (`do`, `chi_dan`, `dut`, `trang`). Cần quy đổi hoặc thống nhất 1 bảng nhãn trước khi chấm tự động.
+> **Quy đổi schema:** B đã dùng [code/convert_prelabel_cvat.py](code/convert_prelabel_cvat.py) chuyển `vtv24_c03_prelabel.xml` sang [teamA_c03_prelabel_cvat.xml](prelabel_out/teamA_c03_prelabel_cvat.xml) khớp hoàn toàn với [cvat_labels.json](cvat_labels.json) (`red → do`, `information → chi_dan`, `other → phu`) và sắp tăng dần `id=0..19` để đối chiếu.
 
 ---
 
-## 2. Kiểm kê `15` track máy sinh ra trên `c03` & kết quả kiểm tra (`B`, `C`, `D`)
+## 2. Kết quả kiểm tra trên clip thử `c03` (`15` track gốc)
 
-*(Nguồn: `prelabel_out/vtv24_c03_prelabel.xml` trên nhánh `origin/feat/role-a-prelabel-and-code`)*
+### 2.1. Kiểm tra tay 5 track đầu (`id = 0..4`) do B thực hiện ([prep_B.md](prep_B.md))
 
-- **Tổng số track máy sinh trên `c03`:** **`15` track** (`1` `drivable`, `1` `road_curb`, `10` `traffic_light`, `3` `traffic_sign`, `0` `lane`).
-- **Danh sách track máy cụ thể:**
-  - `drivable`: `id=0` (`f00..f19`)
-  - `road_curb`: `id=1` (`f12..f19`)
-  - `traffic_light`: `id=2, 3` (`f00..f19`), `id=4` (`f00..f08`), `id=5` (`f00..f05`), `id=6` (`f01..f09`), `id=7, 8` (`f04..f19`), `id=10, 11` (`f09..f15`), `id=13` (`f15..f18`)
-  - `traffic_sign`: `id=15` (`f00..f07`), `id=17` (`f05..f19`), `id=19` (`f07..f19`)
-- **Mẫu số track máy đã kiểm (giữ + sửa + xoá):** `[Chờ B đếm track 1–5 và D đếm track 6–10 sau khi nhập & sửa c03]`
-- **Số lần ID switch trước khi sửa (C đếm qua 20 frame):** `[Chờ C đếm trên CVAT / chạy code/prelabel_eval.py khi có bản c03 đã sửa]`
+| ID gốc | Lớp | Frame trong XML gốc | Kết quả (`giữ / sửa / xoá`) | Chi tiết kiểm tra & thao tác của B |
+| ---: | --- | --- | --- | --- |
+| `0` | `drivable` | `f00..f19` (`6` kf) | **Sửa** | SAM2 khoét lõm quanh 3 xe máy đứng chờ đèn đỏ (`f08..f19`); kéo thẳng cạnh trên phủ qua xe máy (`occluded=1`). |
+| `1` | `road_curb` | `f12..f19` (`3` kf) | **Sửa** | Thiếu hẳn `f00..f11` và đoạn `f12..f19` bám lệch theo bánh xe máy; vẽ lại đủ `f00..f19` bám mép bó vỉa phải. |
+| `2` | `traffic_light` | `f00..f19` (`6` kf, `do`) | **Giữ** | Box khớp sát cụm đèn đỏ xa bên trái xuyên suốt `f00..f19`, màu `do` ổn định (`IoU=0.964` → `accept`). |
+| `3` | `traffic_light` | `f00..f19` (`6` kf, `do`) | **Giữ / sửa nhẹ** | Theo sát cụm đèn đỏ trên cao bên phải `f00..f19`, không đổi ID (`IoU=0.863` sau chỉnh viền keyframe). |
+| `4` | `traffic_light` | `f00..f09` (`7` kf, `do`) | **Sửa** | Đèn cột phải còn rõ tới `f15` (`outside=1` tại `f16`) nhưng bị đóng sớm ở `f09` và dính accel `12.1px` tại `f05`; nối thông `f00..f15`. |
 
-| Hạng mục | Số track | Tỉ lệ trên mẫu số đã kiểm (`N = ...`) | Ghi chú thực tế từ bản gốc |
-| --- | --- | --- | --- |
-| **Giữ (`accept`)** | `[Chờ B/D]` | `[ ]%` | Đúng hoàn toàn hình học & thuộc tính |
-| **Sửa (`edit`)** | `[Chờ B/D]` | `[ ]%` | Vd: `id=0` (`drivable` khoét lỗ quanh xe máy), `id=1` (`road_curb` thiếu `f00..f11`) |
-| **Xoá (`delete`)** | `[Chờ B/D]` | `[ ]%` | Vd: `id=8` (đồng hồ đếm ngược bị nhận nhầm là `traffic_light`) / các cụm đèn đứt đoạn |
-| **Bỏ sót (`missed`)** | `[Chờ B/D]` | *(tính riêng — track người vẽ thêm)* | Model không bắt được `lane` (`0` track) và biển báo Việt Nam bên phải (`f00–f04`) |
+- **Tổng kết phần B kiểm tay (`id=0..4`):** Kiểm `5` track máy: **giữ `2`** (`#2`, `#3` — hoặc `1` giữ `#2`, `4` sửa nếu tính chỉnh viền `#3`), **sửa `3`** (`#0`, `#1`, `#4`), **xoá `0`**; vẽ thêm `2` track bị bỏ sót (`#20` `lane` `lien/vang` từ `f00`, `#21` `traffic_sign` `cam` `f00..f01`, `outside=1` tại `f02`).
+- **Phần kiểm tay 5 track sau (`id=5, 6, 7, 8, 10`) của D:** *(Đang chờ ghi chú định tính riêng từ D; toàn bộ `15` track gốc đã được đo tự động bằng `prelabel_eval.py` ở mục 2.2).*
+
+### 2.2. Đo tự động toàn bộ `15` track gốc bằng `prelabel_eval.py` (`teamA_c03_prelabel_cvat.xml` → `teamA_c03_edited_b.xml`)
+
+- **Mẫu số track máy (`n_pre_tracks`):** **`15`** track (`1` `drivable`, `1` `road_curb`, `10` `traffic_light`, `3` `traffic_sign`, `0` `lane`)
+- **Số track sau sửa (`n_edited_tracks`):** **`9`** track
+- **Số lần ID switch trước khi sửa (`raw_id_switches`):** **`0`** lần
+
+| Hạng mục | Số track | Tỉ lệ trên mẫu số máy (`N = 15`) | Chi tiết các track ID |
+| --- | ---: | ---: | --- |
+| **Giữ (`accept`)** | **`2`** | **`13.3%`** | `id=2` (`traffic_light`, score `0.964`), `id=19` (`traffic_sign`, score `0.927`) |
+| **Sửa (`edit`)** | **`3`** | **`20.0%`** | `id=0` (`drivable`, `0.885`), `id=17` (`traffic_sign`, `0.876`), `id=3` (`traffic_light`, `0.863`) |
+| **Xoá (`delete`)** | **`10`** | **`66.7%`** | `id=1` (`road_curb` đoạn ngắn lệch), `id=4, 5, 6, 7, 8, 10, 11, 13` (`traffic_light` mảnh rời/đếm ngược `#8`), `id=15` (`traffic_sign` sai) |
+| **Bỏ sót (`missed`)** | **`4`** | **`44.4%`** *(trên `9` track sau sửa)* | `#1` (`road_curb` đủ `f00..19`), `#4` (`traffic_light` `f00..15`), `#20` (`lane` vàng kép `f00..19`), `#21` (`traffic_sign` cấm rẽ trái `f00..01`) |
+
+> **Giải thích chênh lệch giữa đếm tay của B và `prelabel_eval.py`:** Khi kiểm tay `id=0..4`, B xếp `#1` (`road_curb`) và `#4` (`traffic_light`) vào nhóm **Sửa** vì chỉnh/nối dài trực tiếp trên ID cũ; khi chạy `prelabel_eval.py`, do bản gốc `#1` thiếu 12 frame đầu (`f00..f11`) và `#4` thiếu 6 frame cuối (`f10..f15`) nên dưới ngưỡng trùng lặp tự động và bị tách thành cặp `delete + missed`.
 
 ---
 
 ## 3. Ba dẫn chứng model bỏ sót / sai tiêu biểu trên `c03` (đã ghi vào `edge_cases.csv`)
 
-1. **Vị trí 1 (`c03`, `f00–f04`, lớp `traffic_sign` — `EC-05`):** Biển **cấm rẽ trái** nền trắng viền đỏ bên phải giao lộ không được `yolo26s` (COCO) và `yoloe-26s-seg` phát hiện ổn định (`0` track đúng cho biển này).
-2. **Vị trí 2 (`c03`, `f00–f19`, lớp `lane` — `EC-06`):** **Vạch vàng tim đường** (vạch vàng kép dưới bóng cây đường Hùng Vương) bị bỏ sót hoàn toàn (`0` track `lane` trong toàn bộ `vtv24_c03_prelabel.xml`) do tương phản thấp dưới bóng râm.
-3. **Vị trí 3 (`c03`, `f04–f19` & `f00–f19`, lớp `traffic_light` & `drivable` — `EC-07`):** `yolo26s` nhận nhầm **đồng hồ đếm ngược (`track #8`)** thành một `traffic_light` riêng (cần `delete`), đồng thời `sam2.1_b` **khoét lõm vùng `drivable` (`track #0`)** quanh 3 xe máy đứng chờ đèn đỏ (cần kéo thẳng phủ lại mặt đường và bật `occluded`).
+1. **Vị trí 1 (`c03`, `f00–f04`, lớp `traffic_sign` — `EC-05`):** Biển **cấm rẽ trái** nền trắng viền đỏ bên phải giao lộ Hùng Vương không được `yolo26s` (COCO) và `yoloe-26s-seg` phát hiện ổn định (B đã vẽ bù track `#21` `f00..f01`, `outside=1` tại `f02`).
+2. **Vị trí 2 (`c03`, `f00–f19`, lớp `lane` — `EC-06`):** **Vạch vàng kép tim đường** dưới bóng cây đường Hùng Vương bị bỏ sót hoàn toàn (`0` track `lane` trong toàn bộ `15` track máy) do tương phản thấp dưới bóng râm (B đã vẽ tay bù track `#20` `lien/vang`).
+3. **Vị trí 3 (`c03`, `f04–f19` & `f00–f19`, `traffic_light` & `drivable` — `EC-07`):** `yolo26s` nhận nhầm **đồng hồ đếm ngược (`track #8`)** thành một `traffic_light` riêng (`delete`), đồng thời `sam2.1_b` **khoét lõm vùng `drivable` (`track #0`)** quanh 3 xe máy đứng chờ đèn đỏ (cần kéo thẳng phủ lại mặt đường và bật `occluded=1`).
 
 ---
 
 ## 4. Quyết định chốt dùng pre-label cho Round 1 (thông báo cho A, B, C, D)
 
-- **Chốt dùng pre-label làm khung khởi đầu cho:** `drivable` (`sam2.1_b`), `road_curb` (`sam2.1_b`), và `traffic_light` (`yolo26s`, bắt buộc kiểm màu & xoá hộp đếm ngược). **Gán tay bổ sung trực tiếp ở keyframe + nội suy CVAT cho:** `lane` (máy bỏ sót `100%` trên `c03`) và biển báo Việt Nam (`traffic_sign`).
-- **Lý do (2 dòng dựa trên dữ liệu kiểm tra thực tế trên `c03`):**
-  1. Model trên `c03` tạo được `15` track nhưng **bỏ sót toàn bộ `lane` (`0` track)** và bỏ sót biển cấm Việt Nam (`c03 f00–f04`), nên không thể giữ nguyên pre-label cho 2 lớp này.
-  2. Lớp `drivable` và `traffic_light` dùng được để tiết kiệm thời gian vẽ khung/vùng ban đầu, nhưng bắt buộc sửa thủ công phần `sam2.1_b` khoét lỗ quanh xe máy (`track #0`), nối lại `road_curb` (`track #1`), xoá hộp đếm ngược (`track #8`) và ghi lại `≥ 2` chỗ đã sửa trên mỗi clip.
+- **Chốt dùng pre-label làm khung khởi đầu cho:** `drivable` (`sam2.1_b`), `road_curb` (`sam2.1_b`) và `traffic_light` (`yolo26s`, bắt buộc kiểm màu & xoá hộp đếm ngược/rác). **Gán tay bổ sung trực tiếp ở keyframe + nội suy CVAT cho:** `lane` (`0` track từ máy) và biển báo Việt Nam (`traffic_sign`).
+- **Lý do (2 dòng dựa trên số liệu đo thực tế trên `c03`):**
+  1. Trên mẫu số `15` track máy của `c03`, tỉ lệ giữ nguyên chỉ đạt **`13.3%` (`2/15`)**, sửa **`20.0%` (`3/15`)**, phải xoá tới **`66.7%` (`10/15`)** (chủ yếu hộp đèn rời và đồng hồ đếm ngược `#8`) với `0` ID switch và bỏ sót `100%` lớp `lane`.
+  2. Giữ lại pre-label ở `drivable`, `traffic_light` giúp dựng khung nhanh (~`13s`/clip), nhưng người gán bắt buộc sửa thủ công vùng khoét quanh xe máy (`#0`), nối dài `road_curb` (`#1`), vẽ mới `lane`/`traffic_sign` Việt Nam và ghi nhận tối thiểu `2` chỗ đã sửa trên mỗi clip.
