@@ -4,7 +4,7 @@
   - Round 1: **Annotator 3** — tự tạo và gán `c01_ann3`, `c02_ann3` (overlap), sau đó `c07`, `c08` (riêng của C) — tổng `80` frame. *(Tuỳ chọn mở thêm `c03` để kiểm bản pre-label ở Task 2).*
   - Round 2 (Task 6): sửa `ann3` theo `guideline_v1.pdf` + gom `qc2_sheet.csv` cho B.
   - Task 7: **Slide 4** (Edge case & form).
-- **Đối chiếu:** [Plan_C.md](Plan_C.md) · [Lab_Day_20.html](Lab_Day_20.html) · [phan_cong.md](phan_cong.md) · [group.md](group.md)
+- **Đối chiếu:** [Plan_C.md](Plan_C.md) · [Lab_Day_20.html](../../../Lab_Day_20.html) · [phan_cong.md](phan_cong.md) · [group.md](group.md)
 
 ---
 
@@ -12,7 +12,7 @@
 
 - **CVAT local:** Docker đang chạy `cvat/server:v2.83.0` + `cvat/ui:v2.83.0-vf3d` tại `http://localhost:8080`, `manage.py health_check` toàn bộ backend báo `working`, `cvat_sdk 2.83.0` đã cài sẵn.
 - **Dữ liệu (`Day20_data_frames.zip` → `frames/` & `sources.csv`):**
-  - Đã giải nén [sources.csv](sources.csv) và `frames/c01`–`frames/c10`, tạo [contact_sheet.jpg](contact_sheet.jpg) bằng [code/make_contact_sheet.py](code/make_contact_sheet.py) và chạy [code/check_dataset.py](code/check_dataset.py).
+  - Đã giải nén [sources.csv](../../sources.csv) và `frames/c01`–`frames/c10`, tạo [contact_sheet.jpg](../../contact_sheet.jpg) bằng [code/make_contact_sheet.py](../../code/make_contact_sheet.py) và chạy [code/check_dataset.py](../../code/check_dataset.py).
   - **Quy cách ảnh (`QCD-27`):** `10/10` clip đủ `20` JPG `001`–`020`, `1280×720` quay ngang, `200/200` mã băm SHA-256 duy nhất, không dính chữ giờ/tốc độ/GPS hay nắp capo.
   - **Nguồn Creative Commons (`QCD-25`):** Cả 10 dòng trỏ tới https://www.youtube.com/watch?v=-dmbiBVPVZg (*Vietnam Silent Routes*, đăng `2024-12-05`, xác nhận trực tiếp có `Creative Commons Attribution license (reuse allowed)`).
   - **4 loại cảnh & overlap:** Đủ `giao lộ có đèn` (`c01`, `c03`), `vạch rõ` (`c04`, `c05`, `c10`), `hẻm/vạch mờ` (`c02`, `c08`), `nhiều biển` (`c06`, `c07`, `c09`); overlap là `c01`, `c02`.
@@ -33,8 +33,8 @@
 
 ## 2. Phần việc CVAT local của C (ai làm phần nấy)
 
-- **Script tự động tạo & xuất XML:** [code/setup_cvat_c.py](code/setup_cvat_c.py)
-- **Schema nhãn Road v2.0 (dùng cho Project hoặc dán vào Raw labels trong UI):** [code/road_v2_labels.json](code/road_v2_labels.json)
+- **Script tự động tạo & xuất XML:** [code/cvat_setup/setup_cvat_c.py](../../code/cvat_setup/setup_cvat_c.py)
+- **Schema nhãn Road v2.0 (dùng cho Project hoặc dán vào Raw labels trong UI):** [code/cvat_setup/road_v2_labels.json](../../code/cvat_setup/road_v2_labels.json)
   - Gồm 9 lớp Road v2.0 (`lane`, `drivable`, `traffic_light` có thuộc tính `color` bật `mutable=true`, `traffic_sign` có `group`, `road_curb`, `crosswalk`, `stop_line`, `road_arrow`, `road_text`). Nếu nhóm chọn 4–5 lớp chính ở Task 1, chỉ dùng đúng các lớp đã chốt trong `guideline_v0.pdf`.
 
 | STT | Tên Task trên CVAT local | Nguồn ảnh (`20` JPG) | Vai trò trong buổi | Trạng thái |
@@ -49,13 +49,13 @@
 
 ```powershell
 # 1. Kiểm tra thử schema & đủ 80 ảnh (không cần đăng nhập)
-python code/setup_cvat_c.py --dry-run --team teamA
+python code/cvat_setup/setup_cvat_c.py --dry-run --team teamA
 
 # 2. Tạo Project + 4 task của C trên http://localhost:8080 (hỏi username/password trực tiếp trong terminal)
-python code/setup_cvat_c.py --team teamA --username <cvat_username>
+python code/cvat_setup/setup_cvat_c.py --team teamA --username <cvat_username>
 
 # (Tuỳ chọn: thêm --include-c03 nếu muốn tạo thêm task c03 để soi pre-label Task 2)
 # (Sau khi gán xong Round 1 / Round 2, export tự động CVAT for video 1.1 XML:)
-python code/setup_cvat_c.py --team teamA --username <cvat_username> --export v0
-python code/setup_cvat_c.py --team teamA --username <cvat_username> --export v1
+python code/cvat_setup/setup_cvat_c.py --team teamA --username <cvat_username> --export v0
+python code/cvat_setup/setup_cvat_c.py --team teamA --username <cvat_username> --export v1
 ```

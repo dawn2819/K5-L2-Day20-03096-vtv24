@@ -91,7 +91,7 @@ def resolve_task(existing: dict[str, object], spec: TaskSpec, team: str):
 def resolve_prelabel_xml(root: Path, team: str, clip_id: str) -> Path | None:
     """Locate cvat_labels.json-compatible pre-label XML for a clip if available."""
     for prefix in (team, "teamA"):
-        p = root / "prelabel_out" / f"{prefix}_{clip_id}_prelabel_cvat.xml"
+        p = root / "cvat_export" / "prelabel" / f"{prefix}_{clip_id}_prelabel_cvat.xml"
         if p.is_file():
             return p
     return None
@@ -149,15 +149,15 @@ VN_TO_EN_ATTRS: dict[tuple[str, str], dict[str, str]] = {
 def resolve_dir_xml(
     root: Path, import_dir: Path, spec: TaskSpec, team: str, c03_mode: str
 ) -> Path | None:
-    """Locate XML in import_dir (and prelabel_out/ fallback for c03)."""
+    """Locate XML in import_dir (and cvat_export/prelabel/ fallback for c03)."""
     candidates = [
         import_dir / f"{spec.export_template.format(team=team)}.xml",
         import_dir / f"{spec.task_template.format(team=team)}.xml",
     ]
     if spec.clip_id == "c03":
         if c03_mode == "edited":
-            candidates.append(root / "prelabel_out" / f"{team}_c03_edited_b.xml")
-            candidates.append(root / "prelabel_out" / "teamA_c03_edited_b.xml")
+            candidates.append(root / "cvat_export" / "prelabel" / f"{team}_c03_edited_b.xml")
+            candidates.append(root / "cvat_export" / "prelabel" / "teamA_c03_edited_b.xml")
         elif c03_mode == "prelabel":
             p = resolve_prelabel_xml(root, team, "c03")
             if p:
@@ -232,7 +232,7 @@ def import_xmls(
             else resolve_prelabel_xml(root, team, spec.clip_id)
         )
         if xml_path is None:
-            src_desc = str(import_dir) if import_dir else "prelabel_out/"
+            src_desc = str(import_dir) if import_dir else "cvat_export/prelabel/"
             print(f"[INFO] No XML found for {spec.clip_id} in {src_desc}; skipping")
             continue
         ann = task.get_annotations()
@@ -312,7 +312,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     labels_path = Path(args.labels_json) if args.labels_json else root / "cvat_labels.json"
     project_name = args.project or f"Day 20 - Road/SVM ({args.team})"
 

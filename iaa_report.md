@@ -7,7 +7,7 @@
 - **Phương pháp đo:** Chạy `iaa_video.py` (từ nhánh `origin/feat/role-a-prelabel-and-code` của A) trên đủ 20 frame × 2 clip.
 
 > [!IMPORTANT]
-> **A bị bỏ qua ở Round 1** (quyết định của Reviewer D trong [review_D_round1.md](review_D_round1.md)): nhánh của A chỉ có file **pre-label** `c01–c04`, không có bản gán tay `ann1`. Vì vậy **`v0` chỉ có 1 cặp `B–C`**, không có `A–B`, `A–C`. **`v1` đo lại `B–C`** sau khi B và C sửa xong theo [guideline_v1.pdf](guideline_v1.pdf) (`R1`, `R2`).
+> **A bị bỏ qua ở Round 1** (quyết định của Reviewer D trong [review_D_round1.md](docs/review/review_D_round1.md)): nhánh của A chỉ có file **pre-label** `c01–c04`, không có bản gán tay `ann1`. Vì vậy **`v0` chỉ có 1 cặp `B–C`**, không có `A–B`, `A–C`. **`v1` đo lại `B–C`** sau khi B và C sửa xong theo [guideline_v1.pdf](guideline_v1.pdf) (`R1`, `R2`).
 
 ---
 
@@ -18,7 +18,7 @@
   - `C` (**bản của `vietanhngx`**, `origin/feat/role-c-annotations-v0` `98f4ef0`): `teamA_c01_ann3.xml`, `teamA_c02_ann3.xml`, `teamA_c07.xml`, `teamA_c08.xml`
   - `D` (`origin/feat/role-d-annotations-v0` `b856519`): `vtv24_c09_annD.xml`
   - `E`: `vtv24_c10_ann5.xml` *(đổi tên từ `teamA_c10_ann5.xml` theo `QCD-27`)*
-- **Không có bản gán tay (A bỏ qua):** `c01_ann1`, `c02_ann1`, `c03`, `c04`. `c03` chỉ có bản B sửa pre-label ở Task 2 (`prelabel_out/teamA_c03_edited_b.xml`); **`c04` chưa có nhãn người gán nào** (chỉ `prelabel_out/vtv24_c04_prelabel.xml`).
+- **Không có bản gán tay (A bỏ qua):** `c01_ann1`, `c02_ann1`, `c03`, `c04`. `c03` chỉ có bản B sửa pre-label ở Task 2 (`cvat_export/prelabel/teamA_c03_edited_b.xml`); **`c04` chưa có nhãn người gán nào** (chỉ `cvat_export/prelabel/vtv24_c04_prelabel.xml`).
 - **Tên file chưa đúng `QCD-27` (`vtv24_cNN_annN.xml`):** `8` file của B, C còn tiền tố `teamA_` (C thiếu cả `_ann3` ở `c07`, `c08`); file của D dùng `annD` thay vì số (`ann4`).
 - **Kết quả `python code/check_tracks.py` (cảnh báo `QCV-23`, nhảy > 10 px):**
   - **0 cảnh báo:** 4 file của B và `teamA_c02_ann3.xml` của C.
@@ -55,7 +55,7 @@
 
 ## Phần 2 · Đồng thuận `v1` và so sánh `v0 → v1` (Task 6 · A phụ trách đo)
 
-*(Đo lại **cặp `B–C`** trên cùng `c01`, `c02`, cùng chỉ số, sau khi **B sửa `ann2`** và **C sửa `ann3`** theo `guideline_v1.pdf` — phân công theo [handoff_round1.md](handoff_round1.md). Cặp có A không đo vì A không có `ann1`.)*
+*(Đo lại **cặp `B–C`** trên cùng `c01`, `c02`, cùng chỉ số, sau khi **B sửa `ann2`** và **C sửa `ann3`** theo `guideline_v1.pdf` — phân công theo [handoff_round1.md](docs/review/handoff_round1.md). Cặp có A không đo vì A không có `ann1`.)*
 
 | Clip | Cặp | F1 `v0 → v1` | Lệch vạch px `v0 → v1` | Kappa `v0 → v1` | ID switch `v0 → v1` | Flicker `v0 → v1` |
 | --- | --- | --- | --- | --- | --- | --- |

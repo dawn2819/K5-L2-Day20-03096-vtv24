@@ -213,7 +213,7 @@ def login_client(client, identifier: str, password: str) -> None:
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     labels_path = Path(args.labels_json) if args.labels_json else root / "cvat_labels.json"
     project_name = args.project or f"Day 20 - Road/SVM ({args.team})"
 

@@ -11,7 +11,7 @@ Rủi ro còn lại: (1) bản sửa của B (c03, c05, c06) do Reviewer D xác 
 ## Diễn biến
 
 1. **Kiểm mẫu lần 1 (bản v1 trong repo):** 67 dòng của E, D, B; bỏ 7 dòng trùng còn N = 60. Có 13 lỗi chính (21,67%) và 7 lỗi nhẹ, vượt ngưỡng 5% nên quyết định **Rework**.
-2. **Rework:** B, C, E sửa theo `handoff_round1.md` và guideline v1. D sửa c09 (làm mượt `road_curb` và `lane`, kết thúc `road_arrow` ở f18).
+2. **Rework:** B, C, E sửa theo `docs/review/handoff_round1.md` và guideline v1. D sửa c09 (làm mượt `road_curb` và `lane`, kết thúc `road_arrow` ở f18).
 3. **Kiểm lại sau Rework:** từng dòng lỗi trong `qc2_sheet.csv` được chấm lại. Cột `note` ghi cách kiểm và lỗi gốc. Chạy `python code/qc2_summary.py` cho N = 60, lỗi nặng 0, lỗi chính 0%, lỗi nhẹ 0, nên quyết định **Release**.
 
 | Nhóm dòng | Số dòng | Cách kiểm lại |

@@ -2,7 +2,7 @@
 
 - **Nhóm:** `vtv24` (`teamA`)
 - **Clip thử (Task 2 · 10:20–10:35):** `c03` (Hùng Vương, Hà Nội — `20` frame, `1280×720`, giao lộ có đèn)
-- **Phụ trách tổng hợp:** Vai E — Bùi Thảo Linh (`2A202603093`) (nhận model & `prelabel_out/vtv24_c03_prelabel.xml` từ vai A — Đinh Hồng Hải; nhận bản quy đổi `prelabel_out/teamA_c03_prelabel_cvat.xml`, bản sửa `prelabel_out/teamA_c03_edited_b.xml`, bảng kiểm 5 track đầu `id=0..4` và kết quả `prelabel_eval.py` từ vai B — Vũ Văn Đằng)
+- **Phụ trách tổng hợp:** Vai E — Bùi Thảo Linh (`2A202603093`) (nhận model & `cvat_export/prelabel/vtv24_c03_prelabel.xml` từ vai A — Đinh Hồng Hải; nhận bản quy đổi `cvat_export/prelabel/teamA_c03_prelabel_cvat.xml`, bản sửa `cvat_export/prelabel/teamA_c03_edited_b.xml`, bảng kiểm 5 track đầu `id=0..4` và kết quả `prelabel_eval.py` từ vai B — Vũ Văn Đằng)
 
 ---
 
@@ -14,13 +14,13 @@
 | `traffic_sign`, `lane` | `yoloe-26s-seg.pt` | gộp `12.95s` | Trên `c03`, `lane` ra **0 track**; `traffic_sign` ra 3 track (`id=15, 17, 19`). |
 | `drivable`, `road_curb` | `sam2.1_b.pt` | gộp `12.95s` | `drivable` tự khoét lõm quanh 3 xe máy đứng chờ đèn đỏ; `road_curb` chỉ bắt `f12..f19` bám lệch. |
 
-> **Quy đổi schema:** B đã dùng [code/convert_prelabel_cvat.py](code/convert_prelabel_cvat.py) chuyển `vtv24_c03_prelabel.xml` sang [teamA_c03_prelabel_cvat.xml](prelabel_out/teamA_c03_prelabel_cvat.xml) khớp hoàn toàn với [cvat_labels.json](cvat_labels.json) (`red → do`, `information → chi_dan`, `other → phu`) và sắp tăng dần `id=0..19` để đối chiếu.
+> **Quy đổi schema:** B đã dùng [code/prelabel/convert_prelabel_cvat.py](code/prelabel/convert_prelabel_cvat.py) chuyển `vtv24_c03_prelabel.xml` sang [teamA_c03_prelabel_cvat.xml](cvat_export/prelabel/teamA_c03_prelabel_cvat.xml) khớp hoàn toàn với [cvat_labels.json](cvat_labels.json) (`red → do`, `information → chi_dan`, `other → phu`) và sắp tăng dần `id=0..19` để đối chiếu.
 
 ---
 
 ## 2. Kết quả kiểm tra trên clip thử `c03` (`15` track gốc)
 
-### 2.1. Kiểm tra tay 5 track đầu (`id = 0..4`) do B thực hiện ([prep_B.md](prep_B.md))
+### 2.1. Kiểm tra tay 5 track đầu (`id = 0..4`) do B thực hiện ([prep_B.md](docs/planning/prep_B.md))
 
 | ID gốc | Lớp | Frame trong XML gốc | Kết quả (`giữ / sửa / xoá`) | Chi tiết kiểm tra & thao tác của B |
 | ---: | --- | --- | --- | --- |

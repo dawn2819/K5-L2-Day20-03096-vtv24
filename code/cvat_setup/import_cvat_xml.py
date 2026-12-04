@@ -49,7 +49,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     xml_path = Path(args.xml)
     if not xml_path.is_absolute():
         xml_path = root / xml_path

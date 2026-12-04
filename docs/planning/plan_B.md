@@ -5,10 +5,10 @@ B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản
 ## Trước 09:30 · Chuẩn bị từ đầu
 
 - [x] Đã điền Vũ Văn Đằng (2A202603046) ở hàng B trong [bảng thành viên](group.md).
-- [ ] Thử đăng nhập CVAT và Drive nhóm, lấy link Sheet và Google Form của lớp từ E. Mở lại slide Day 11 để tra mã lỗi QC và đọc [hướng dẫn lab](Lab_Day_20.html).
+- [ ] Thử đăng nhập CVAT và Drive nhóm, lấy link Sheet và Google Form của lớp từ E. Mở lại slide Day 11 để tra mã lỗi QC và đọc [hướng dẫn lab](../../../Lab_Day_20.html).
 - [ ] Chuẩn bị ít nhất 2 video giao thông Việt Nam hoặc 2 link Creative Commons. Chọn video ngang, camera trước cố định, từ 720p, người quay không lái. Gửi E tên người quay/chủ xe, ngày, nơi quay và sự đồng ý dùng trong lớp, hoặc URL, tên kênh và giấy phép cụ thể.
-- [ ] **Nếu tiếp tục từ thư mục hiện tại**, mở [bảng nguồn](sources.csv), [ảnh tổng hợp](contact_sheet.jpg) và [guideline v0](guideline_v0.md). Đã có 10 thư mục × 20 JPG. Cả 10 dòng nguồn dùng cùng một video YouTube ở các thời điểm khác nhau. Báo A, D, E và coach ở kickoff để xử lý trước 10:05. Ghi nhận hướng xử lý của coach trước khi tính số clip hợp lệ.
-- [ ] **Để biết bắt đầu ở đâu**, kiểm tra task của B với C. Thư mục `cvat_export/v0/` hiện chưa có XML của B, báo cáo pre-label còn chờ bảng đếm của B, còn [phiếu QC2](qc2_sheet.csv) mới có hàng tiêu đề. Nếu task CVAT đã có nhãn đang làm, mở đúng job và tiếp tục từ lần lưu gần nhất.
+- [ ] **Nếu tiếp tục từ thư mục hiện tại**, mở [bảng nguồn](../../sources.csv), [ảnh tổng hợp](../../contact_sheet.jpg) và [guideline v0](../guideline/guideline_v0.md). Đã có 10 thư mục × 20 JPG. Cả 10 dòng nguồn dùng cùng một video YouTube ở các thời điểm khác nhau. Báo A, D, E và coach ở kickoff để xử lý trước 10:05. Ghi nhận hướng xử lý của coach trước khi tính số clip hợp lệ.
+- [ ] **Để biết bắt đầu ở đâu**, kiểm tra task của B với C. Thư mục `cvat_export/v0/` hiện chưa có XML của B, báo cáo pre-label còn chờ bảng đếm của B, còn [phiếu QC2](../../qc2_sheet.csv) mới có hàng tiêu đề. Nếu task CVAT đã có nhãn đang làm, mở đúng job và tiếp tục từ lần lưu gần nhất.
 
 ## 09:30–10:05 · Kickoff và T0, chọn đoạn cắt
 
@@ -29,8 +29,8 @@ B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản
 ## 10:05–10:35 · T1 thử guideline, T2 đánh giá pre-label
 
 1. **10:05–10:20 · Thử một frame.** Chọn một frame khác frame A và C thử. Đối chiếu năm lớp chính trong v0 là `drivable`, `lane`, `road_curb`, `traffic_light`, `traffic_sign`. Rà chữ giờ/tốc độ/GPS, nắp capo, gương, vết bẩn/phản chiếu kính và biển in trên thân xe. Gán các phần tử đường thuộc phạm vi v0. Gửi E mã clip/frame, vùng cần bỏ qua và câu quy tắc còn mơ hồ nếu có.
-2. **10:20–10:35 · Nhập nhãn máy vào task thử `c03`.** Nhận XML gốc từ A. Báo cáo nhóm dẫn tới `prelabel_out/vtv24_c03_prelabel.xml` trên nhánh `origin/feat/role-a-prelabel-and-code`. Giữ bản gốc cho C đếm ID switch trước sửa. Đối chiếu thuộc tính với [bộ nhãn CVAT](cvat_labels.json), chẳng hạn `red` tương ứng `do`. Giá trị chưa có ánh xạ rõ thì thống nhất với A/E. Nhập bản tương thích theo định dạng **CVAT for video 1.1**, mở lại frame đầu/cuối để kiểm đúng clip.
-3. **Kiểm 5 track đầu trong danh sách máy.** Cùng D thống nhất thứ tự và ghi cả ID gốc vì ID XML bắt đầu từ 0 và có khoảng trống. Theo danh sách trong [báo cáo pre-label](prelabel_report.md), năm vị trí đầu có ID `0, 1, 2, 3, 4`. D kiểm vị trí 6–10. Với từng track của B, xem suốt đoạn xuất hiện, ghi ID, lớp, frame có vấn đề, chọn *giữ / sửa / xoá* và mô tả thao tác. Ghi riêng vật máy bỏ sót mà người gán phải thêm. Đối chiếu với D để mỗi vật bỏ sót chỉ tính một lần.
+2. **10:20–10:35 · Nhập nhãn máy vào task thử `c03`.** Nhận XML gốc từ A. Báo cáo nhóm dẫn tới `cvat_export/prelabel/vtv24_c03_prelabel.xml` trên nhánh `origin/feat/role-a-prelabel-and-code`. Giữ bản gốc cho C đếm ID switch trước sửa. Đối chiếu thuộc tính với [bộ nhãn CVAT](../../cvat_labels.json), chẳng hạn `red` tương ứng `do`. Giá trị chưa có ánh xạ rõ thì thống nhất với A/E. Nhập bản tương thích theo định dạng **CVAT for video 1.1**, mở lại frame đầu/cuối để kiểm đúng clip.
+3. **Kiểm 5 track đầu trong danh sách máy.** Cùng D thống nhất thứ tự và ghi cả ID gốc vì ID XML bắt đầu từ 0 và có khoảng trống. Theo danh sách trong [báo cáo pre-label](../../prelabel_report.md), năm vị trí đầu có ID `0, 1, 2, 3, 4`. D kiểm vị trí 6–10. Với từng track của B, xem suốt đoạn xuất hiện, ghi ID, lớp, frame có vấn đề, chọn *giữ / sửa / xoá* và mô tả thao tác. Ghi riêng vật máy bỏ sót mà người gán phải thêm. Đối chiếu với D để mỗi vật bỏ sót chỉ tính một lần.
 4. **Giao E bảng đếm.** Kiểm `giữ + sửa + xoá = số track máy B thực kiểm`. Tỉ lệ giữ là số giữ chia cho số track máy đã kiểm, tương tự cho sửa và xoá. E cộng số đếm của B/D rồi tính tỉ lệ chung. Lấy quyết định theo lớp trước vòng 1. Báo cáo hiện chọn nhãn máy làm điểm bắt đầu cho vùng xe chạy, mép đường và đèn, đồng thời yêu cầu gán tay vạch làn và biển Việt Nam.
 
 ## 10:35–11:20 · T3 gán độc lập, T4 đọc đồng thuận
@@ -38,13 +38,13 @@ B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản
 1. **10:35–11:05 · Làm theo thứ tự `c01_ann2 → c02_ann2 → c05 → c06`.** Mỗi clip có 20 frame, đủ bốn clip là 80 frame. Dùng đúng task B nhận từ C và guideline v0. Làm riêng hai clip chung, giữ phần giải thích và đối chiếu cách gán với A/C đến T5.
 2. **Trong từng clip**, vẽ hoặc chỉnh ở keyframe, để CVAT nội suy rồi xem lại đủ 20 frame. Vẽ `lane` và `road_curb` từ gần ra xa. Theo v0, vật bị che tối đa 5 frame liên tiếp và còn nhận ra thì giữ ID, bật `occluded`. Che lâu hơn hoặc mất dấu thì đóng track, ghi ca khó và mở ID mới khi vật hiện lại. Đóng bằng `outside` khi vật rời khung. Đổi màu đèn đúng frame chuyển trạng thái. Ghi clip, ID, frame và trước/sau cho ít nhất hai chỗ B thực sự sửa pre-label. Với clip dùng nhãn máy, theo yêu cầu ghi minh chứng từng clip trong báo cáo của nhóm.
 3. **Xuất ngay khi xong hai clip chung** bằng **CVAT for video 1.1** vào `cvat_export/v0/`, đặt tên `teamA_c01_ann2.xml`, `teamA_c02_ann2.xml`. Gửi D để đo, E để gom. Làm tiếp và xuất `teamA_c05_ann2.xml`, `teamA_c06_ann2.xml` cho E, báo D kiểm chéo clip riêng. Nếu T3 trễ quá 5 phút, báo nhóm giảm `c06` trước và ghi rõ phần thực làm. Giữ đủ hai clip chung, T4 và T5.
-4. **11:05–11:20 · Đọc số v0 của D.** Trên `c01/c02`, đối chiếu ba cặp A–B, A–C, B–C theo F1 từng lớp, độ lệch vạch (px), kappa thuộc tính, ID switch và flicker. Cùng A/C đánh dấu **ba chỗ đồng thuận thấp nhất**, kèm clip/frame, lớp, cặp và số đo để E ghi [báo cáo IAA](iaa_report.md). Nếu F1 > 0,95, rà nhật ký sửa và tính độc lập. Nếu công cụ chưa chạy kịp, lab cho phép tính tay trên 5 frame cách đều mỗi clip và ghi cách lấy mẫu. **11:20–11:30 nghỉ.**
+4. **11:05–11:20 · Đọc số v0 của D.** Trên `c01/c02`, đối chiếu ba cặp A–B, A–C, B–C theo F1 từng lớp, độ lệch vạch (px), kappa thuộc tính, ID switch và flicker. Cùng A/C đánh dấu **ba chỗ đồng thuận thấp nhất**, kèm clip/frame, lớp, cặp và số đo để E ghi [báo cáo IAA](../../iaa_report.md). Nếu F1 > 0,95, rà nhật ký sửa và tính độc lập. Nếu công cụ chưa chạy kịp, lab cho phép tính tay trên 5 frame cách đều mỗi clip và ghi cách lấy mẫu. **11:20–11:30 nghỉ.**
 
 ## 11:30–11:50 · T5 giải thích bất đồng và viết form số 2
 
-1. Mở frame có bất đồng thật. Giải thích B gán gì và dựa vào câu nào của v0. Gửi D nội dung cho cột `ann2_action` trong [nhật ký ca khó](edge_cases.csv). Cùng nhóm xác định loại A (một người gán sai), B (quy tắc có hai cách hiểu), C (hình quá khó) hoặc D (lỗi dữ liệu). Với lỗi dữ liệu, báo E ghi vào `sources.csv`.
+1. Mở frame có bất đồng thật. Giải thích B gán gì và dựa vào câu nào của v0. Gửi D nội dung cho cột `ann2_action` trong [nhật ký ca khó](../../edge_cases.csv). Cùng nhóm xác định loại A (một người gán sai), B (quy tắc có hai cách hiểu), C (hình quá khó) hoặc D (lỗi dữ liệu). Với lỗi dữ liệu, báo E ghi vào `sources.csv`.
 2. Chọn ca B/C cần sửa quy tắc cho **form số 2 của B**. Điền người đề xuất, clip/frame, bằng chứng, câu v0, hai cách hiểu thực tế, câu thay thế có thể kiểm tra, lớp và số track chịu ảnh hưởng. Nhờ D kiểm ảnh đã làm mờ mặt, biển số và che GPS. Giao E gửi Google Form và nhận mã `cr_id` thật.
-3. Theo dõi phản hồi. `Approve` thì đối chiếu câu mới với [changelog](changelog.md) và guideline v1 do E phát. `Need info` thì bổ sung đúng chứng cứ coach yêu cầu. `Reject` thì ghi lý do và tiếp tục theo quy tắc hiện hành. Nhóm cần tối thiểu 5 ca khó và 3 form. Mọi thay đổi quy tắc phải có mã form đã duyệt.
+3. Theo dõi phản hồi. `Approve` thì đối chiếu câu mới với [changelog](../../changelog.md) và guideline v1 do E phát. `Need info` thì bổ sung đúng chứng cứ coach yêu cầu. `Reject` thì ghi lý do và tiếp tục theo quy tắc hiện hành. Nhóm cần tối thiểu 5 ca khó và 3 form. Mọi thay đổi quy tắc phải có mã form đã duyệt.
 
 ## 11:50–12:10 · T6 đổi vai, kiểm QC và quyết định
 
@@ -74,11 +74,11 @@ B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản
 | 4. Còn ca chưa rõ chờ coach duyệt | **Hold** và ghi mã ca/form. |
 | 5. Đã qua các bước trên | **Release**. |
 
-Điền đúng **5 dòng** của [memo quyết định](decision.md) bằng số thực. Dòng 1 ghi nhóm, phiên bản, ngày, số clip/frame và phân bố nguồn. Dòng 2 ghi N, lỗi nặng, tỉ lệ lỗi chính/nhẹ và số lỗi QCD. Dòng 3 ghi F1, kappa, ID switch v0 → v1. Dòng 4 ghi quyết định và lý do gắn với số đo hoặc mã lỗi. Dòng 5 ghi rủi ro còn lại. Đối chiếu số liệu với phiếu trước khi giao E.
+Điền đúng **5 dòng** của [memo quyết định](../../decision.md) bằng số thực. Dòng 1 ghi nhóm, phiên bản, ngày, số clip/frame và phân bố nguồn. Dòng 2 ghi N, lỗi nặng, tỉ lệ lỗi chính/nhẹ và số lỗi QCD. Dòng 3 ghi F1, kappa, ID switch v0 → v1. Dòng 4 ghi quyết định và lý do gắn với số đo hoặc mã lỗi. Dòng 5 ghi rủi ro còn lại. Đối chiếu số liệu với phiếu trước khi giao E.
 
 ## 12:10–13:00 · Slide 5, trình bày và nộp bài
 
-- [ ] **12:10–12:20** · Điền slide 5 trong [khuôn trình bày](present_template.md). Ghi N, số và tỉ lệ lỗi chính, lỗi nặng/nhẹ/QCD, F1 so với gold, quyết định, rủi ro và một bài học từ ca thật. Đối chiếu từng số với memo, chuyển E ghép `present.pdf`.
+- [ ] **12:10–12:20** · Điền slide 5 trong [khuôn trình bày](../../present/present_template.md). Ghi N, số và tỉ lệ lỗi chính, lỗi nặng/nhẹ/QCD, F1 so với gold, quyết định, rủi ro và một bài học từ ca thật. Đối chiếu từng số với memo, chuyển E ghép `present.pdf`.
 - [ ] **12:20–12:50** · Nếu nhóm trình bày, B nói khoảng 45 giây. Nêu quyết định trước, dẫn số nhãn và lỗi làm căn cứ, kết bằng một bài học. Giữ sẵn dòng QC hoặc mã form để trả lời coach.
 - [ ] **12:50–13:00** · Xác nhận E có XML v0 của B, bảng sửa pre-label, mã form 2, phiếu QC2, memo và slide 5. Làm exit ticket về F1, flicker và nguồn hợp lệ. Viết retro về chỉ số bất ngờ, quy tắc thay đổi nhiều nhất và điều sẽ làm khác khi chọn dữ liệu.
 
@@ -115,4 +115,4 @@ B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản
 - [ ] **Từ D và A** · F1 v0 […] → v1 […], kappa […] → […], ID switch […] → […]. Ghi riêng F1 so với team-gold trên `c01` […] và `c02` […] để dùng cho slide.
 - [ ] **Từ E** · Guideline đang áp dụng […], form còn chờ […] cùng mã ca […]. Điền quyết định theo bảng thứ tự ở T6 và ghi số liệu hoặc mã form giải thích quyết định.
 
-Thứ tự công việc và người nhận bàn giao theo [lịch phân công nhóm](phan_cong.md). Ngưỡng QC, quy cách dữ liệu và mẫu memo theo mục 3, 6 và 7 của [đề lab](Lab_Day_20.html).
+Thứ tự công việc và người nhận bàn giao theo [lịch phân công nhóm](phan_cong.md). Ngưỡng QC, quy cách dữ liệu và mẫu memo theo mục 3, 6 và 7 của [đề lab](../../../Lab_Day_20.html).

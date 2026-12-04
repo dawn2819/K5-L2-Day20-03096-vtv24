@@ -140,7 +140,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     labels_path = args.labels_json or (root / "cvat_labels.json")
     schema = load_cvat_schema(labels_path)
     info = convert_xml(

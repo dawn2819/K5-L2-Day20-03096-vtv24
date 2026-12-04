@@ -6,7 +6,7 @@ import csv
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SHEET = ROOT / "qc2_sheet.csv"
 
 

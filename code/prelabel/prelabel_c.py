@@ -331,7 +331,7 @@ def process_clip(
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     scratch = Path(r"C:\Users\vud20\.gemini\antigravity\brain\0e62b995-876b-4783-985c-e6031e526083\scratch")
     mdir = scratch / "models"
     yolop = ort.InferenceSession(str(mdir / "yolop-640-640.onnx"), providers=["CPUExecutionProvider"])

@@ -43,4 +43,4 @@ C phụ trách tạo task CVAT cho cả nhóm. Khi gán nhãn vòng 1, C làm b�
 14. **12:20–12:50 · Trình bày nếu nhóm có suất.** C nói slide 4 khoảng 45 giây trong 4 phút của nhóm. Giữ sẵn mã form và frame tương ứng để trả lời trong 1 phút hỏi đáp.
 15. **12:50–13:00 · Hoàn tất cá nhân.** Xác nhận E đã nhận XML và slide, B đã nhận phiếu QC. Làm exit ticket ba câu (F1, flicker, nguồn hợp lệ) và retro ba ý (chỉ số bất ngờ và lý do, quy tắc đổi nhiều nhất, điều sẽ đổi nếu chọn lại dữ liệu).
 
-Đối chiếu với [hướng dẫn lab](Lab_Day_20.html#nhiem-vu), [lịch phân công](phan_cong.md) và [bảng vai của nhóm](group.md).
+Đối chiếu với [hướng dẫn lab](../../../Lab_Day_20.html#nhiem-vu), [lịch phân công](phan_cong.md) và [bảng vai của nhóm](group.md).

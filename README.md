@@ -3,11 +3,11 @@
 - **Thời gian:** 09:30–13:00 (210′), ngày 04/12/2026
 - **Quy mô:** Nhóm 5 người (vai `A`–`E`)
 - **Tài liệu chính:**
-  - [group.md](group.md) — Thông tin thành viên, phân vai A–E, quy ước overlap/pre-label
-  - [phan_cong.md](phan_cong.md) — Kế hoạch chi tiết, lịch trình 09:30–13:00 (Kickoff → T7 → Present → Nộp bài) và bảng sản phẩm
+  - [group.md](docs/planning/group.md) — Thông tin thành viên, phân vai A–E, quy ước overlap/pre-label
+  - [phan_cong.md](docs/planning/phan_cong.md) — Kế hoạch chi tiết, lịch trình 09:30–13:00 (Kickoff → T7 → Present → Nộp bài) và bảng sản phẩm
 
 > [!IMPORTANT]
-> Điền tên thật của 5 thành viên vào các vai **A–E** trong [group.md](group.md) trước buổi học.
+> Điền tên thật của 5 thành viên vào các vai **A–E** trong [group.md](docs/planning/group.md) trước buổi học.
 
 ---
 
@@ -20,6 +20,30 @@
 - [ ] **Vai E:** tạo sẵn cây thư mục Drive (`raw/`, `frames/`, `cvat_export/`) và file mẫu: `sources.csv` (đủ cột mục 7), `edge_cases.csv`, `changelog.md`, khung guideline 1 trang, khuôn 5 slide.
 
 ---
+
+## Cấu trúc repo (sau khi dọn)
+
+```text
+./                        # Sản phẩm nộp (mục 7 đề lab)
+├── sources.csv  guideline_v0.pdf  guideline_v1.pdf  changelog.md
+├── prelabel_report.md  iaa_report.md  edge_cases.csv  qc2_sheet.csv  decision.md
+├── cvat_labels.json      # Bộ nhãn CVAT dùng chung
+├── cvat_export/
+│   ├── v0/  v1/          # Nhãn Round 1 / Round 2 của từng người
+│   ├── team-gold/        # Gold c01, c02 (Reviewer chốt)
+│   └── prelabel/         # Pre-label của máy (A, B, D) và bản B sửa c03
+├── code/                 # Công cụ kiểm: check_dataset, check_tracks, qc2_summary, make_contact_sheet
+│   ├── prelabel/         # Chạy và tinh chỉnh pre-label (Task 2)
+│   ├── cvat_setup/       # Tạo task và nhập XML vào CVAT
+│   └── round2/           # Script sửa theo handoff Round 2
+├── docs/
+│   ├── guideline/        # Bản nguồn md/html của guideline v0, v1 và khuôn
+│   ├── planning/         # Phân công, kế hoạch và chuẩn bị của từng vai
+│   └── review/           # Review Round 1 và handoff của Reviewer D
+├── reports/              # Báo cáo phụ (QCD, pre-label c09) và ảnh bằng chứng đã làm mờ
+├── present/              # Khuôn 5 slide (xuất present.pdf từ đây)
+├── frames/  raw/         # Chỉ giữ .gitkeep; ảnh và video không đưa lên GitHub
+```
 
 ## Cấu trúc thư mục Drive & sản phẩm nhóm
 

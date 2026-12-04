@@ -457,7 +457,7 @@ def write_clip_xml(root_dir: Path, cid: str, spec: dict, preview_dir: Path) -> P
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     preview_dir = Path(r"C:\Users\vud20\.gemini\antigravity\brain\0e62b995-876b-4783-985c-e6031e526083\scratch\refined_preview")
     for cid, spec in CLIP_SPECS.items():
         out = write_clip_xml(root, cid, spec, preview_dir)

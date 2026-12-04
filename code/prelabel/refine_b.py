@@ -472,7 +472,7 @@ B_CLIP_SPECS: dict[str, dict] = {
     },
     "c03": {
         "task_name": "teamA_c03_edited_b",
-        "out_rel": "prelabel_out/teamA_c03_edited_b.xml",
+        "out_rel": "cvat_export/prelabel/teamA_c03_edited_b.xml",
         "tracks": [
             {
                 # Matches c03 prelabel track #0 (edited: fill holes around 3 waiting scooters)
@@ -735,8 +735,8 @@ def write_clip_xml_b(root_dir: Path, cid: str, spec: dict, preview_dir: Path) ->
 
 
 def main() -> int:
-    root = Path(__file__).resolve().parent.parent
-    preview_dir = root / "prelabel_out" / "tool_b"
+    root = Path(__file__).resolve().parents[2]
+    preview_dir = root / "cvat_export" / "prelabel" / "tool_b"
     for cid, spec in B_CLIP_SPECS.items():
         out = write_clip_xml_b(root, cid, spec, preview_dir)
         print(f"Wrote {out} ({len(spec['tracks'])} tracks)")

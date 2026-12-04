@@ -148,7 +148,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     project_name = args.project_name or f"Day 20 - Road/SVM ({args.team})"
     specs = ALL_14_SPECS if args.all_14 else args.clips
 

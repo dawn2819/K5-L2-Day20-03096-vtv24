@@ -71,4 +71,4 @@
 
 23. **Trước 13:00 · Hoàn tất phần cá nhân.** Làm exit ticket ba câu về F1, flicker và nguồn hợp lệ. Trả lời retro về chỉ số gây bất ngờ và lý do, quy tắc thay đổi nhiều nhất giữa v0/v1, điều sẽ đổi nếu nhóm thu thập lại dữ liệu.
 
-Đối chiếu với [hướng dẫn lab và mẫu nộp](Lab_Day_20.html#san-pham), [lịch phân công](phan_cong.md) và [bảng vai của nhóm](group.md).
+Đối chiếu với [hướng dẫn lab và mẫu nộp](../../../Lab_Day_20.html#san-pham), [lịch phân công](phan_cong.md) và [bảng vai của nhóm](group.md).

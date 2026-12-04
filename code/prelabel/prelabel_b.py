@@ -32,14 +32,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(__file__).resolve().parent.parent / "prelabel_out" / "tool_b",
+        default=Path(__file__).resolve().parents[2] / "cvat_export" / "prelabel" / "tool_b",
     )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     yolop_path = args.models_dir / "yolop-640-640.onnx"
     yolo_path = args.models_dir / "yolov8n.onnx"
     if not yolop_path.is_file() or not yolo_path.is_file():
