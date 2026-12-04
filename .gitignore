@@ -1,1 +1,17 @@
+# Du lieu media & goi du phong (giu rieng tren may / Drive lop, khong day len GitHub)
 data/
+Day20_data_frames.zip
+*.zip
+raw/*
+!raw/.gitkeep
+frames/*
+!frames/.gitkeep
+contact_sheet.jpg
+contact_sheet_*.jpg
+
+# Tai lieu noi bo lop
+Lab_Day_20.html
+
+# Python cache
+__pycache__/
+*.pyc

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Khuôn 5 Slide – Lab Day 20 Road/SVM</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #e5e7eb;
+      color: #111827;
+      line-height: 1.4;
+    }
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 10px 24px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .print-bar code {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 40px 52px 34px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .slide-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .slide-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      flex: 1;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .card h3 {
+      font-size: 18px;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+    ul {
+      padding-left: 20px;
+      font-size: 16px;
+    }
+    li {
+      margin-bottom: 7px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .kpi-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: #475569;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-top: 4px;
+    }
+    .img-placeholder {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #475569;
+      font-size: 15px;
+      min-height: 155px;
+    }
+    .decision-banner {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 18px;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      margin-top: 12px;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .print-bar {
+        display: none;
+      }
+      .slide {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Khuôn 5 Slide Lab Day 20</strong> · Điền số liệu thật &amp; ảnh đã che thông tin cá nhân vào từng slide.</span>
+    <span>Xuất PDF: <code>Ctrl+P</code> → Save as PDF (Margins: None, Background graphics: On) → lưu thành <code>present.pdf</code></span>
+  </div>
+
+  <!-- SLIDE 1: A -->
+  <section class="slide" id="slide-1">
+    <div class="slide-header">
+      <div class="slide-title">1. Dữ liệu thu thập &amp; Đánh giá Pre-label</div>
+      <div class="slide-badge">Slide 1 / 5 · Phụ trách: A (~45″)</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="kpi-box">
+          <div class="kpi-label">Clip / Frame hợp lệ (10:05)</div>
+          <div class="kpi-val">[10] clip / [200] frame</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Nguồn (sources.csv)</div>
+          <div class="kpi-val">[ ] Tự quay · [ ] Dashcam · [ ] CC</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Clip loại &amp; lý do</div>
+          <div class="kpi-val">[N] clip loại ([lý do])</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Phân bố loại cảnh &amp; chất lượng</h3>
+          <ul>
+            <li><strong>Giao lộ có đèn:</strong> [ ] clip (≥ 2)</li>
+            <li><strong>Đường có vạch rõ:</strong> [ ] clip (≥ 2)</li>
+            <li><strong>Hẻm / vạch mờ / không vạch:</strong> [ ] clip (≥ 2)</li>
+            <li><strong>Đoạn nhiều biển báo:</strong> [ ] clip (≥ 2) · <strong>Đêm/mưa:</strong> [ ] clip</li>
+            <li><strong>Vấn đề dữ liệu ghi nhận:</strong> [chữ GPS/giờ, chói, xe máy che…]</li>
+          </ul>
+          <div class="img-placeholder" style="margin-top: 10px;">
+            [Chèn ảnh contact_sheet thu nhỏ hoặc 1–2 frame tiêu biểu — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
+          </div>
+        </div>
+        <div class="card">
+          <h3>Pre-label trên clip thử c03 (20 frame)</h3>
+          <p style="font-size: 15px; margin-bottom: 10px;"><strong>Model thực chạy:</strong> [Tên model] cho lớp [lớp]</p>
+          <table>
+            <thead>
+              <tr><th>Chỉ số trên N=[ ] track máy</th><th>Số lượng</th><th>Tỉ lệ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Giữ nguyên (accept)</td><td>[ ]</td><td>[ ]%</td></tr>
+              <tr><td>Phải sửa (edit)</td><td>[ ]</td><td>[ ]%</td></tr>
+              <tr><td>Phải xoá (delete)</td><td>[ ]</td><td>[ ]%</td></tr>
+              <tr><td>Bỏ sót (missed - vẽ thêm)</td><td>[ ]</td><td>(riêng)</td></tr>
+              <tr><td>ID switch trước sửa</td><td>[ ] lần</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 14px; margin-top: 10px;"><strong>Kết luận dùng Round 1:</strong> [Chốt dùng lớp nào / 3 lỗi bỏ sót cảnh VN]</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>04/12/2026</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: E -->
+  <section class="slide" id="slide-2">
+    <div class="slide-header">
+      <div class="slide-title">2. Quy trình thực hiện &amp; Phân vai hai vòng</div>
+      <div class="slide-badge">Slide 2 / 5 · Phụ trách: E (~45″)</div>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>Phân công Round 1 (T0–T5) → Đổi vai Round 2 (Task 6)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Vai</th>
+              <th>Họ tên</th>
+              <th>Round 1 (T0–T5)</th>
+              <th>Clip Round 1</th>
+              <th>Round 2 (Task 6 · Đổi vai)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>[Tên A]</td><td>Data lead + Annotator 1</td><td>c01, c02 (ann1) + c03, c04</td><td>Reviewer (chốt team-gold, đo IAA v1)</td></tr>
+            <tr><td><strong>B</strong></td><td>[Tên B]</td><td>Annotator 2</td><td>c01, c02 (ann2) + c05, c06</td><td>Guideline owner (QCD-25..27, decision.md)</td></tr>
+            <tr><td><strong>C</strong></td><td>[Tên C]</td><td>Annotator 3</td><td>c01, c02 (ann3) + c07, c08</td><td>Annotator (sửa ann3 theo v1, gom qc2_sheet)</td></tr>
+            <tr><td><strong>D</strong></td><td>[Tên D]</td><td>Reviewer</td><td>c09 + kiểm chéo + IAA v0</td><td>Annotator (sửa ann1 theo v1, kiểm ≥30 nhãn)</td></tr>
+            <tr><td><strong>E</strong></td><td>[Tên E]</td><td>Guideline owner</td><td>c10 + sources + guideline + slide</td><td>Annotator (sửa ann2 theo v1, kiểm ≥30 nhãn)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Thiết kế Overlap &amp; Làm việc độc lập</h3>
+          <ul>
+            <li><strong>2 overlap clip khó nhất:</strong> <code>c01</code> ([giao lộ đèn]) &amp; <code>c02</code> ([vạch mờ/xe che]).</li>
+            <li><strong>3 bản độc lập:</strong> A, B, C ngồi tách nhau, không trao đổi đến Task 5.</li>
+            <li><strong>8 clip riêng:</strong> <code>c03–c10</code> ([hoặc số clip thực tế nếu rút gọn]).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kiểm soát thay đổi &amp; Phiên bản</h3>
+          <ul>
+            <li><strong>Guideline v0 → v1:</strong> chỉ đưa vào <code>v1</code> thay đổi có mã form <code>CR-...</code> được coach <code>Approve</code>.</li>
+            <li><strong>Tách thư mục XML:</strong> giữ riêng <code>cvat_export/v0/</code>, <code>v1/</code> và <code>team-gold/</code> để đối chiếu công bằng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>04/12/2026</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: D -->
+  <section class="slide" id="slide-3">
+    <div class="slide-header">
+      <div class="slide-title">3. Mức đồng thuận giữa người gán nhãn (v0 → v1)</div>
+      <div class="slide-badge">Slide 3 / 5 · Phụ trách: D (~45″)</div>
+    </div>
+    <div class="slide-body">
+      <div class="card">
+        <h3>So sánh chỉ số trên 2 overlap clip c01, c02 (trung bình 3 cặp A–B, A–C, B–C)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Chỉ số</th>
+              <th>v0 (Round 1)</th>
+              <th>v1 (Round 2)</th>
+              <th>Mức thay đổi</th>
+              <th>Ngưỡng đạt / Diễn giải</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>F1 chung (IoU ≥ 0,5)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Càng gần 1 càng tốt (so với team-gold ≥ 0,85)</td></tr>
+            <tr><td><strong>F1 lớp thấp nhất ([tên lớp])</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Lớp từng gây bất đồng nhiều nhất ở v0</td></tr>
+            <tr><td><strong>Độ lệch đường vạch (px)</strong></td><td>[ ] px</td><td>[ ] px</td><td>[-... px]</td><td>Đạt khi ≤ 5 px</td></tr>
+            <tr><td><strong>Cohen's kappa (thuộc tính)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>≥ 0,8 tốt; &lt; 0,6 cần sửa quy tắc</td></tr>
+            <tr><td><strong>ID switch / Flicker (tổng)</strong></td><td>[ ] / [ ]</td><td>[ ] / [ ]</td><td>[-... / -...]</td><td>Ổn định ID &amp; thuộc tính theo thời gian</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>3 điểm đồng thuận thấp nhất ở v0</h3>
+          <ul>
+            <li><strong>Điểm 1:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
+            <li><strong>Điểm 2:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
+            <li><strong>Điểm 3:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Giải thích chuyển biến v0 → v1</h3>
+          <ul>
+            <li><strong>Tăng mạnh nhất:</strong> [Chỉ số / lớp nào nhờ form CR-... nào?]</li>
+            <li><strong>Điểm còn hạn chế:</strong> [Chỉ số còn thấp &amp; nguyên nhân thực tế]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>04/12/2026</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: C -->
+  <section class="slide" id="slide-4">
+    <div class="slide-header">
+      <div class="slide-title">4. Hai Edge Case tiêu biểu &amp; Form sửa Guideline</div>
+      <div class="slide-badge">Slide 4 / 5 · Phụ trách: C (~45″)</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="kpi-box">
+          <div class="kpi-label">Số ca trong edge_cases.csv</div>
+          <div class="kpi-val">[ ] ca (≥ 5)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Số Form đã gửi (CR-...)</div>
+          <div class="kpi-val">[ ] form (≥ 3)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Phản hồi từ Coach</div>
+          <div class="kpi-val">[ ] Approve · [ ] Need info · [ ] Reject</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ca 1: [EC-01] · Form [CR-teamX-01] · [Approve]</h3>
+          <ul>
+            <li><strong>Clip / Frame / Loại (A–D):</strong> [c01 f08–f14 · Loại B]</li>
+            <li><strong>Khác biệt giữa người gán:</strong> ann1 [...], ann2/ann3 [...]</li>
+            <li><strong>Quy tắc đề xuất &amp; tác động:</strong> [...] ([N] track)</li>
+          </ul>
+          <div class="img-placeholder" style="margin-top: 8px;">
+            [Ảnh frame Ca 1 — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ca 2: [EC-02] · Form [CR-teamX-02] · [Trạng thái]</h3>
+          <ul>
+            <li><strong>Clip / Frame / Loại (A–D):</strong> [c02 f05–f11 · Loại B/C]</li>
+            <li><strong>Khác biệt giữa người gán:</strong> ann1 [...], ann2/ann3 [...]</li>
+            <li><strong>Kết quả xử lý của Coach:</strong> [Approve / Need info / Reject + lý do]</li>
+          </ul>
+          <div class="img-placeholder" style="margin-top: 8px;">
+            [Ảnh frame Ca 2 — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>04/12/2026</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: B -->
+  <section class="slide" id="slide-5">
+    <div class="slide-header">
+      <div class="slide-title">5. Kiểm tra chất lượng, Quyết định &amp; Bài học</div>
+      <div class="slide-badge">Slide 5 / 5 · Phụ trách: B (~45″)</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kết quả Phiếu QC 2 mở rộng (qc2_sheet.csv)</h3>
+          <table>
+            <thead>
+              <tr><th>Hạng mục kiểm tra</th><th>Kết quả</th><th>Ngưỡng quy tắc</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tổng mẫu clip riêng</td><td>[ ] nhãn</td><td>≥ 60 nhãn khác nhau</td></tr>
+              <tr><td>F1 so với team-gold</td><td>[ ]</td><td>≥ 0,85 đạt tối đa</td></tr>
+              <tr><td>Lỗi nặng (gồm QCD-25)</td><td>[ ] lỗi</td><td>0 (≥ 1 → Rework / Hold)</td></tr>
+              <tr><td>Lỗi chính (gồm QCV-21/22/24, QCD-26)</td><td>[ ] ([ ]%)</td><td>≤ 5% mẫu kiểm</td></tr>
+              <tr><td>Lỗi nhẹ (QCV-23, QCD-27)</td><td>[ ] lỗi</td><td>Ghi nhận sửa dần</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>1 Bài học cốt lõi của nhóm</h3>
+          <ul>
+            <li><strong>Điều rút ra:</strong> [Viết 1–2 câu súc tích gắn với số liệu thực tế của nhóm ở Task 0–6]</li>
+            <li><strong>Nếu thu thập lại dữ liệu:</strong> [Nhóm sẽ đổi gì về nguồn / cảnh / overlap clip?]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="decision-banner">
+        <strong>QUYẾT ĐỊNH BÀN GIAO: [RELEASE / HOLD / REWORK]</strong> — Lý do: [Khớp đúng quy tắc 5 bước &amp; số liệu trên].<br />
+        <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> [Ghi rõ clip/lớp/form còn tồn đọng nếu có].</span>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>04/12/2026</span>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Khung Guideline 1 Trang – Road/SVM</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #111827;
+      background: #f3f4f6;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .print-bar {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page {
+      width: 210mm;
+      min-height: 277mm;
+      margin: 14px auto;
+      background: #ffffff;
+      padding: 10mm 12mm;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+      border-bottom: 2.5px solid #1e40af;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header h1 {
+      font-size: 17px;
+      color: #1e3a8a;
+    }
+    .meta {
+      font-size: 10.5px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .ver-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    h2 {
+      font-size: 12.5px;
+      color: #1e3a8a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin: 8px 0 5px 0;
+    }
+    .ref-line {
+      font-size: 10px;
+      color: #4b5563;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    ul, ol {
+      padding-left: 18px;
+      margin-bottom: 4px;
+    }
+    li {
+      margin-bottom: 2.5px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #f8fafc;
+    }
+    .box-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 3px;
+      font-size: 11px;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .print-bar {
+        display: none;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Khung Guideline 1 Trang (A4)</strong> · Điền thông tin vào các ô <code>[...]</code> rồi xuất PDF.</span>
+    <span><code>Ctrl+P</code> → Save as PDF (Margins: Default/None, Background graphics: On) → <code>guideline_v0.pdf</code> / <code>guideline_v1.pdf</code></span>
+  </div>
+
+  <div class="page">
+    <div class="header">
+      <div>
+        <h1>GUIDELINE GÁN NHÃN VIDEO ROAD/SVM</h1>
+        <div class="meta">Nhóm: <strong>[teamX]</strong> · Ngày: <strong>04/12/2026</strong> · Phụ trách: <strong>[E (v0) / B (v1)]</strong> · Dữ liệu: <strong>[10] clip × 20 frame ([200] frame)</strong> · Chuẩn: Road v2.0</div>
+      </div>
+      <div class="ver-badge">Phiên bản: [v0 / v1]</div>
+    </div>
+
+    <div class="callout">
+      <strong>Nguyên tắc cốt lõi:</strong> <strong>KHÔNG</strong> gán xe máy, ô tô, xe tải, xe buýt, người đi bộ, xe đạp. Khi chúng che phần tử đường, giữ nhãn phần tử đường và bật <code>occluded</code>. Không sửa quy tắc bằng lời nói; mọi thay đổi đi qua Google Form (ghi mã <code>cr_id</code>).
+    </div>
+
+    <h2>1. Lớp nhãn đã chọn (4–5 lớp từ Road v2.0) &amp; Lý do có số liệu</h2>
+    <div class="ref-line">9 lớp tham chiếu Road v2.0: lane (polyline), road_curb (polyline), crosswalk (polygon), drivable (polygon), traffic_light (bbox+màu), traffic_sign (bbox+nhóm), stop_line (polyline), road_arrow, road_text.</div>
+    <p style="margin-bottom: 4px;"><strong>Lý do chọn (số liệu từ contact sheet):</strong> [VD: .../10 clip là hẻm không vạch nên ưu tiên drivable và traffic_sign; .../10 clip là giao lộ có đèn...]</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 4%;">#</th>
+          <th style="width: 16%;">Lớp chọn</th>
+          <th style="width: 12%;">Hình vẽ</th>
+          <th style="width: 24%;">Thuộc tính bắt buộc</th>
+          <th style="width: 44%;">Quy ước ranh giới &amp; ngoại lệ (v1 ghi mã CR-...)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>[lane]</td><td>[polyline]</td><td>[type, color, occluded]</td><td>[...]</td></tr>
+        <tr><td>2</td><td>[drivable]</td><td>[polygon]</td><td>[occluded]</td><td>[...]</td></tr>
+        <tr><td>3</td><td>[traffic_light]</td><td>[bbox]</td><td>[color, occluded]</td><td>[...]</td></tr>
+        <tr><td>4</td><td>[traffic_sign]</td><td>[bbox]</td><td>[group, occluded]</td><td>[...]</td></tr>
+        <tr><td>5</td><td>[Lớp 5 nếu có]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Năm quy tắc bắt buộc cho video (A soạn · E chuẩn hóa)</h2>
+    <ol>
+      <li><strong>Giữ ID (QCV-21):</strong> Mỗi vật giữ 1 ID duy nhất suốt 20 frame khi còn trong cảnh; không gộp 2 vật vào 1 ID.</li>
+      <li><strong>Bị che (occluded):</strong> Đánh dấu <code>occluded</code> khi bị xe/người che. Nếu bị che tối đa <strong>[N]</strong> frame rồi hiện lại: chắc cùng vật → giữ ID cũ; không chắc → mở track mới và ghi <code>edge_cases.csv</code>.</li>
+      <li><strong>Kết thúc track (QCV-24):</strong> Đánh dấu kết thúc (<code>outside="1"</code>) đúng tại frame vật ra khỏi cảnh hoàn toàn hoặc mất dấu quá ngưỡng.</li>
+      <li><strong>Mở track mới:</strong> Khi vật mới xuất hiện, tách nhánh rõ ràng, hoặc hiện lại sau khi bị che vượt ngưỡng không xác định được ID cũ.</li>
+      <li><strong>Đổi thuộc tính &amp; Nội suy (QCV-22/23):</strong> Đổi màu đèn / thuộc tính đúng tại frame đổi thật (tránh flicker). Vẽ/sửa ở keyframe, kiểm tra nội suy đủ 20 frame không giật &gt; 10 px.</li>
+    </ol>
+
+    <h2>3. Vùng không gán (B liệt kê) &amp; Quyền riêng tư (QCD-26)</h2>
+    <ul>
+      <li><strong>Vùng loại trừ không gán:</strong> [Chữ ngày/giờ, tốc độ, GPS in trên hình; nắp capo/đầu xe gắn camera; vết bẩn/lóa kính không nhận diện được].</li>
+      <li><strong>Bổ sung lỗi dữ liệu loại D (Task 5):</strong> [Ghi rõ clip/vùng loại trừ bổ sung + cập nhật cột <code>note</code> trong <code>sources.csv</code>].</li>
+      <li><strong>Quyền riêng tư (QCD-26):</strong> Mọi ảnh đưa ra Form/Sheet/Slide phải <strong>làm mờ biển số, mặt người và che dòng tọa độ GPS</strong> (D kiểm trước khi gửi).</li>
+    </ul>
+
+    <h2>4. Ca chưa rõ sau 3 frame thử (v0) &amp; Cập nhật được duyệt (v1)</h2>
+    <div class="two-col">
+      <div class="box">
+        <div class="box-title">Ca mở từ Task 1 (≥ 3 dòng trong edge_cases.csv)</div>
+        <ul>
+          <li><strong>EC-01 [clip/frame]:</strong> [Hai cách hiểu…]</li>
+          <li><strong>EC-02 [clip/frame]:</strong> [Hai cách hiểu…]</li>
+          <li><strong>EC-03 [clip/frame]:</strong> [Hai cách hiểu…]</li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="box-title">Chốt Pre-label (T2) &amp; Cập nhật v1 (kèm mã CR-...)</div>
+        <ul>
+          <li><strong>Pre-label c03:</strong> [Dùng máy lớp … / gán tay lớp …]</li>
+          <li><strong>[CR-teamX-01] (Approve):</strong> [Thay đổi quy tắc…]</li>
+          <li><strong>[CR-teamX-02] (Approve):</strong> [Thay đổi quy tắc…]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
