@@ -30,7 +30,7 @@
 | Thành viên | Round 1 (T0–T5) | Clip Round 1 | Round 2 (Task 6) |
 | --- | --- | --- | --- |
 | **A** (Đinh Hồng Hải) | Data lead + Annotator 1 | `c01, c02 (ann1)` + `c03, c04` | Reviewer (chốt `team-gold`, đo `iaa` v1) |
-| **B** (Vũ Văn Đằng) | Annotator 2 | `c01, c02 (ann2)` + `c05, c06` | Guideline owner (`QCD-25..27`, `decision.md`) |
+| **B** (Vũ Văn Đằng, 2A202603046) | Annotator 2 | `c01, c02 (ann2)` + `c05, c06` | Guideline owner (`QCD-25..27`, `decision.md`) |
 | **C** | Annotator 3 | `c01, c02 (ann3)` + `c07, c08` | Annotator (sửa `ann3`, gom `qc2_sheet.csv`) |
 | **D** | Reviewer | `c09` + kiểm chéo + `iaa` v0 | Annotator (sửa `ann1`, kiểm `≥30` nhãn QC2) |
 | **E** (Bùi Thảo Linh) | Guideline owner | `c10` + `sources/guideline/slide` | Annotator (sửa `ann2`, kiểm `≥30` nhãn QC2) |

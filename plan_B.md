@@ -1,10 +1,11 @@
-# Kế hoạch người B · Lab Day 20 · 04/12/2026
+# Kế hoạch người B · Vũ Văn Đằng (2A202603046) · Lab Day 20 · 04/12/2026
 
 B có hai lần bàn giao quan trọng. **Trước 11:05**, giao cho D hai bản nhãn độc lập `c01_ann2` và `c02_ann2` để đo đồng thuận. **Trước 12:10**, nhận kết quả kiểm mẫu từ C và bản chuẩn từ A để chốt `qc2_sheet.csv` cùng memo 5 dòng trong `decision.md`. E sửa lại bản `ann2` ở vòng 2. B phụ trách quy tắc, kết quả QC và slide 5.
 
 ## Trước 09:30 · Chuẩn bị từ đầu
 
-- [ ] Điền tên thật ở hàng B trong [bảng thành viên](group.md). Thử đăng nhập CVAT và Drive nhóm, lấy link Sheet và Google Form của lớp từ E. Mở lại slide Day 11 để tra mã lỗi QC và đọc [hướng dẫn lab](Lab_Day_20.html).
+- [x] Đã điền Vũ Văn Đằng (2A202603046) ở hàng B trong [bảng thành viên](group.md).
+- [ ] Thử đăng nhập CVAT và Drive nhóm, lấy link Sheet và Google Form của lớp từ E. Mở lại slide Day 11 để tra mã lỗi QC và đọc [hướng dẫn lab](Lab_Day_20.html).
 - [ ] Chuẩn bị ít nhất 2 video giao thông Việt Nam hoặc 2 link Creative Commons. Chọn video ngang, camera trước cố định, từ 720p, người quay không lái. Gửi E tên người quay/chủ xe, ngày, nơi quay và sự đồng ý dùng trong lớp, hoặc URL, tên kênh và giấy phép cụ thể.
 - [ ] **Nếu tiếp tục từ thư mục hiện tại**, mở [bảng nguồn](sources.csv), [ảnh tổng hợp](contact_sheet.jpg) và [guideline v0](guideline_v0.md). Đã có 10 thư mục × 20 JPG. Cả 10 dòng nguồn dùng cùng một video YouTube ở các thời điểm khác nhau. Báo A, D, E và coach ở kickoff để xử lý trước 10:05. Ghi nhận hướng xử lý của coach trước khi tính số clip hợp lệ.
 - [ ] **Để biết bắt đầu ở đâu**, kiểm tra task của B với C. Thư mục `cvat_export/v0/` hiện chưa có XML của B, báo cáo pre-label còn chờ bảng đếm của B, còn [phiếu QC2](qc2_sheet.csv) mới có hàng tiêu đề. Nếu task CVAT đã có nhãn đang làm, mở đúng job và tiếp tục từ lần lưu gần nhất.
