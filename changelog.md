@@ -25,12 +25,15 @@
 
 ## Phiên bản `v1` (Cập nhật sau Task 5 · 11:50)
 
-- **File xuất:** `guideline_v1.pdf` *(chưa phát — chờ kết quả duyệt Form từ coach)*
-- **Nguyên tắc:** Chỉ đưa các đề xuất đã được coach đánh dấu **`Approve`** vào `v1`; các ca `Need info` hoặc `Reject` vẫn giữ quy tắc hiện hành.
+- **File xuất:** [guideline_v1.pdf](guideline_v1.pdf) (1 trang A4, nguồn [guideline_v1.md](guideline_v1.md) / [guideline_v1.html](guideline_v1.html)) · phát lúc 04/12/2026 (E)
+- **Nguồn thay đổi:** [review_D_round1.md](review_D_round1.md) (đề xuất `CR-1`, `CR-2` của Reviewer D) và [handoff_round1.md](handoff_round1.md). Theo handoff, **nhóm chưa gửi Google Form** cho 2 đề xuất này nên cột `cr_id` ghi mã nội bộ của D; khi gửi Form lớp xong phải điền `cr_id` thật (`CR-vtv24-NN`) vào đây.
+- **Số liệu bằng chứng** đếm lại bằng XML trong `cvat_export/v0/` (E chạy ngày 04/12/2026).
+- **Hệ quả lên `qc2_sheet.csv`:** `QC-E-01` (`c05` `drivable`) và `QC-E-09` (`c06` `drivable`) đổi `dat → loi` (`QCV-24`, chính) theo `R1`/`R2` → mẫu E còn `26 dat / 7 loi` (`6` lỗi chính) trên `33` nhãn.
 
-| Ngày/Giờ | Mã form (`cr_id`) | Mã ca (`case_id`) | Loại ca (`B`/`C`/`D`) | Mục thay đổi trong guideline | Quy tắc cũ → Quy tắc mới (kiểm tra được) | Lớp / Số track chịu ảnh hưởng | Trạng thái | Người cập nhật |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| *(Chờ T5)* | | | | | | | | `E` |
+| Ngày/Giờ | Mã form (`cr_id`) | Mã ca (`case_id`) | Loại ca (`B`/`C`/`D`) | Mục thay đổi trong guideline | Quy tắc cũ → Quy tắc mới (kiểm tra được) | Lớp / Số track chịu ảnh hưởng | Lý do & bằng chứng (clip + số liệu) | Nguồn | Trạng thái | Người cập nhật |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 04/12/2026 | `CR-1` *(nội bộ D — chưa có `cr_id` Form lớp)* | `EC-09` | `B` | Mục 1, 1.1 (`R1`), quy tắc 2 (`occluded`) | v0: *"khi xe che phần tử đường, giữ nhãn và bật `occluded`"* (không nói rõ có áp dụng `drivable`) → v1: **`drivable` không bật `occluded`**; kiểm: `0%` shape `drivable` có `occluded=1` | `drivable`: B `4` track / `80` shape (`c01, c02, c05, c06`); E `1` track / `7` shape (`c10`) | B bật `occluded` ở `80/80` shape `drivable` (`100%`); C `0/80` (`c01, c02, c07, c08`), D `0/20` (`c09`), E `7/20` (`35%`, `c10`). Polygon đã vẽ vòng tránh xe nên cờ này thừa và gây hai cách hiểu | `review_D_round1.md` | Áp dụng (nhóm chốt) · E đã sửa `c10` → `cvat_export/v1/vtv24_c10_ann5.xml` (`7` shape `1→0`); B chưa sửa | `E` |
+| 04/12/2026 | `CR-2` *(nội bộ D — chưa có `cr_id` Form lớp)* | `EC-10` (liên đới `EC-03`) | `B` | Mục 1.1 (`R2`), mục 4 ca mở | v0: *"vùng xe chạy được (polygon)"* → v1: **làn đang chạy + mọi làn liền kề ngăn bằng vạch đứt, kể cả ngược chiều; dừng ở mép đường / dải phân cách / vạch liền-đôi liền; luôn khoét vòng tránh xe và người** | `drivable`: C `2` track phải mở rộng (`c01, c07`) + `2` track soát lại (`c02, c08`); B `4` track và E `1` track soát chỗ vạch liền | B–C `F1(drivable)=0.000` ở cả `c01` (`IoU TB=0.476`) và `c02` (`IoU TB=0.372`). Diện tích `drivable` TB của C chỉ bằng `0.498×` B ở `c01` (`82 820` vs `166 281 px²`) và `0.589×` ở `c02`; C ở `c07`/`c08` chỉ `8.4%`/`9.7%` ảnh, trong khi B (`c05, c06`), D (`c09`), E (`c10`) phủ `26.1–31.5%` ảnh | `review_D_round1.md` | Áp dụng (nhóm chốt) · chờ C mở rộng; B, E soát | `E` |
 
 ---
 
@@ -40,4 +43,5 @@
 
 | Mã form (`cr_id`) | Mã ca (`case_id`) | Người đề xuất | Trạng thái (`Need info` / `Reject`) | Nhận xét của coach / Thiếu chứng cứ gì | Hành động hiện tại |
 | --- | --- | --- | --- | --- | --- |
-| *(Chờ T5)* | | | | | `Giữ quy tắc v0` |
+| *(chưa gửi)* | `EC-03` (Form #2 nháp của B) | B | Chưa gửi | **Mâu thuẫn với `R1`/`R2`** — nháp đề xuất *"kéo thẳng qua xe, bật `occluded=1`"*, ngược với quy tắc nhóm vừa chốt | **Không gửi bản nháp này**; nếu gửi, viết lại theo `R1`/`R2` |
+| *(chưa gửi)* | `EC-01`, `EC-02`, `EC-04`, `EC-05..08` | A/B/C | Chưa gửi | Chưa có phản hồi coach | `Giữ quy tắc v0` |
