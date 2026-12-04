@@ -1,0 +1,15 @@
+[
+  {"name": "lane", "type": "polyline", "attributes": [
+    {"name": "type", "mutable": false, "input_type": "select", "values": ["lien", "dut"], "default_value": "lien"},
+    {"name": "color", "mutable": false, "input_type": "select", "values": ["trang", "vang"], "default_value": "trang"}]},
+  {"name": "road_curb", "type": "polyline", "attributes": []},
+  {"name": "crosswalk", "type": "polygon", "attributes": []},
+  {"name": "drivable", "type": "polygon", "attributes": []},
+  {"name": "traffic_light", "type": "rectangle", "attributes": [
+    {"name": "color", "mutable": true, "input_type": "select", "values": ["do", "vang", "xanh", "tat", "khong_ro"], "default_value": "khong_ro"}]},
+  {"name": "traffic_sign", "type": "rectangle", "attributes": [
+    {"name": "group", "mutable": false, "input_type": "select", "values": ["cam", "nguy_hiem", "hieu_lenh", "chi_dan", "phu"], "default_value": "cam"}]},
+  {"name": "stop_line", "type": "polyline", "attributes": []},
+  {"name": "road_arrow", "type": "polygon", "attributes": []},
+  {"name": "road_text", "type": "polygon", "attributes": []}
+]
