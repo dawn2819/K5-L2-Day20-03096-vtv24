@@ -58,7 +58,7 @@
     <strong>1.1. Quy tắc riêng cho <code>drivable</code></strong>
     <ul>
       <li><span class="tag">R1</span><strong><code>drivable</code> không bật <code>occluded</code>.</strong> Polygon luôn vẽ vòng tránh xe và người nên phần bị che đã nằm ngoài polygon. <em>Kiểm:</em> 0% shape <code>drivable</code> có <code>occluded=1</code>.</li>
-      <li><span class="tag">R2</span><strong>Phạm vi <code>drivable</code>:</strong> làn đang chạy <strong>cộng</strong> mọi làn liền kề ngăn cách bằng <strong>vạch đứt</strong> (<code>type=dut</code>), <strong>kể cả làn ngược chiều</strong>. <strong>Dừng</strong> ở mép đường / <code>road_curb</code>, dải phân cách cứng, hoặc vạch <strong>liền / đôi liền</strong>. <strong>Luôn khoét vòng tránh</strong> xe chạy, xe dừng chờ, xe đỗ và người. <em>Kiểm:</em> không vượt vạch liền/dải phân cách, không phủ lên thân xe/người. Mẫu: <code>cvat_export/v0/vtv24_c09_annD.xml</code>.</li>
+      <li><span class="tag">R2</span><strong>Phạm vi <code>drivable</code>:</strong> toàn bộ mặt đường xe chạy được giữa hai mép đường, <strong>kể cả làn ngược chiều</strong>. Vạch sơn đứt, liền hoặc đôi liền không làm ranh giới. <strong>Dừng</strong> ở mép đường / <code>road_curb</code> hoặc dải phân cách cứng. <strong>Luôn khoét vòng tránh</strong> xe chạy, xe dừng chờ, xe đỗ và người. <em>Kiểm:</em> không vượt mép đường/dải phân cách cứng, không phủ lên thân xe/người. Mẫu: <code>cvat_export/v0/vtv24_c09_annD.xml</code>.</li>
     </ul>
   </div>
 

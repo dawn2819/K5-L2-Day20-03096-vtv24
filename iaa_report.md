@@ -48,7 +48,7 @@
 ### 1.2. Các chỗ đồng thuận thấp nhất quan sát được ở cặp `B–C` (dữ liệu cho Task 5)
 
 1. **`drivable` trên `c02` (`F1=0.000`, `IoU TB=0.372`) & `c01` (`F1=0.000`, `IoU TB=0.476`):** B khoanh toàn mặt đường giữa 2 lề (diện tích TB `166 281 px²` ở `c01`), C chỉ khoanh làn đang chạy (`82 820 px²`, bằng `0.498×` B; `c02` bằng `0.589×`). B còn bật `occluded=1` ở `20/20` shape mỗi clip, C `0/20`. → Đã chốt bằng **`R1`, `R2`** trong `guideline_v1` (`EC-09`, `EC-10`).
-2. **`lane` trên `c01` (`F1=0.367`, `lane.type kappa=0.000`) & `c02` (`F1=0.000`, lệch `14.59 px`):** Trên `c01`, B gán `type=dut` còn C gán `type=lien`; trên `c02` vạch giữa mờ nên 2 người bám vị trí/độ dài khác nhau. → Vẫn mở (`EC-02`); ảnh hưởng trực tiếp tới `R2` vì `R2` dừng `drivable` ở vạch liền.
+2. **`lane` trên `c01` (`F1=0.367`, `lane.type kappa=0.000`) & `c02` (`F1=0.000`, lệch `14.59 px`):** Trên `c01`, B gán `type=dut` còn C gán `type=lien`; trên `c02` vạch giữa mờ nên 2 người bám vị trí/độ dài khác nhau. B đã sửa `type=lien` theo review D. Theo R2 cập nhật, vạch sơn không làm ranh giới `drivable`.
 3. **`traffic_sign` (`F1=0.455`, `group kappa=0.000`) & `traffic_light` (`F1=0.192`) trên `c01`:** B tách 5 track biển có `outside=1` khi vào/ra khung và 2 cụm đèn, C giữ 3 track biển suốt 20 frame và 1 cụm đèn chính (`color kappa=1.000`). → Vẫn mở (`EC-04`).
 
 ---

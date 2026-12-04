@@ -25,10 +25,10 @@
 
 - **R1 · `drivable` không bật `occluded`.** Polygon `drivable` luôn vẽ **vòng tránh** xe và người, nên phần bị che đã nằm ngoài polygon. Mọi shape `drivable` phải có `occluded=0`.
   - *Kiểm được:* `0%` shape `drivable` có `occluded=1` trong XML.
-- **R2 · Phạm vi `drivable`.** Gồm làn đang chạy **cộng** mọi làn liền kề ngăn cách bằng **vạch đứt** (`lane.type=dut`), **kể cả làn ngược chiều**.
-  - **Dừng** ở mép đường / `road_curb`, dải phân cách cứng, hoặc vạch **liền / đôi liền** (`lane.type=lien`).
+- **R2 · Phạm vi `drivable`.** Gồm toàn bộ mặt đường xe chạy được giữa hai mép đường, **kể cả làn ngược chiều**. Vạch sơn đứt, liền hoặc đôi liền không làm ranh giới vùng này.
+  - **Dừng** ở mép đường / `road_curb` hoặc dải phân cách cứng.
   - **Luôn khoét vòng tránh** xe đang chạy, xe dừng chờ, xe đỗ và người.
-  - *Kiểm được:* polygon không vượt qua vạch liền hay dải phân cách; không phủ lên thân xe/người; ở đường 2 chiều chỉ có vạch tim đứt thì phủ cả 2 chiều.
+  - *Kiểm được:* polygon không vượt mép đường hay dải phân cách cứng; không phủ lên thân xe/người; ở đường 2 chiều phủ cả 2 chiều.
   - *Mẫu tham chiếu:* `cvat_export/v0/vtv24_c09_annD.xml` (D, `c09`).
 
 ---

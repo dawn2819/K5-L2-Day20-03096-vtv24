@@ -74,19 +74,6 @@
     <polyline frame="18" keyframe="0" outside="0" occluded="0" points="1279.00,634.00;1172.00,573.20;1025.84,523.60;929.00,497.80" z_order="0" />
     <polyline frame="19" keyframe="1" outside="0" occluded="0" points="1279.00,635.00;1175.00,574.00;1028.00,524.00;930.00,498.00" z_order="0" />
   </track>
-  <track id="5" label="crosswalk" source="manual">
-    <polygon frame="8" keyframe="1" outside="0" occluded="0" points="325.00,548.00;945.00,548.00;978.00,526.00;355.00,526.00" z_order="0" />
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="292.38,559.26;979.51,559.26;995.09,532.03;326.09,532.03" z_order="0" />
-    <polygon frame="10" keyframe="0" outside="0" occluded="0" points="253.66,572.74;1016.23,572.74;1014.18,538.72;296.07,538.72" z_order="0" />
-    <polygon frame="11" keyframe="1" outside="0" occluded="0" points="210.00,588.00;1055.00,588.00;1035.00,546.00;265.00,546.00" z_order="0" />
-    <polygon frame="12" keyframe="0" outside="0" occluded="0" points="150.40,605.85;1098.28,605.85;1057.43,553.08;233.81,553.08" z_order="0" />
-    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="83.51,626.36;1143.96,626.36;1082.14,560.91;201.44,560.91" z_order="0" />
-    <polygon frame="14" keyframe="1" outside="0" occluded="0" points="40.00,648.00;1185.00,648.00;1110.00,572.00;165.00,572.00" z_order="0" />
-    <polygon frame="15" keyframe="0" outside="0" occluded="0" points="20.04,670.38;1219.90,670.38;1142.29,592.76;122.28,592.76" z_order="0" />
-    <polygon frame="16" keyframe="0" outside="0" occluded="0" points="5.57,694.08;1251.45,694.08;1179.20,625.16;73.64,625.16" z_order="0" />
-    <polygon frame="17" keyframe="1" outside="0" occluded="0" points="0.00,719.00;1279.00,719.00;1220.00,665.00;20.00,665.00" z_order="0" />
-    <polygon frame="18" keyframe="1" outside="1" occluded="0" points="0.00,719.00;1279.00,719.00;1220.00,665.00;20.00,665.00" z_order="0" />
-  </track>
   <track id="6" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="866.00" ytl="447.00" xbr="876.00" ybr="459.00" z_order="0">
       <attribute name="group">chi_dan</attribute>

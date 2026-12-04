@@ -58,6 +58,8 @@ def main() -> None:
             for track in tracks:
                 if track.get("label") == "lane":
                     root.remove(track)
+                if clip == "c05" and track.get("label") == "crosswalk":
+                    root.remove(track)
 
         ET.indent(tree, space="  ")
         tree.write(target, encoding="utf-8", xml_declaration=True)

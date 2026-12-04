@@ -1,23 +1,18 @@
-# Memo quyết định bàn giao (`decision.md`)
-
-*(B — Vũ Văn Đằng giữ khung dữ liệu & `QCD-25..27` đã kiểm trước trong `reports/qcd_audit_b.md`; các ô `[Chờ T6]` sẽ điền bằng số đo thực ngay khi có `qc2_sheet.csv` `N>=60` và IAA `v1` lúc 12:10 — xóa phần hướng dẫn này khi chốt bản cuối)*
+# Quyết định kiểm tra lô · B (Vũ Văn Đằng, 2A202603046)
 
 ```text
-Nhóm: vtv24 (teamA)   Guideline: v1   Ngày: 04/12/2026   Dữ liệu: 10 clip / 200 frame (0 tự quay, 0 dashcam người thân, 10 Creative Commons — cùng 1 video gốc -dmbiBVPVZg)
-Mẫu kiểm: [Chờ D/E >= 60] nhãn (≥ 60) · lỗi nặng: [Chờ QC2] · lỗi chính: [Chờ QC2]% · lỗi nhẹ: [Chờ QC2]% · lỗi dữ liệu (QCD): 0 QCD-25 thiếu nguồn / 0 QCD-27 / cảnh báo unique_videos=1; QCD-26 chờ D ký duyệt ảnh
-Đồng thuận (2 overlap clip): F1 v0 B-C c01=0.291, c02=0.500 [chờ A-B, A-C] → [Chờ v1], kappa 0.596 [B-C c01] → [Chờ v1], ID switch 1/0 [B-C] → [Chờ v1]
-Quyết định: [Chờ T6: Release / Hold / Rework] — lý do: [Chờ đủ N>=60, lỗi QC2, trạng thái Form và quyết định của coach về cảnh báo unique_videos=1]
-Rủi ro còn lại: (1) 10/10 clip lấy từ cùng 1 video YouTube (-dmbiBVPVZg, CC BY), không có clip ban đêm/trời mưa; (2) 10/10 clip có biển số/mặt người cần kiểm che mờ trước khi công khai; [bổ sung thêm rủi ro v1/Form ở T6]
+Nhóm: vtv24 · Guideline: v1 nội bộ (R1/R2 theo review D) · Ngày: 04/12/2026 · Dữ liệu: 10 clip / 200 frame (10 clip Creative Commons, cùng 1 video gốc)
+Mẫu kiểm: 60 nhãn khác nhau trên clip riêng (67 dòng, 7 kiểm trùng) · lỗi nặng: 0 · lỗi chính: 13/60 = 21,67% · lỗi nhẹ: 7/60 = 11,67% · QCD-25: 0 thiếu nguồn, QCD-27: 0; QCD-26 cần duyệt ảnh nộp
+Đồng thuận trên 2 clip overlap, cặp B–C: F1 v0 = 0,396; kappa v0 = 0,596 (chỉ c01); ID switch v0 = 1 · v1 chưa đo vì thiếu bản ann3 v1 của C; chưa có team-gold
+Quyết định: REWORK · lỗi chính 21,67% vượt ngưỡng 5%; sửa các nhãn lỗi, kiểm lại mẫu và đo B–C v1 trước khi bàn giao
+Rủi ro còn lại: 10 clip từ 1 video gốc trái yêu cầu 10 video khác nhau; R1/R2 mới chốt nội bộ, chưa có mã Form lớp được coach duyệt; ảnh slide/form cần D xác nhận đã che mặt, biển số, GPS
 ```
 
----
+## Căn cứ và việc cần sửa
 
-## Bảng rà soát quy tắc quyết định (xét đúng thứ tự 1 → 5)
-
-1. [ ] Mẫu kiểm trong `qc2_sheet.csv` đạt `≥ 60` nhãn khác nhau từ clip riêng? *(Chưa đủ — chờ D/E kiểm ở T6 và tổng hợp bằng `code/qc2_summary.py`)*
-2. [ ] Có `≥ 1` lỗi **nặng** không? *(`QCD-25`: đủ 10/10 dòng nguồn `CC BY`, 0 thiếu trường bắt buộc; có cảnh báo `unique_videos=1` chờ xác nhận coach; chờ kiểm thêm phần nhãn ở `qc2_sheet.csv`)*
-3. [ ] Tỉ lệ lỗi **chính** vượt `5%` số nhãn đã kiểm không? *(`QCD-26`: 0/10 clip dính GPS, đã che mờ 2 ảnh Form #2; chờ kết quả `qc2_sheet.csv` ở T6)*
-4. [ ] Còn ca/form nào chưa rõ đang chờ coach duyệt (`Need info`) không? *(Chờ kết quả Form ở T5)*
-5. [ ] Nếu không vướng các mục 1–4 → **`Release`**.
-
-*(Ghi chú đã kiểm sẵn cho T6: `QCD-27` = **0 lỗi** trên 200/200 JPG `1280×720`, xem chi tiết tại [reports/qcd_audit_b.md](reports/qcd_audit_b.md).)*
+- Phiếu [QC2](qc2_sheet.csv) có 33 dòng của E, 17 dòng của D và 17 dòng B kiểm. B kiểm thêm 10 track `c09` bằng XML 20 frame, ba ảnh mẫu f00/f09/f19 và `check_tracks.py`. B kiểm lại 7 nhãn `c05/c06` sau bản v1. Công cụ [tổng hợp](code/qc2_summary.py) loại 7 dòng trùng và cho N = 60, 13 lỗi chính, 7 lỗi nhẹ.
+- Lỗi chính vượt ngưỡng ngay cả trước phần kiểm bổ sung. Quy tắc ở đề lab yêu cầu **Rework** khi tỉ lệ lỗi chính > 5%. Sau khi sửa nhãn phải kiểm lại mẫu trên bản cuối.
+- `c05` và `c06` thiếu các lane đã bỏ do đường vẽ cũ không bám vạch sơn. Polygon `drivable` của B vẫn phủ lên xe dù cờ `occluded` đã tắt. Track `crosswalk` ở `c05` thực ra phủ lên các mũi tên trên đường trong f08–f17, nên B đã xóa nhãn sai đó khỏi v1. B cần sửa hình `drivable` và gán bổ sung lane khi thấy vạch thật.
+- `c09` v1 có cảnh báo QCV-23 trên các track 0, 1, 2, 3, 9 trong mẫu B kiểm. D phụ trách sửa clip này.
+- Form #2 cũ của B đề xuất kéo polygon qua xe và bật `occluded`. Đề xuất đó trái R1. Dùng bản R1/R2 đã ghi trong [guideline v1](guideline_v1.md) khi gửi form chính thức. Trong [edge case](edge_cases.csv), R1/R2 có mã nội bộ và trạng thái chưa gửi Form lớp.
+- Đồng thuận v1 và so với team-gold sẽ được điền khi C nộp `ann3` v1 và nhóm chốt team-gold. Không dùng số v0 thay cho v1.
