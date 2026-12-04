@@ -47,7 +47,7 @@
     - Khung trùng một phần với đèn thật (`#6`).
     - Khung lệch khỏi vật (`#10`).
   - Riêng đồng hồ đếm ngược trên cần vươn bị tách thành 2 track (`#5`, `#8`). `prelabel_eval.py` vẫn ghi `0` ID switch vì cả hai đều bị xoá, không ghép được với track nào sau sửa.
-  - **Đề xuất:** với lớp `traffic_light`, chỉ giữ khung khi cùng lúc thoả hai điều kiện: tỉ lệ cao/rộng > 1,5 (đèn dọc), và không nằm trong khung đèn khác. Bộ lọc này loại được cả 5 track trên mà không mất `#2`, `#3`, `#4`.
+  - **Đề xuất:** với lớp `traffic_light`, chỉ giữ khung khi cùng lúc thoả hai điều kiện: tỉ lệ cao/rộng > 1,5 (đèn dọc), và không nằm trong khung đèn khác. Bộ lọc này loại được 4/5 track (`#5`, `#6`, `#7`, `#8`) mà vẫn giữ `#2`, `#3`, `#4`. Riêng `#10` (34×61 px, tỉ lệ 1,8) vẫn lọt qua, phải xoá tay.
 
 ### 2.2. Đo tự động toàn bộ `15` track gốc bằng `prelabel_eval.py` (`teamA_c03_prelabel_cvat.xml` → `teamA_c03_edited_b.xml`)
 
