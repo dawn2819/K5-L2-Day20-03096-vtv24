@@ -210,52 +210,50 @@
       <div class="grid-3">
         <div class="kpi-box">
           <div class="kpi-label">Clip / Frame hợp lệ (10:05)</div>
-          <div class="kpi-val">[10] clip / [200] frame</div>
+          <div class="kpi-val">10 clip / 200 frame</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Nguồn (sources.csv)</div>
-          <div class="kpi-val">[ ] Tự quay · [ ] Dashcam · [ ] CC</div>
+          <div class="kpi-val">0 Tự quay · 0 Dashcam · 10 CC BY</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Clip loại &amp; lý do</div>
-          <div class="kpi-val">[N] clip loại ([lý do])</div>
+          <div class="kpi-val">0 clip loại (cả 10 cắt từ 1 video CC BY)</div>
         </div>
       </div>
       <div class="grid-2">
         <div class="card">
           <h3>Phân bố loại cảnh &amp; chất lượng</h3>
           <ul>
-            <li><strong>Giao lộ có đèn:</strong> [ ] clip (≥ 2)</li>
-            <li><strong>Đường có vạch rõ:</strong> [ ] clip (≥ 2)</li>
-            <li><strong>Hẻm / vạch mờ / không vạch:</strong> [ ] clip (≥ 2)</li>
-            <li><strong>Đoạn nhiều biển báo:</strong> [ ] clip (≥ 2) · <strong>Đêm/mưa:</strong> [ ] clip</li>
-            <li><strong>Vấn đề dữ liệu ghi nhận:</strong> [chữ GPS/giờ, chói, xe máy che…]</li>
+            <li><strong>Giao lộ có đèn:</strong> 2 clip (c01, c03)</li>
+            <li><strong>Đường có vạch rõ:</strong> 3 clip (c04, c05, c10)</li>
+            <li><strong>Hẻm / vạch mờ / không vạch:</strong> 2 clip (c02, c08)</li>
+            <li><strong>Đoạn nhiều biển báo:</strong> 3 clip (c06, c07, c09) · <strong>Đêm/mưa:</strong> 0 clip</li>
+            <li><strong>Vấn đề dữ liệu ghi nhận:</strong> không có chữ GPS/giờ; bóng cây làm vạch mờ; xe máy che vạch; 10 clip chung 1 video gốc</li>
           </ul>
-          <div class="img-placeholder" style="margin-top: 10px;">
-            [Chèn ảnh contact_sheet thu nhỏ hoặc 1–2 frame tiêu biểu — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
-          </div>
+          <img src="../reports/evidence/ec05_07_c03_f00_blur.jpg" alt="ảnh đã làm mờ" style="width:100%;max-height:150px;object-fit:contain;border-radius:6px;margin-top:8px;" />
         </div>
         <div class="card">
           <h3>Pre-label trên clip thử c03 (20 frame)</h3>
-          <p style="font-size: 15px; margin-bottom: 10px;"><strong>Model thực chạy:</strong> [Tên model] cho lớp [lớp]</p>
+          <p style="font-size: 15px; margin-bottom: 10px;"><strong>Model thực chạy:</strong> yolo26s (traffic_light) · yoloe-26s-seg (traffic_sign, lane) · sam2.1_b (drivable, road_curb)</p>
           <table>
             <thead>
-              <tr><th>Chỉ số trên N=[ ] track máy</th><th>Số lượng</th><th>Tỉ lệ</th></tr>
+              <tr><th>Chỉ số trên N=15 track máy</th><th>Số lượng</th><th>Tỉ lệ</th></tr>
             </thead>
             <tbody>
-              <tr><td>Giữ nguyên (accept)</td><td>[ ]</td><td>[ ]%</td></tr>
-              <tr><td>Phải sửa (edit)</td><td>[ ]</td><td>[ ]%</td></tr>
-              <tr><td>Phải xoá (delete)</td><td>[ ]</td><td>[ ]%</td></tr>
-              <tr><td>Bỏ sót (missed - vẽ thêm)</td><td>[ ]</td><td>(riêng)</td></tr>
-              <tr><td>ID switch trước sửa</td><td>[ ] lần</td><td>—</td></tr>
+              <tr><td>Giữ nguyên (accept)</td><td>2</td><td>13,3%</td></tr>
+              <tr><td>Phải sửa (edit)</td><td>3</td><td>20,0%</td></tr>
+              <tr><td>Phải xoá (delete)</td><td>10</td><td>66,7%</td></tr>
+              <tr><td>Bỏ sót (missed - vẽ thêm)</td><td>4</td><td>(riêng)</td></tr>
+              <tr><td>ID switch trước sửa</td><td>0 lần</td><td>—</td></tr>
             </tbody>
           </table>
-          <p style="font-size: 14px; margin-top: 10px;"><strong>Kết luận dùng Round 1:</strong> [Chốt dùng lớp nào / 3 lỗi bỏ sót cảnh VN]</p>
+          <p style="font-size: 14px; margin-top: 10px;"><strong>Kết luận dùng Round 1:</strong> giữ pre-label cho drivable, road_curb, đèn lớn; gán tay lane, biển cấm, đèn đếm ngược. 3 chỗ model bỏ sót: biển cấm rẽ trái, vạch vàng kép dưới bóng cây, đồng hồ đếm ngược bị nhận thành đèn (EC-05, 06, 07)</p>
         </div>
       </div>
     </div>
     <div class="slide-footer">
-      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>Nhóm: vtv24 · Lab Day 20 Road/SVM</span>
       <span>04/12/2026</span>
     </div>
   </section>
@@ -280,10 +278,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>A</strong></td><td>Đinh Hồng Hải</td><td>Data lead + Annotator 1</td><td>c01, c02 (ann1) + c03, c04</td><td>Reviewer (chốt team-gold, đo IAA v1)</td></tr>
+            <tr><td><strong>A</strong></td><td>Đinh Hồng Hải</td><td>Data lead, pre-label c01–c04</td><td>Không nộp ann1 → bị bỏ qua khi đo đồng thuận</td><td>—</td></tr>
             <tr><td><strong>B</strong></td><td>Vũ Văn Đằng (2A202603046)</td><td>Annotator 2</td><td>c01, c02 (ann2) + c05, c06</td><td>Guideline owner (QCD-25..27, decision.md)</td></tr>
-            <tr><td><strong>C</strong></td><td>[Tên C]</td><td>Annotator 3</td><td>c01, c02 (ann3) + c07, c08</td><td>Annotator (sửa ann3 theo v1, gom qc2_sheet)</td></tr>
-            <tr><td><strong>D</strong></td><td>[Tên D]</td><td>Reviewer</td><td>c09 + kiểm chéo + IAA v0</td><td>Annotator (sửa ann1 theo v1, kiểm ≥30 nhãn)</td></tr>
+            <tr><td><strong>C</strong></td><td>Nguyễn Việt Anh</td><td>Annotator 3</td><td>c01, c02 (ann3) + c07, c08</td><td>Annotator (sửa ann3 theo v1, gom qc2_sheet)</td></tr>
+            <tr><td><strong>D</strong></td><td>Chu Thiên Phú</td><td>Reviewer</td><td>c09 + review A, B, C + handoff + edge cases</td><td>Annotator c09 v1 + chốt team-gold, đo IAA v1, kiểm 17 nhãn</td></tr>
             <tr><td><strong>E</strong></td><td>Bùi Thảo Linh (2A202603093)</td><td>Guideline owner</td><td>c10 + sources + guideline + slide</td><td>Annotator (sửa ann2 theo v1, kiểm ≥30 nhãn)</td></tr>
           </tbody>
         </table>
@@ -293,14 +291,14 @@
           <h3>Thiết kế Overlap &amp; Làm việc độc lập</h3>
           <ul>
             <li><strong>2 overlap clip khó nhất:</strong> <code>c01</code> (giao lộ có đèn · Hoàng Diệu) &amp; <code>c02</code> (hẻm–vạch mờ · Chùa Láng).</li>
-            <li><strong>3 bản độc lập:</strong> A, B, C ngồi tách nhau, không trao đổi đến Task 5.</li>
+            <li><strong>Bản độc lập:</strong> B, C gán tách nhau, không trao đổi đến Task 5; A chỉ nộp pre-label nên chỉ đo cặp B–C.</li>
             <li><strong>8 clip riêng:</strong> <code>c03–c10</code> (tổng 10 clip × 20 frame = 200 frame).</li>
           </ul>
         </div>
         <div class="card">
           <h3>Kiểm soát thay đổi &amp; Phiên bản</h3>
           <ul>
-            <li><strong>Guideline v0 → v1:</strong> chỉ đưa vào <code>v1</code> thay đổi có mã form <code>CR-...</code> được coach <code>Approve</code>.</li>
+            <li><strong>Guideline v0 → v1:</strong> 2 quy tắc R1, R2 (CR-1, CR-2 nội bộ, không gửi Form lớp), ghi trong <code>changelog.md</code>.</li>
             <li><strong>Tách thư mục XML:</strong> giữ riêng <code>cvat_export/v0/</code>, <code>v1/</code> và <code>team-gold/</code> để đối chiếu công bằng.</li>
           </ul>
         </div>
@@ -320,7 +318,7 @@
     </div>
     <div class="slide-body">
       <div class="card">
-        <h3>So sánh chỉ số trên 2 overlap clip c01, c02 (trung bình 3 cặp A–B, A–C, B–C)</h3>
+        <h3>So sánh chỉ số trên 2 overlap clip c01, c02 (cặp B–C; A chỉ có pre-label)</h3>
         <table>
           <thead>
             <tr>
@@ -359,7 +357,7 @@
       </div>
     </div>
     <div class="slide-footer">
-      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>Nhóm: vtv24 · Lab Day 20 Road/SVM</span>
       <span>04/12/2026</span>
     </div>
   </section>
@@ -374,44 +372,40 @@
       <div class="grid-3">
         <div class="kpi-box">
           <div class="kpi-label">Số ca trong edge_cases.csv</div>
-          <div class="kpi-val">[ ] ca (≥ 5)</div>
+          <div class="kpi-val">9 ca (A 4 · B 4 · C 1)</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Số Form đã gửi (CR-...)</div>
-          <div class="kpi-val">[ ] form (≥ 3)</div>
+          <div class="kpi-val">0 form (2 quy tắc chốt nội bộ)</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Phản hồi từ Coach</div>
-          <div class="kpi-val">[ ] Approve · [ ] Need info · [ ] Reject</div>
+          <div class="kpi-val">Không có (chưa gửi Form lớp)</div>
         </div>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Ca 1: [EC-01] · Form [CR-teamX-01] · [Approve]</h3>
+          <h3>Ca 1: EC-03 + EC-09 · CR-2 + CR-1 (nội bộ) · Áp dụng ở v1</h3>
           <ul>
-            <li><strong>Clip / Frame / Loại (A–D):</strong> [c01 f08–f14 · Loại B]</li>
-            <li><strong>Khác biệt giữa người gán:</strong> ann1 [...], ann2/ann3 [...]</li>
-            <li><strong>Quy tắc đề xuất &amp; tác động:</strong> [...] ([N] track)</li>
+            <li><strong>Clip / Frame / Loại (A–D):</strong> c01, c02 f00–f19 · Loại B</li>
+            <li><strong>Khác biệt giữa người gán:</strong> ann2 (B) phủ cả mặt đường, bật occluded 20/20; ann3 (C) chỉ phủ làn đang chạy</li>
+            <li><strong>Quy tắc đề xuất &amp; tác động:</strong> drivable không bật occluded; phủ tới mép đường, vòng tránh xe (9 track drivable) → F1 drivable 0 → 1,00 / 0,95</li>
           </ul>
-          <div class="img-placeholder" style="margin-top: 8px;">
-            [Ảnh frame Ca 1 — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
-          </div>
+          <img src="../reports/evidence/form2_b_c01_f00_blur.jpg" alt="ảnh đã làm mờ" style="width:100%;max-height:140px;object-fit:contain;border-radius:6px;margin-top:8px;" />
         </div>
         <div class="card">
-          <h3>Ca 2: [EC-02] · Form [CR-teamX-02] · [Trạng thái]</h3>
+          <h3>Ca 2: EC-08 · Không cần form (loại A)</h3>
           <ul>
-            <li><strong>Clip / Frame / Loại (A–D):</strong> [c02 f05–f11 · Loại B/C]</li>
-            <li><strong>Khác biệt giữa người gán:</strong> ann1 [...], ann2/ann3 [...]</li>
-            <li><strong>Kết quả xử lý của Coach:</strong> [Approve / Need info / Reject + lý do]</li>
+            <li><strong>Clip / Frame / Loại (A–D):</strong> c01 f00–f19 (ảnh f10) · Loại A</li>
+            <li><strong>Khác biệt giữa người gán:</strong> bên trái có cả bó vỉa lẫn vạch sơn; B chỉ gán road_curb, C chỉ gán lane</li>
+            <li><strong>Kết quả xử lý:</strong> lỗi bỏ sót của người gán (gửi form sẽ bị Reject) → mỗi người bổ sung, road_curb F1 0 → 1,00</li>
           </ul>
-          <div class="img-placeholder" style="margin-top: 8px;">
-            [Ảnh frame Ca 2 — ĐÃ LÀM MỜ biển số, mặt người &amp; che GPS]
-          </div>
+          <img src="../reports/evidence/ec02_ec08_c01_f10_blur.jpg" alt="ảnh đã làm mờ" style="width:100%;max-height:140px;object-fit:contain;border-radius:6px;margin-top:8px;" />
         </div>
       </div>
     </div>
     <div class="slide-footer">
-      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>Nhóm: vtv24 · Lab Day 20 Road/SVM</span>
       <span>04/12/2026</span>
     </div>
   </section>
@@ -432,10 +426,10 @@
             </thead>
             <tbody>
               <tr><td>Tổng mẫu clip riêng</td><td>60 nhãn khác nhau (67 dòng, 7 trùng)</td><td>≥ 60 nhãn</td></tr>
-              <tr><td>F1 so với team-gold</td><td>Chưa đo, thiếu team-gold</td><td>≥ 0,85 đạt tối đa</td></tr>
+              <tr><td>F1 so với team-gold</td><td>B 0,632 / 0,750 · C 0,917 / 0,988 (c01 / c02)</td><td>≥ 0,85 đạt tối đa</td></tr>
               <tr><td>Lỗi nặng (gồm QCD-25)</td><td>0 lỗi</td><td>0 (≥ 1 → Rework / Hold)</td></tr>
               <tr><td>Lỗi chính</td><td>13/60 = 21,67% → sau Rework 0/60</td><td>≤ 5% mẫu kiểm</td></tr>
-              <tr><td>Lỗi nhẹ</td><td>7/60 = 11,67% (0 QCD-27)</td><td>Ghi nhận để sửa</td></tr>
+              <tr><td>Lỗi nhẹ</td><td>7/60 = 11,67% → sau Rework 0/60</td><td>Ghi nhận để sửa</td></tr>
             </tbody>
           </table>
         </div>
@@ -449,7 +443,7 @@
       </div>
       <div class="decision-banner">
         <strong>QUYẾT ĐỊNH: RELEASE</strong> (sau 1 vòng Rework). Lần 1: 13/60 lỗi chính = 21,67% → Rework; kiểm lại sau khi sửa: 0 lỗi nặng, 0/60 lỗi chính.<br />
-        <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> 10 clip từ 1 video gốc; thiếu ann3 v1 và team-gold để đo đồng thuận; R1/R2 chưa có mã Form lớp.</span>
+        <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> 10 clip từ 1 video gốc; bản sửa của B (c03, c05, c06) do Reviewer D xác nhận trực tiếp, không có trong repo; R1/R2 chốt nội bộ, chưa có mã Form lớp.</span>
       </div>
     </div>
     <div class="slide-footer">

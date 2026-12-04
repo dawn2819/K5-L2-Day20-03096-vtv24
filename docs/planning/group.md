@@ -21,8 +21,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | **A** | Đinh Hồng Hải (03096) | Người rành dòng lệnh | Data lead + Annotator 1 | Reviewer | Overlap `c01`, `c02` (bản `ann1`) + riêng `c03`, `c04` | Slide 1: Dữ liệu & pre-label |
 | **B** | Vũ Văn Đằng (2A202603046) | Thành viên | Annotator 2 | Guideline owner | Overlap `c01`, `c02` (bản `ann2`) + riêng `c05`, `c06` | Slide 5: Quyết định + bài học |
-| **C** | `[Điền tên thật]` | Thành viên | Annotator 3 | Annotator | Overlap `c01`, `c02` (bản `ann3`) + riêng `c07`, `c08` | Slide 4: Edge case & form |
-| **D** | `[Điền tên thật]` | Thành viên | Reviewer | Annotator | Riêng `c09` | Slide 3: Đồng thuận v0 → v1 |
+| **C** | Nguyễn Việt Anh | Thành viên | Annotator 3 | Annotator | Overlap `c01`, `c02` (bản `ann3`) + riêng `c07`, `c08` | Slide 4: Edge case & form |
+| **D** | Chu Thiên Phú | Thành viên | Reviewer | Annotator | Riêng `c09` | Slide 3: Đồng thuận v0 → v1 |
 | **E** | Bùi Thảo Linh (2A202603093) | Thành viên | Guideline owner | Annotator | Riêng `c10` | Slide 2: Quy trình & phân vai; xuất `present.pdf` |
 
 ---
