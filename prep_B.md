@@ -131,3 +131,13 @@ python code/check_tracks.py cvat_export/v0/teamA_c01_ann2.xml cvat_export/v0/tea
   - **Quy tắc v0 và bất đồng:** Mục 1 `guideline_v0.md` quy định không gán xe và *"giữ nguyên nhãn phần tử đường đó và bật cờ `occluded`"*, nhưng chưa nêu rõ trên hẻm 2 chiều không dải phân cách (`c02`) thì `drivable` khoanh **toàn mặt đường giữa 2 lề** (cách của B, `F1=0.000`) hay **chỉ khoanh nửa đường bên phải vạch tim** (cách của C), và có tính phần dưới xe đỗ sát lề hay không; đồng thời ở `c01`, B không khoét lỗ quanh xe ô tô (phủ qua + `occluded=1`) và gán vạch tim là `dut`, còn C khoét quanh xe và gán `lien`.
   - **Quy tắc đề xuất:** Trên đường không có dải phân cách cứng giữa 2 chiều, `drivable` khoanh **toàn bộ mặt đường lưu thông được giữa hai `road_curb`** (loại trừ phần xe đỗ cố định thành hàng sát lề), **không khoét lỗ** quanh xe đang chạy/đứng chờ ngắn hạn mà kéo thẳng polygon qua và bật `occluded=1`. Kiểm lại bằng cách rà `20` frame trên CVAT không thấy vết khoét chữ V và đo lại `iaa_video.py` lớp `drivable`.
   - **Ảnh hưởng:** Tối thiểu `2` track `drivable` ở clip chung (`c01`, `c02`) + các clip `c08`, `c10` ở vòng 2 nếu coach duyệt.
+
+---
+
+### Các phần việc T5–T7 B đã làm trước xong (không phải đợi)
+
+- **Ảnh bằng chứng đã che mờ (`QCD-26`):** [form2_b_c02_f00_blur.jpg](reports/evidence/form2_b_c02_f00_blur.jpg), [form2_b_c01_f00_blur.jpg](reports/evidence/form2_b_c01_f00_blur.jpg) (tạo qua [code/make_form2_evidence.py](code/make_form2_evidence.py)).
+- **Bản Form #2 hoàn chỉnh & lệnh T6:** [docs/b_form2_and_t6_prep.md](docs/b_form2_and_t6_prep.md).
+- **Báo cáo kiểm lô `QCD-25..27` (`200` frame):** [reports/qcd_audit_b.md](reports/qcd_audit_b.md).
+- **Script tổng hợp phiếu QC 2 (T6):** [code/qc2_summary.py](code/qc2_summary.py).
+- **Khung [decision.md](decision.md) & Slide 5 ([present_template.md](present_template.md) / [present_template.html](present_template.html)):** đã điền sẵn số liệu dữ liệu/QCD và bài học v0, giữ `[Chờ T6]` cho các ô phụ thuộc D/A/E.

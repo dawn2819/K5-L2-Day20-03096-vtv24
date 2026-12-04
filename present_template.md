@@ -69,12 +69,12 @@
 
 ---
 
-## Slide 5 · Quyết định bàn giao & Bài học *(Phụ trách: **B** · ~45″)*
+## Slide 5 · Quyết định bàn giao & Bài học *(Phụ trách: **B** — Vũ Văn Đằng · ~45″)*
 
 - **Kết quả kiểm mẫu Phiếu QC 2 (`qc2_sheet.csv`):**
-  - Tổng nhãn đã kiểm (clip riêng): `[ ]` nhãn (`≥ 60`) + so `team-gold` F1 = `[ ]`
-  - Lỗi nặng: `[ ]` · Lỗi chính: `[ ]` (`[ ]%`, ngưỡng `≤ 5%`) · Lỗi nhẹ: `[ ]` · Lỗi dữ liệu (`QCD-25..27`): `[ ]`
-- **Quyết định cuối cùng:** **`[RELEASE / HOLD / REWORK]`**
-  - Lý do theo quy tắc: `[...]`
-  - Rủi ro còn lại: `[...]`
-- **1 bài học lớn nhất của nhóm:** `[...]`
+  - Tổng nhãn đã kiểm (clip riêng): `[Chờ đủ D+E >= 60]` nhãn (`≥ 60`) + so `team-gold` F1 = `[Chờ T6]`
+  - Lỗi nặng: `[Chờ QC2]` · Lỗi chính: `[Chờ QC2]` (`[Chờ QC2]%`, ngưỡng `≤ 5%`) · Lỗi nhẹ: `[Chờ QC2]` · Lỗi dữ liệu (`QCD-25..27`): `0` lỗi nguồn thiếu trường / `0` `QCD-27` (cảnh báo `unique_videos=1`; `QCD-26` chờ D ký duyệt ảnh)
+- **Quyết định cuối cùng:** **`[CHỜ T6: RELEASE / HOLD / REWORK]`**
+  - Lý do theo quy tắc: `[Áp đúng thứ tự 1–5 khi đủ N>=60, số lỗi QC2, kết quả Form và chốt coach về unique_videos=1]`
+  - Rủi ro còn lại: `10/10` clip cắt từ `1` video YouTube (`-dmbiBVPVZg`, `CC BY`), chưa có cảnh đêm/mưa; `10/10` clip có mặt/biển số cần che mờ (`QCD-26`); `[bổ sung tồn đọng v1/Form ở T6]`.
+- **1 bài học lớn nhất của nhóm:** Đo thực tế sớm giúp phát hiện đúng nút thắt: pre-label `c03` chỉ giữ nguyên `13.3%` (`2/15`), xoá `66.7%` (`10/15`) và sót `100%` `lane`; ở overlap `v0`, `B–C` chỉ đạt `F1=0.291` (`c01`) và `0.500` (`c02`) vì `v0` chưa chốt rõ ranh giới `drivable` 2 chiều (`EC-03`). Nếu thu thập lại: thu thập đủ **10 video nguồn độc lập** (có thêm tối thiểu 1 cảnh đêm/mưa) thay vì cắt 10 đoạn từ 1 video.
