@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <annotations>
   <version>1.1</version>
   <meta>
@@ -8,13 +8,13 @@
       <size>20</size>
       <mode>annotation</mode>
       <overlap>0</overlap>
-      <bugtracker />
+      <bugtracker></bugtracker>
       <created>2026-12-04 05:13:25.884813+00:00</created>
-      <updated>2026-12-04 05:54:54.602374+00:00</updated>
+      <updated>2026-12-04 13:17:43.021517+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
-      <frame_filter />
+      <frame_filter></frame_filter>
       <segments>
         <segment>
           <id>17</id>
@@ -127,7 +127,7 @@ phu</values>
         </label>
       </labels>
     </task>
-    </meta>
+  </meta>
   <track id="0" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="1" points="0.00,547.90;389.50,482.20;534.20,460.80" z_order="0">
     </polyline>
@@ -155,7 +155,7 @@ phu</values>
     </polyline>
     <polyline frame="12" keyframe="1" outside="0" occluded="0" points="0.00,577.00;360.00,507.80;579.00,469.20" z_order="0">
     </polyline>
-    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="0.00,570.00;380.00,506.40;587.00,469.60" z_order="0">
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="0.00,578.05;380.00,506.40;587.00,469.60" z_order="0">
     </polyline>
     <polyline frame="14" keyframe="1" outside="0" occluded="0" points="0.00,579.10;400.00,505.00;595.00,470.00" z_order="0">
     </polyline>
@@ -528,39 +528,39 @@ phu</values>
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="6" keyframe="0" outside="0" occluded="0" points="558.16,717.98;550.56,664.80;553.78,548.12;556.32,526.30;561.70,504.92;567.20,493.14" z_order="0">
+    <polyline frame="6" keyframe="0" outside="0" occluded="0" points="559.29,718.13;551.57,665.40;554.23,547.91;556.51,526.76;561.97,505.02;567.48,493.26" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="7" keyframe="0" outside="0" occluded="0" points="557.02,717.36;550.92,667.60;556.86,552.24;560.94,522.90;565.90,504.64;572.00,492.38" z_order="0">
+    <polyline frame="7" keyframe="0" outside="0" occluded="0" points="559.27,717.66;552.94,668.80;557.77,551.82;561.32,523.83;566.44,504.84;572.56,492.62" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="8" keyframe="0" outside="0" occluded="0" points="555.88,716.74;551.28,670.40;559.94,556.36;565.56,519.50;570.10,504.36;576.80,491.62" z_order="0">
+    <polyline frame="8" keyframe="0" outside="0" occluded="0" points="559.26,717.20;554.30,672.20;561.30,555.73;566.12,520.89;570.91,504.66;577.63,491.98" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="9" keyframe="0" outside="0" occluded="0" points="554.74,716.12;551.64,673.20;563.02,560.48;570.18,516.10;574.30,504.08;581.60,490.86" z_order="0">
+    <polyline frame="9" keyframe="0" outside="0" occluded="0" points="559.24,716.73;555.67,675.60;564.83,559.64;570.93,517.96;575.38,504.48;582.71,491.34" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="10" keyframe="1" outside="0" occluded="0" points="553.60,715.50;552.00,676.00;566.10,564.60;574.80,512.70;578.50,503.80;586.40,490.10" z_order="0">
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" points="559.23,716.26;557.04,679.00;568.37,563.56;575.74,515.02;579.85,504.30;587.79,490.70" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="11" keyframe="0" outside="0" occluded="0" points="563.72,716.40;562.44,684.80;573.71,566.63;581.30,513.94;585.40,504.52;593.98,490.54" z_order="0">
+    <polyline frame="11" keyframe="0" outside="0" occluded="0" points="568.22,717.01;566.47,687.20;575.52,565.79;582.05,515.80;586.48,504.92;595.09,491.02" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="12" keyframe="0" outside="0" occluded="0" points="573.84,717.30;572.88,693.60;580.58,578.64;582.06,558.68;587.80,515.18;592.30,505.24;601.56,490.98" z_order="0">
+    <polyline frame="12" keyframe="0" outside="0" occluded="0" points="577.22,717.76;575.90,695.40;581.94,578.01;583.42,558.05;588.36,516.57;593.11,505.54;602.39,491.34" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="13" keyframe="0" outside="0" occluded="0" points="583.96,718.20;583.32,702.40;587.82,585.66;590.04,555.72;594.30,516.42;599.20,505.96;609.14,491.42" z_order="0">
+    <polyline frame="13" keyframe="0" outside="0" occluded="0" points="586.21,718.50;585.34,703.60;588.73,585.24;590.95,555.30;594.68,517.35;599.74,506.16;609.70,491.66" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
-    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="593.92,715.15;595.06,592.68;598.02,552.76;600.80,517.66;606.10,506.68;616.72,491.86" z_order="0">
+    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="594.99,715.53;595.51,592.47;598.47,552.55;600.99,518.12;606.37,506.78;617.00,491.98" z_order="0">
       <attribute name="type">lien</attribute>
       <attribute name="color">trang</attribute>
     </polyline>
@@ -674,81 +674,9 @@ phu</values>
     </polygon>
     <polygon frame="17" keyframe="1" outside="0" occluded="1" points="1023.50,720.00;973.20,685.60;947.70,686.70;891.30,628.00;1024.60,687.30;997.50,683.30;1051.80,720.00" z_order="0">
     </polygon>
-    <polygon frame="18" keyframe="1" outside="0" occluded="1" points="1025.20,720.00;987.60,680.60;1066.70,720.00" z_order="0">
+    <polygon frame="18" keyframe="1" outside="1" occluded="1" points="1025.20,720.00;987.60,680.60;1066.70,720.00" z_order="0">
     </polygon>
     <polygon frame="19" keyframe="1" outside="1" occluded="0" points="1025.20,720.00;987.60,680.60;1066.70,720.00" z_order="0">
-    </polygon>
-  </track>
-  <track id="12" label="crosswalk" source="manual">
-    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="20.37,539.05;380.98,483.57;336.02,473.53;19.89,505.09" z_order="0">
-    </polygon>
-    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="16.29,540.48;367.78,485.20;319.18,475.16;16.25,505.19" z_order="0">
-    </polygon>
-    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="12.22,541.91;354.59,486.82;302.33,476.80;12.61,505.29" z_order="0">
-    </polygon>
-    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="8.15,543.34;341.39,488.45;285.49,478.43;8.98,505.40" z_order="0">
-    </polygon>
-    <polygon frame="4" keyframe="0" outside="0" occluded="0" points="4.07,544.77;328.20,490.07;268.64,480.07;5.34,505.50" z_order="0">
-    </polygon>
-    <polygon frame="5" keyframe="1" outside="0" occluded="0" points="0.00,546.20;315.00,491.70;251.80,481.70;1.70,505.60" z_order="0">
-    </polygon>
-    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="1.06,546.86;279.60,500.02;221.10,484.48;2.06,509.99" z_order="0">
-    </polygon>
-    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="2.12,547.52;244.20,508.34;190.40,487.26;1.70,505.60;3.14,523.16" z_order="0">
-    </polygon>
-    <polygon frame="8" keyframe="0" outside="0" occluded="0" points="3.18,548.18;208.80,516.66;159.70,490.04;1.70,505.60;3.86,531.94" z_order="0">
-    </polygon>
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="4.24,548.84;173.40,524.98;129.00,492.82;1.70,505.60;4.58,540.72" z_order="0">
-    </polygon>
-    <polygon frame="10" keyframe="1" outside="0" occluded="0" points="5.30,549.50;138.00,533.30;98.30,495.60;1.70,505.60" z_order="0">
-    </polygon>
-    <polygon frame="11" keyframe="1" outside="0" occluded="0" points="0.00,549.00;37.10,540.50;40.90,506.60;1.70,505.60" z_order="0">
-    </polygon>
-    <polygon frame="12" keyframe="1" outside="1" occluded="0" points="1.33,549.12;62.33,538.70;65.18,513.28;55.25,503.85;1.70,505.60" z_order="0">
-    </polygon>
-    <polygon frame="15" keyframe="1" outside="1" occluded="0" points="5.30,549.50;138.00,533.30;98.30,495.60;1.70,505.60" z_order="0">
-    </polygon>
-  </track>
-  <track id="13" label="crosswalk" source="manual">
-    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="421.16,474.96;517.29,463.48;555.55,461.09;532.59,455.35;479.50,457.74;418.29,464.44" z_order="0">
-    </polygon>
-    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="413.70,476.49;515.85,463.87;555.55,461.09;532.77,455.82;480.46,458.21;411.59,465.49" z_order="0">
-    </polygon>
-    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="406.25,478.02;514.41,464.25;555.55,461.09;532.95,456.29;481.42,458.69;404.89,466.54" z_order="0">
-    </polygon>
-    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="398.80,479.54;512.97,464.63;555.55,461.09;533.14,456.76;482.38,459.16;398.19,467.60" z_order="0">
-    </polygon>
-    <polygon frame="4" keyframe="0" outside="0" occluded="0" points="391.35,481.07;511.54,465.02;555.55,461.09;533.32,457.23;483.34,459.63;391.50,468.65" z_order="0">
-    </polygon>
-    <polygon frame="5" keyframe="1" outside="0" occluded="0" points="383.90,482.60;510.10,465.40;555.55,461.09;533.50,457.70;484.30,460.10;384.80,469.70" z_order="0">
-    </polygon>
-    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="368.50,485.86;506.94,466.64;558.42,461.57;538.56,457.98;485.84,460.86;369.32,472.10" z_order="0">
-    </polygon>
-    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="353.10,489.12;503.78,467.88;561.29,462.05;543.62,458.26;487.38,461.62;353.84,474.50" z_order="0">
-    </polygon>
-    <polygon frame="8" keyframe="0" outside="0" occluded="0" points="337.70,492.38;500.62,469.12;564.16,462.54;548.68,458.54;488.92,462.38;338.36,476.90" z_order="0">
-    </polygon>
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="322.30,495.64;497.46,470.36;567.03,463.02;553.74,458.82;490.46,463.14;322.88,479.30" z_order="0">
-    </polygon>
-    <polygon frame="10" keyframe="1" outside="0" occluded="0" points="306.90,498.90;494.30,471.60;569.90,463.50;558.80,459.10;492.00,463.90;307.40,481.70" z_order="0">
-    </polygon>
-    <polygon frame="11" keyframe="1" outside="0" occluded="0" points="283.80,501.00;492.10,472.84;575.26,463.98;562.49,460.11;488.84,464.86;284.10,485.50" z_order="0">
-    </polygon>
-    <polygon frame="12" keyframe="1" outside="0" occluded="0" points="256.90,506.60;489.90,474.08;580.62,464.46;561.32,460.68;485.68,465.82;255.00,492.60" z_order="0">
-    </polygon>
-    <polygon frame="13" keyframe="1" outside="0" occluded="0" points="223.00,511.70;487.70,475.32;585.98,464.94;560.15,461.26;482.52,466.78;223.00,495.30" z_order="0">
-    </polygon>
-    <polygon frame="14" keyframe="1" outside="0" occluded="0" points="179.60,519.90;485.50,476.56;591.34,465.42;558.97,461.83;479.36,467.74;179.60,501.70" z_order="0">
-    </polygon>
-    <polygon frame="15" keyframe="1" outside="0" occluded="0" points="115.10,540.50;483.30,477.80;596.70,465.90;557.80,462.40;476.20,468.70;121.80,508.00" z_order="0">
-    </polygon>
-    <polygon frame="16" keyframe="1" outside="0" occluded="0" points="33.20,558.30;481.98,479.35;597.90,466.85;558.15,463.95;471.53,471.10;38.30,520.00" z_order="0">
-    </polygon>
-    <polygon frame="17" keyframe="1" outside="0" occluded="0" points="0.00,571.00;480.65,480.90;599.10,467.80;558.50,465.50;466.85,473.50;0.20,526.50" z_order="0">
-    </polygon>
-    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="0.00,575.10;479.32,482.45;600.30,468.75;558.85,467.05;462.18,475.90;0.10,528.75" z_order="0">
-    </polygon>
-    <polygon frame="19" keyframe="1" outside="0" occluded="0" points="0.00,579.20;478.00,484.00;601.50,469.70;559.20,468.60;457.50,478.30;0.00,531.00" z_order="0">
     </polygon>
   </track>
 </annotations>
