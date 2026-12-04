@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -58,7 +58,7 @@
     <strong>1.1. Quy tắc riêng cho <code>drivable</code></strong>
     <ul>
       <li><span class="tag">R1</span><strong><code>drivable</code> không bật <code>occluded</code>.</strong> Polygon luôn vẽ vòng tránh xe và người nên phần bị che đã nằm ngoài polygon. <em>Kiểm:</em> 0% shape <code>drivable</code> có <code>occluded=1</code>.</li>
-      <li><span class="tag">R2</span><strong>Phạm vi <code>drivable</code>:</strong> toàn bộ mặt đường xe chạy được giữa hai mép đường, <strong>kể cả làn ngược chiều</strong>. Vạch sơn đứt, liền hoặc đôi liền không làm ranh giới. <strong>Dừng</strong> ở mép đường / <code>road_curb</code> hoặc dải phân cách cứng. <strong>Luôn khoét vòng tránh</strong> xe chạy, xe dừng chờ, xe đỗ và người. <em>Kiểm:</em> không vượt mép đường/dải phân cách cứng, không phủ lên thân xe/người. Mẫu: <code>cvat_export/v0/vtv24_c09_annD.xml</code>.</li>
+      <li><span class="tag">R2</span><strong>Phạm vi <code>drivable</code>:</strong> toàn bộ mặt đường xe chạy được giữa hai mép đường, <strong>kể cả làn ngược chiều</strong>. Vạch sơn đứt, liền hoặc đôi liền không làm ranh giới. <strong>Dừng</strong> ở mép đường / <code>road_curb</code> hoặc dải phân cách cứng. <strong>Luôn khoét vòng tránh</strong> xe chạy, xe dừng chờ, xe đỗ và người. <em>Kiểm:</em> không vượt mép đường/dải phân cách cứng, không phủ lên thân xe/người. Mẫu: <code>cvat_export/v1/vtv24_c09_ann4.xml</code>.</li>
     </ul>
   </div>
 
@@ -84,7 +84,7 @@
       <li>Ngưỡng biển/đèn nhỏ ở xa (<code>EC-01</code>, <code>c10</code> đèn <code>~3–5 px</code>).</li>
       <li>Vạch đứt bị bóng cây ngắt quãng: gộp 1 track hay tách (<code>EC-02</code>).</li>
       <li>Đồng hồ đếm ngược, biển tên ngõ không thuộc QCVN 41 (<code>EC-04</code>, <code>EC-07</code>).</li>
-      <li><s>Xe đỗ sát lề trong <code>drivable</code></s> → <strong>đã chốt bằng R2</strong>: luôn khoét vòng tránh xe đỗ (<code>EC-03</code>, <code>EC-10</code>).</li>
+      <li><s>Xe đỗ sát lề trong <code>drivable</code></s> → <strong>đã chốt bằng R2</strong>: luôn khoét vòng tránh xe đỗ (<code>EC-03</code>).</li>
     </ul>
   </div>
 </body>

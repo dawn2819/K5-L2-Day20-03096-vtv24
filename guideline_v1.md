@@ -1,4 +1,4 @@
-# Guideline v1 – Road/SVM (nhóm `vtv24` / `teamA`)
+﻿# Guideline v1 – Road/SVM (nhóm `vtv24` / `teamA`)
 
 - **Phiên bản:** `v1` (Round 2) · **Ngày:** `04/12/2026` · **Phụ trách:** Vai E (Bùi Thảo Linh) soạn, bàn giao B (Vũ Văn Đằng) giữ ở Round 2
 - **Kế thừa:** [guideline_v0.md](guideline_v0.md). Chỉ đổi **2 quy tắc `R1`, `R2`** (đánh dấu 🆕). Phần còn lại giữ nguyên v0.
@@ -29,7 +29,7 @@
   - **Dừng** ở mép đường / `road_curb` hoặc dải phân cách cứng.
   - **Luôn khoét vòng tránh** xe đang chạy, xe dừng chờ, xe đỗ và người.
   - *Kiểm được:* polygon không vượt mép đường hay dải phân cách cứng; không phủ lên thân xe/người; ở đường 2 chiều phủ cả 2 chiều.
-  - *Mẫu tham chiếu:* `cvat_export/v0/vtv24_c09_annD.xml` (D, `c09`).
+  - *Mẫu tham chiếu:* `cvat_export/v1/vtv24_c09_ann4.xml` (D, `c09`, bản v1).
 
 ---
 
@@ -59,4 +59,4 @@
 - Ngưỡng biển/đèn nhỏ ở xa (`EC-01`, `c10` đèn `~3–5 px`).
 - Vạch đứt bị bóng cây ngắt quãng: gộp 1 track hay tách (`EC-02`).
 - Đồng hồ đếm ngược và biển tên ngõ không thuộc QCVN 41 (`EC-04`, `EC-07`).
-- ~~Xe đỗ sát lề trong `drivable`~~ → **đã chốt bằng `R2`**: luôn khoét vòng tránh xe đỗ (`EC-03`, `EC-10`).
+- ~~Xe đỗ sát lề trong `drivable`~~ → **đã chốt bằng `R2`**: luôn khoét vòng tránh xe đỗ (`EC-03`).
