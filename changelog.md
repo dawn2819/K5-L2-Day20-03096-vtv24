@@ -2,7 +2,7 @@
 
 - **Nhóm (`teamX`):** `vtv24` (tiền tố file hiện tại: `teamA`)
 - **Ngày:** 04/12/2026
-- **Phụ trách Round 1 (10:05–11:50):** E
+- **Phụ trách Round 1 (10:05–11:50):** E (Bùi Thảo Linh)
 - **Bàn giao Round 2 (11:50–12:10):** B (Vũ Văn Đằng)
 
 > [!IMPORTANT]
@@ -18,7 +18,8 @@
 - **Tiến độ sau T2 & gom T3:**
   - Hoàn tất [prelabel_report.md](prelabel_report.md) với số đếm `c03` của B (`id=0..4`) và `prelabel_eval.py` (`accept=2 [13.3%], edit=3 [20.0%], delete=10 [66.7%], missed=4, ID switch=0`).
   - Đã gom **`9/14` XML** trong `cvat_export/v0/` (B: `4` file; C bản `vietanhngx`: `4` file; E: `1` file). Đã đo cặp **`B–C`** ở [iaa_report.md](iaa_report.md) (`c01 F1=0.291`, `c02 F1=0.500`).
-- **Câu hỏi mở / ca đề xuất chờ xử lý ở Task 5:** Đã ghi nhận `8` ca vào [edge_cases.csv](edge_cases.csv) (`EC-01..08`), kèm nháp **Form #2** của B (`EC-03` / `c02` & `c01` `drivable`, đang chờ D kiểm làm mờ ảnh `QCD-26` và chờ A/C gửi thêm 2 form).
+  - E (Bùi Thảo Linh) đã kiểm trước **`33` track** (`>= 30` nhãn) từ 4 clip riêng đã có XML (`c05`: 8, `c06`: 13, `c07`: 7, `c08`: 5) vào [qc2_sheet.csv](qc2_sheet.csv) (`28 dat`, `5 loi` gồm `c07` track `1,2,4,5` và `c08` track `4`).
+- **Câu hỏi mở / ca đề xuất chờ xử lý ở Task 5:** Đã ghi nhận `8` ca vào [edge_cases.csv](edge_cases.csv) (`EC-01..08`), kèm nháp **Form #2** của B (`EC-03`) và **`3` ảnh bằng chứng làm mờ sẵn** trong `reports/evidence/` (`ec01_ec04_c10_blur.jpg`, `ec02_ec08_c01_f10_blur.jpg`, `ec05_07_c03_f00_blur.jpg` cùng 2 ảnh của B), chờ D kiểm `QCD-26` và A/C gửi thêm form.
 
 ---
 

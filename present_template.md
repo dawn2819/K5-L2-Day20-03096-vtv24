@@ -33,7 +33,7 @@
 | **B** (Vũ Văn Đằng) | Annotator 2 | `c01, c02 (ann2)` + `c05, c06` | Guideline owner (`QCD-25..27`, `decision.md`) |
 | **C** | Annotator 3 | `c01, c02 (ann3)` + `c07, c08` | Annotator (sửa `ann3`, gom `qc2_sheet.csv`) |
 | **D** | Reviewer | `c09` + kiểm chéo + `iaa` v0 | Annotator (sửa `ann1`, kiểm `≥30` nhãn QC2) |
-| **E** | Guideline owner | `c10` + `sources/guideline/slide` | Annotator (sửa `ann2`, kiểm `≥30` nhãn QC2) |
+| **E** (Bùi Thảo Linh) | Guideline owner | `c10` + `sources/guideline/slide` | Annotator (sửa `ann2`, kiểm `≥30` nhãn QC2) |
 
 - **Kỷ luật quy trình:** Làm độc lập trên overlap clip; mọi sửa đổi guideline đều đi qua form (`cr_id`).
 

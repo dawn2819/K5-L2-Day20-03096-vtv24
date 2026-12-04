@@ -23,7 +23,7 @@
 | **B** | Vũ Văn Đằng (2A202603046) | Thành viên | Annotator 2 | Guideline owner | Overlap `c01`, `c02` (bản `ann2`) + riêng `c05`, `c06` | Slide 5: Quyết định + bài học |
 | **C** | `[Điền tên thật]` | Thành viên | Annotator 3 | Annotator | Overlap `c01`, `c02` (bản `ann3`) + riêng `c07`, `c08` | Slide 4: Edge case & form |
 | **D** | `[Điền tên thật]` | Thành viên | Reviewer | Annotator | Riêng `c09` | Slide 3: Đồng thuận v0 → v1 |
-| **E** | `[Điền tên thật]` | Thành viên | Guideline owner | Annotator | Riêng `c10` | Slide 2: Quy trình & phân vai; xuất `present.pdf` |
+| **E** | Bùi Thảo Linh (2A202603093) | Thành viên | Guideline owner | Annotator | Riêng `c10` | Slide 2: Quy trình & phân vai; xuất `present.pdf` |
 
 ---
 
