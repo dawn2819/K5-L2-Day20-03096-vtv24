@@ -1,0 +1,18 @@
+check_id,clip_id,frame_or_track,label_or_item,qc_code,severity,result,checker,note
+QC-D-01,c10,track 0 (f00-f19),road_curb (trái),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Bám bó vỉa sơn đỏ-trắng bên trái, max_accel 0,36 px"
+QC-D-02,c10,track 1 (f00-f19),road_curb (phải),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Mép phải, occluded 18/20 do xe đỗ và xe máy che; max_accel 0,10 px"
+QC-D-03,c10,track 2 (f00-f19),"lane (dut, trang)",QCV-21..24,chinh,dat,D (Chu Thien Phu),"Trùng vạch đứt trái, max_accel 1,90 px"
+QC-D-04,c10,track 3 (f00-f19),"lane (dut, trang)",QCV-21..24,chinh,dat,D (Chu Thien Phu),"Trùng vạch đứt giữa, max_accel 6,16 px"
+QC-D-05,c10,track 4 (f00-f19),"lane (dut, trang)",QCV-21..24,chinh,dat,D (Chu Thien Phu),"Vạch đứt phải, occluded 11/20 khi xe che; max_accel 0,25 px"
+QC-D-06,c10,track 5 (f00-f19),drivable,R2 (guideline_v1),chinh,loi,D (Chu Thien Phu),"R1 đã sửa (0/20 occluded) nhưng polygon vẫn phủ qua xe: xe van trắng f02, ô tô trắng f10, xe máy f02–f17. E cần khoét vòng tránh xe theo R2"
+QC-D-07,c10,track 6 (f00-f05),traffic_sign (cam),QCV-23,nhe,dat,D (Chu Thien Phu),"Biển cấm trên cầu đi bộ 38×36 px. Cảnh báo accel 15 px ở f05 là do khung bị cắt khi biển ra mép trên, chấp nhận"
+QC-D-08,c10,track 7 (f04-f16),traffic_sign (cam),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Biển cấm bên phải 22×26 px, max_accel 8,63 px < 10"
+QC-D-09,c03,track 0 (f00-f19),drivable,R1+R2 (guideline_v1),chinh,loi,D (Chu Thien Phu),"Bản B sửa từ pre-label: occluded 20/20 và phủ qua 3 xe máy chờ đèn (f10, f17). Sai R1 và R2"
+QC-D-10,c03,track 1 (f00-f19),road_curb (phải),QCV-24,nhe,loi,D (Chu Thien Phu),occluded bật 20/20 frame nhưng mép phải chỉ bị xe máy che một phần ở khoảng f08–f19; f00–f04 nhìn rõ
+QC-D-11,c03,track 2 (f00-f19),traffic_light (do),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Đèn xa 7×16 px (cao ≥ 8 px), màu đỏ khớp suốt clip"
+QC-D-12,c03,track 3 (f00-f19),traffic_light (do),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Đèn đỏ trên cần vươn 21×51 px, max_accel 2,20 px"
+QC-D-13,c03,track 4 (f00-f15),traffic_light (do),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Đèn đỏ trên cột phải, occluded 4 frame, kết thúc khi ra khung"
+QC-D-14,c03,track 20 (f00-f19),"lane (lien, vang)",QCV-21..24,chinh,dat,D (Chu Thien Phu),"Vạch vàng liền tim đường B vẽ tay bù pre-label (EC-06), max_accel 0,11 px"
+QC-D-15,c03,track 21 (f00-f01),traffic_sign (cam),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Biển cấm rẽ trái B thêm bù pre-label (EC-05), outside từ f02 khi ra mép phải"
+QC-D-16,c03,track 17 (f05-f19),traffic_sign (chi_dan),QCV-21..24,chinh,dat,D (Chu Thien Phu),Biển chỉ dẫn xanh 28×16 px
+QC-D-17,c03,track 19 (f07-f19),traffic_sign (chi_dan),QCV-21..24,chinh,dat,D (Chu Thien Phu),"Biển chỉ dẫn xanh 22×16 px, tách đúng khỏi track 17"
