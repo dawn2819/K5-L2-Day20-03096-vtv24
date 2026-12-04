@@ -1,35 +1,51 @@
 # Báo cáo đo mức đồng thuận – IAA (`iaa_report.md`)
 
-- **Nhóm (`teamX`):** `[Điền mã nhóm]`
+- **Nhóm:** `vtv24` (`teamA`)
 - **2 Overlap clip:**
-  - `c01`: `[Loại cảnh, VD: giao lộ có đèn]` (`ann1` = A, `ann2` = B, `ann3` = C)
-  - `c02`: `[Loại cảnh, VD: hẻm–vạch mờ / xe máy che nhiều]` (`ann1` = A, `ann2` = B, `ann3` = C)
-- **Phương pháp đo:** `[Chạy code Python trong code/ trên đủ 20 frame × 2 clip | Hoặc tính tay trên 10 frame cách đều (5 frame/clip): ghi rõ frame đã lấy]`
+  - `c01`: Giao lộ có đèn (`Hoàng Diệu, Hà Nội` — `ann1` = A, `ann2` = B, `ann3` = C)
+  - `c02`: Hẻm–vạch mờ (`Chùa Láng, Hà Nội` — `ann1` = A, `ann2` = B, `ann3` = C)
+- **Phương pháp đo:** Chạy `iaa_video.py` (do A viết trên nhánh `origin/feat/role-a-prelabel-and-code`) trên đủ 20 frame × 2 clip khi có đủ `6` XML của `c01`, `c02`.
+
+---
+
+## Trạng thái thu thập XML Round 1 trong `cvat_export/v0/` (Vai E đối chiếu)
+
+- **Đã nhận (`5` XML):**
+  - `C`: `teamA_c01_ann3.xml`, `teamA_c02_ann3.xml`, `teamA_c07.xml`, `teamA_c08.xml`
+  - `E`: `teamA_c10_ann5.xml`
+- **Còn thiếu để đo đồng thuận `v0` & rà đủ Round 1 (`9` XML):**
+  - `A`: `c01_ann1`, `c02_ann1` (ưu tiên cho IAA `v0`), `c03`, `c04` *(hiện trên nhánh A mới có `prelabel_out/vtv24_c01..c04_prelabel.xml`, chưa có bản sửa tay cuối)*
+  - `B`: `c01_ann2`, `c02_ann2` (ưu tiên cho IAA `v0`), `c05`, `c06`
+  - `D`: `c09`
+- **Kết quả kiểm sơ bộ `python code/check_tracks.py --all` trên `5` XML đã có:**
+  - `teamA_c10_ann5.xml` (E) & `teamA_c02_ann3.xml` (C): **0 lỗi**.
+  - `teamA_c01_ann3.xml`, `teamA_c07.xml`, `teamA_c08.xml` (C): cảnh báo `QCV-23` gia tốc hình học lớn trên polygon `drivable` (do thay đổi số đỉnh/khung giữa các frame) và `traffic_sign` track 4 (`c07`), `road_curb` track 1 (`c08`).
+- **Lưu ý kỹ thuật trước khi chạy `iaa_video.py`:** Đồng bộ tiền tố tên file (`teamA_` vs `vtv24_`) và đảm bảo `ann1`, `ann2`, `ann3` dùng cùng 1 bộ nhãn (`cvat_labels.json`) để tránh lệch tên thuộc tính khi tính `kappa`.
 
 ---
 
 ## Phần 1 · Đồng thuận `v0` (Task 4 · 11:05–11:20 · D + E phụ trách)
 
-### 1.1. Bảng tổng hợp theo từng cặp (`A–B`, `A–C`, `B–C`)
+*(Chờ đủ `ann1` từ A và `ann2` từ B trên `c01`, `c02` để chạy đo thực tế — không điền số ước lượng)*
 
-| Clip | Cặp | F1 chung | F1 theo lớp (`[lớp 1 / lớp 2 / ...]`) | Lệch đường vạch (px) | Cohen's kappa (thuộc tính) | ID switch | Flicker |
+| Clip | Cặp | F1 chung | F1 theo lớp (`drivable / lane / road_curb / traffic_light / traffic_sign`) | Lệch đường vạch (px) | Cohen's kappa (thuộc tính) | ID switch | Flicker |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `c01` | `A–B` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `c01` | `A–C` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `c01` | `B–C` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `c02` | `A–B` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `c02` | `A–C` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| `c02` | `B–C` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| **Trung bình `v0`** | **Cả 3 cặp** | **`[ ]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** |
+| `c01` | `A–B` | `[Chờ ann1, ann2]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `c01` | `A–C` | `[Chờ ann1]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `c01` | `B–C` | `[Chờ ann2]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `c02` | `A–B` | `[Chờ ann1, ann2]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `c02` | `A–C` | `[Chờ ann1]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| `c02` | `B–C` | `[Chờ ann2]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| **Trung bình `v0`** | **Cả 3 cặp** | **`[Chờ số liệu]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** | **`[ ]`** |
 
-- **Đã điền tab *"Bảng đồng thuận"* trên Google Sheet lớp:** `[Chưa / Rồi — kèm loại cảnh của c01, c02]`
-- **Kiểm tra cảnh báo `F1 > 0,95`:** `[Có / Không — xác nhận mỗi người đã sửa ≥ 2 chỗ pre-label và ngồi tách nhau]`
+- **Đã điền tab *"Bảng đồng thuận"* trên Google Sheet lớp:** `[Chưa — chờ số đo từ D]`
+- **Kiểm tra cảnh báo `F1 > 0,95`:** `[Chờ đo]`
 
 ### 1.2. Ba chỗ đồng thuận thấp nhất (A, B, C cùng chọn để xử lý ở Task 5)
 
-1. **Điểm 1 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chỉ số đo được và mô tả điểm bất đồng]`
-2. **Điểm 2 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chỉ số đo được và mô tả điểm bất đồng]`
-3. **Điểm 3 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chỉ số đo được và mô tả điểm bất đồng]`
+1. **Điểm 1 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chờ số đo v0]`
+2. **Điểm 2 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chờ số đo v0]`
+3. **Điểm 3 (`[c01/c02]`, frame `[fNN]`, lớp `[...]`):** `[Chờ số đo v0]`
 
 ---
 
@@ -49,4 +65,4 @@
 
 ### Giải thích nguyên nhân thay đổi `v0 → v1`
 
-- `[Chỉ số nào tăng/giảm rõ nhất? Gắn với mã form nào đã duyệt? Lớp/thuộc tính nào vẫn còn thấp và vì sao?]`
+- `[Điền sau Task 6]`

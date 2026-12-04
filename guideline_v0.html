@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guideline v0 – Road/SVM (vtv24 / teamA)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 11px;
+      line-height: 1.34;
+    }
+    .header {
+      border-bottom: 2.5px solid #1e40af;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header h1 { font-size: 16px; color: #1e3a8a; }
+    .meta { font-size: 10px; color: #4b5563; margin-top: 2px; }
+    .ver-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 5px 9px;
+      margin-bottom: 7px;
+      font-size: 10.5px;
+    }
+    h2 {
+      font-size: 12px;
+      color: #1e3a8a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin: 7px 0 4px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5px;
+      font-size: 10px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 5.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #1e3a8a; color: #ffffff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    ol, ul { padding-left: 17px; margin-bottom: 4px; }
+    li { margin-bottom: 2.5px; }
+    .note-sm { font-size: 9.5px; color: #475569; margin-bottom: 4px; }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: #f8fafc;
+    }
+    code {
+      background: #eef2ff;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+    }
+    th code {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>GUIDELINE GÁN NHÃN VIDEO ROAD/SVM — BẢN CHÍNH THỨC ROUND 1</h1>
+      <div class="meta">Nhóm: <strong>vtv24 (teamA)</strong> · Ngày: <strong>04/12/2026</strong> · Phụ trách v0: <strong>Vai E</strong> · Dữ liệu: <strong>10 clip × 20 frame (200 frame, 1280×720)</strong> · Chuẩn: <strong>Road v2.0</strong></div>
+    </div>
+    <div class="ver-badge">Phiên bản: v0</div>
+  </div>
+
+  <div class="callout">
+    <strong>Nguyên tắc cốt lõi:</strong> <strong>KHÔNG</strong> gán xe máy, ô tô, xe tải, xe buýt, người đi bộ, xe đạp. Khi chúng che phần tử đường, giữ nhãn phần tử đường và bật cờ <code>occluded</code> của CVAT. Không sửa quy tắc bằng lời nói; mọi thay đổi sau bản <code>v0</code> đi qua Google Form (<code>cr_id</code>) và ghi vào <code>changelog.md</code>.
+  </div>
+
+  <h2>1. Năm lớp nhãn chính được chọn &amp; Lý do có số liệu (Road v2.0 · <code>cvat_labels.json</code>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 4%;">#</th>
+        <th style="width: 14%;">Lớp chọn</th>
+        <th style="width: 11%;">Hình vẽ</th>
+        <th style="width: 31%;">Thuộc tính bắt buộc (<code>cvat_labels.json</code>)</th>
+        <th style="width: 40%;">Lý do chọn có số liệu từ <code>contact_sheet.jpg</code> (10 clip)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><code>drivable</code></td><td><code>polygon</code></td><td><em>(cờ <code>occluded</code> của CVAT)</em></td><td>Có mặt ở <strong>10/10 clip</strong>, gồm 2 clip hẻm/vạch mờ (<code>c02, c08</code>).</td></tr>
+      <tr><td>2</td><td><code>lane</code></td><td><code>polyline</code></td><td><code>type</code>: <code>lien</code>/<code>dut</code> · <code>color</code>: <code>trang</code>/<code>vang</code></td><td>Rõ nét ở <strong>8/10 clip</strong> (<code>c01, c03–c06, c09, c10</code>); mờ/che ở <code>c02, c08</code>.</td></tr>
+      <tr><td>3</td><td><code>road_curb</code></td><td><code>polyline</code></td><td><em>(cờ <code>occluded</code> của CVAT)</em></td><td>Có mặt ở <strong>10/10 clip</strong> (bó vỉa đỏ-trắng/vàng-đen hoặc mép hẻm).</td></tr>
+      <tr><td>4</td><td><code>traffic_light</code></td><td><code>rectangle</code></td><td><code>color*</code>: <code>do</code>/<code>vang</code>/<code>xanh</code>/<code>tat</code>/<code>khong_ro</code></td><td>Có ở <strong>3/10 clip</strong> giao lộ (<code>c01, c03, c05</code>); lõi đo <code>kappa</code> &amp; <code>flicker</code> ở <code>c01</code>.</td></tr>
+      <tr><td>5</td><td><code>traffic_sign</code></td><td><code>rectangle</code></td><td><code>group</code>: <code>cam</code>/<code>nguy_hiem</code>/<code>hieu_lenh</code>/<code>chi_dan</code>/<code>phu</code></td><td>Có ở <strong>7/10 clip</strong>, gồm 3 clip nhiều biển (<code>c06, c07, c09</code>).</td></tr>
+    </tbody>
+  </table>
+  <div class="note-sm">Ghi chú đồng bộ: các lớp bổ sung trong <code>cvat_labels.json</code> (<code>crosswalk</code>, <code>stop_line</code>, <code>road_arrow</code>, <code>road_text</code>) gán khi thấy rõ. Thống nhất dùng đúng bộ giá trị thuộc tính tiếng Việt trong <code>cvat_labels.json</code> khi xuất XML vòng 1 để chạy <code>iaa_video.py</code>.</div>
+
+  <h2>2. Năm quy tắc bắt buộc cho video (Track &amp; Thời gian — A đề xuất, nhóm thống nhất)</h2>
+  <ol>
+    <li><strong>Giữ ID xuyên suốt clip (<code>QCV-21</code>):</strong> Mỗi phần tử đường (1 vạch làn, 1 cụm đèn, 1 tấm biển, 1 vùng <code>drivable</code>) giữ <strong>duy nhất 1 track ID</strong> từ lúc xuất hiện đến khi rời khung hình; không gộp 2 vật vào 1 ID.</li>
+    <li><strong>Xử lý khi bị xe che khuất (<code>occluded</code>, <code>QCV-24</code>):</strong> Nếu bị che <strong>≤ 5 frame liên tiếp</strong> (≤ 1 s) và chắc là cùng vật cũ → <strong>giữ nguyên ID cũ</strong>, nối hình qua chỗ che và bật <code>occluded=1</code>. Nếu che <strong>&gt; 5 frame</strong> hoặc không chắc → đóng track cũ (<code>outside=1</code>), mở track mới và ghi <code>edge_cases.csv</code>.</li>
+    <li><strong>Mở và đóng vòng đời track (<code>QCV-24</code>):</strong> Mở track khi biển/đèn đạt chiều cao <strong>≥ 8 px</strong> hoặc phần tử đường nhìn rõ; đóng track bằng cờ <code>outside=1</code> đúng tại frame đầu tiên vật rời hẳn khung hình.</li>
+    <li><strong>Đổi thuộc tính theo thời gian (<code>QCV-22</code>):</strong> Chỉ đổi <code>traffic_light.color</code> (hoặc thuộc tính khác) tại <strong>đúng frame trạng thái thực tế thay đổi</strong>; cấm nhảy qua lại giữa 2 frame liền nhau (flicker). Nếu đèn bị che tạm thời, giữ nguyên màu trước khi che và bật <code>occluded=1</code>.</li>
+    <li><strong>Hình học ổn định &amp; Keyframe (<code>QCV-23</code>):</strong> Vẽ <code>lane</code> và <code>road_curb</code> từ gần xe (đáy ảnh) ra xa (trên), bám tâm vệt (≤ 5 px). Chỉnh ở <strong>keyframe</strong>, để CVAT nội suy và kiểm đủ 20 frame tránh giật &gt; 10 px.</li>
+  </ol>
+
+  <h2>3. Vùng không gán &amp; Quyền riêng tư (<code>QCD-26</code>)</h2>
+  <ul>
+    <li><strong>Vùng không gán:</strong> Chữ ngày/giờ, tốc độ, GPS in trên hình · nắp capo, tay lái/gương · vết bẩn hoặc phản chiếu trên kính · biển báo in trên thân xe buýt/tải · xe máy, ô tô, xe tải, xe buýt, người đi bộ, xe đạp.</li>
+    <li><strong>Quyền riêng tư (<code>QCD-26</code>):</strong> Mọi ảnh đưa ra Google Form, Sheet chung hoặc Slide phải <strong>làm mờ biển số, mặt người và che GPS</strong> (D kiểm trước khi gửi).</li>
+  </ul>
+
+  <h2>4. Ca còn chưa rõ (ghi vào <code>edge_cases.csv</code> để đề xuất sửa qua Form ở Task 5)</h2>
+  <div class="box">
+    <ul>
+      <li><strong>Ngưỡng kích thước nhỏ ở xa:</strong> Biển/đèn ở xa nhỏ dưới bao nhiêu px thì không gán (ví dụ <code>c10</code> có đèn ngã tư xa chỉ <code>~3–5 px</code>)?</li>
+      <li><strong>Vạch đứt (<code>type=dut</code>) bị bóng cây che ngắt quãng:</strong> Gộp cả tuyến 1 track hay tách từng đoạn sơn (<code>c02, c10</code>)?</li>
+      <li><strong>Xe đỗ sát lề trong vùng <code>drivable</code>:</strong> Khoét vùng đỗ hay giữ polygon theo mép <code>road_curb</code> và bật <code>occluded=1</code> (<code>c02, c10</code>)?</li>
+      <li><strong>Đèn đếm ngược &amp; biển tên ngõ:</strong> Đồng hồ đếm ngược gắn cạnh đèn (<code>c01, c03</code>) và biển tên ngõ không thuộc QCVN 41 (<code>c10</code>) có gán không?</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -8,9 +8,9 @@
 
 | Mục | Giá trị |
 | --- | --- |
-| Mã nhóm (`teamX`) | `[Điền mã nhóm]` |
+| Mã nhóm (`teamX`) | `vtv24` *(tiền tố file ảnh/XML hiện dùng: `teamA`)* |
 | Link Drive nhóm | `[Điền link Google Drive]` |
-| Link CVAT / Project | `[Điền link CVAT]` |
+| Link CVAT / Project | `http://localhost:8080/projects/10` *(CVAT local)* / `[Link CVAT lớp]` |
 | Repo thực hành | `K5-L23-Day20-SVM-Student` |
 
 ---
@@ -19,7 +19,7 @@
 
 | Vai | Họ và tên | Ghi chú vai trò | Vai Round 1 (T0–T5) | Vai Round 2 (Task 6) | Clip được giao | Slide phụ trách (T7) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **A** | `[Điền tên thật]` | Người rành dòng lệnh | Data lead + Annotator 1 | Reviewer | Overlap `c01`, `c02` (bản `ann1`) + riêng `c03`, `c04` | Slide 1: Dữ liệu & pre-label |
+| **A** | Đinh Hồng Hải (03096) | Người rành dòng lệnh | Data lead + Annotator 1 | Reviewer | Overlap `c01`, `c02` (bản `ann1`) + riêng `c03`, `c04` | Slide 1: Dữ liệu & pre-label |
 | **B** | `[Điền tên thật]` | Thành viên | Annotator 2 | Guideline owner | Overlap `c01`, `c02` (bản `ann2`) + riêng `c05`, `c06` | Slide 5: Quyết định + bài học |
 | **C** | `[Điền tên thật]` | Thành viên | Annotator 3 | Annotator | Overlap `c01`, `c02` (bản `ann3`) + riêng `c07`, `c08` | Slide 4: Edge case & form |
 | **D** | `[Điền tên thật]` | Thành viên | Reviewer | Annotator | Riêng `c09` | Slide 3: Đồng thuận v0 → v1 |
