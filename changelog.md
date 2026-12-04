@@ -2,7 +2,7 @@
 
 - **Nhóm (`teamX`):** `vtv24` (tiền tố file hiện tại: `teamA`)
 - **Ngày:** 04/12/2026
-- **Phụ trách Round 1 (10:05–11:50):** E (Bùi Thảo Linh)
+- **Phụ trách Round 1 (10:05–11:50):** E (Bùi Thảo Linh · `2A202603093`)
 - **Bàn giao Round 2 (11:50–12:10):** B (Vũ Văn Đằng)
 
 > [!IMPORTANT]

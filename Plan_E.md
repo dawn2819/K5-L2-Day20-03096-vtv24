@@ -1,5 +1,7 @@
 # Kế hoạch của E sau khi có video
 
+- **Người thực hiện (vai E):** Bùi Thảo Linh — MSSV `2A202603093`
+
 Ở vòng 1, E giữ hồ sơ nguồn, viết guideline, gom file và tự gán clip riêng `c10`. Đến 11:50, E bàn giao guideline cho B, nhận sửa bản `ann2` của hai clip chung và kiểm ít nhất 30 nhãn từ clip riêng. Cuối buổi, E xuất bộ slide và rà gói nộp.
 
 ## 09:30–10:05 · Ghi nguồn và báo C khi clip đủ điều kiện

@@ -1,6 +1,6 @@
 # Guideline v0 – Road/SVM (nhóm `vtv24` / `teamA`)
 
-- **Phiên bản:** `v0` (Baseline · Round 1) · **Ngày:** `04/12/2026` · **Phụ trách v0:** Vai E (tổng hợp đóng góp A, B, C, D)
+- **Phiên bản:** `v0` (Baseline · Round 1) · **Ngày:** `04/12/2026` · **Phụ trách v0:** Vai E — Bùi Thảo Linh (`2A202603093`) (tổng hợp đóng góp A, B, C, D)
 - **Dữ liệu áp dụng:** `10` clip `c01–c10` (`200` frame, `1280×720`, `sources.csv`). Mọi thay đổi sau bản này **chỉ qua Google Form** (`cr_id`) và ghi vào `changelog.md`.
 
 ---

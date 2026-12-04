@@ -2,7 +2,7 @@
 
 - **Nhóm:** `vtv24` (`teamA`)
 - **Clip thử (Task 2 · 10:20–10:35):** `c03` (Hùng Vương, Hà Nội — `20` frame, `1280×720`, giao lộ có đèn)
-- **Phụ trách tổng hợp:** Vai E (nhận model & `prelabel_out/vtv24_c03_prelabel.xml` từ vai A — Đinh Hồng Hải; nhận bản quy đổi `prelabel_out/teamA_c03_prelabel_cvat.xml`, bản sửa `prelabel_out/teamA_c03_edited_b.xml`, bảng kiểm 5 track đầu `id=0..4` và kết quả `prelabel_eval.py` từ vai B — Vũ Văn Đằng)
+- **Phụ trách tổng hợp:** Vai E — Bùi Thảo Linh (`2A202603093`) (nhận model & `prelabel_out/vtv24_c03_prelabel.xml` từ vai A — Đinh Hồng Hải; nhận bản quy đổi `prelabel_out/teamA_c03_prelabel_cvat.xml`, bản sửa `prelabel_out/teamA_c03_edited_b.xml`, bảng kiểm 5 track đầu `id=0..4` và kết quả `prelabel_eval.py` từ vai B — Vũ Văn Đằng)
 
 ---
 

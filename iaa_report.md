@@ -11,7 +11,7 @@
 
 ---
 
-## Trạng thái thu thập XML Round 1 trong `cvat_export/v0/` (Vai E đối chiếu · cập nhật 04/12/2026)
+## Trạng thái thu thập XML Round 1 trong `cvat_export/v0/` (Vai E — Bùi Thảo Linh, `2A202603093` đối chiếu · cập nhật 04/12/2026)
 
 - **Đã gom (`10` XML gán tay):**
   - `B` (`origin/feat/role-b-annotations-v0`): `teamA_c01_ann2.xml`, `teamA_c02_ann2.xml`, `teamA_c05_ann2.xml`, `teamA_c06_ann2.xml`

@@ -1,6 +1,6 @@
-﻿# Guideline v1 – Road/SVM (nhóm `vtv24` / `teamA`)
+# Guideline v1 – Road/SVM (nhóm `vtv24` / `teamA`)
 
-- **Phiên bản:** `v1` (Round 2) · **Ngày:** `04/12/2026` · **Phụ trách:** Vai E (Bùi Thảo Linh) soạn, bàn giao B (Vũ Văn Đằng) giữ ở Round 2
+- **Phiên bản:** `v1` (Round 2) · **Ngày:** `04/12/2026` · **Phụ trách:** Vai E — Bùi Thảo Linh (`2A202603093`) soạn, bàn giao B (Vũ Văn Đằng) giữ ở Round 2
 - **Kế thừa:** [guideline_v0.md](guideline_v0.md). Chỉ đổi **2 quy tắc `R1`, `R2`** (đánh dấu 🆕). Phần còn lại giữ nguyên v0.
 - **Nguồn thay đổi:** [review_D_round1.md](review_D_round1.md) (đề xuất `CR-1`, `CR-2`) và [handoff_round1.md](handoff_round1.md). Chi tiết và bằng chứng số liệu xem [changelog.md](changelog.md).
 - **Dữ liệu áp dụng:** `10` clip `c01–c10` (`200` frame, `1280×720`, `sources.csv`).
