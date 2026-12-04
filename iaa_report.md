@@ -59,13 +59,44 @@
 
 | Clip | Cặp | F1 `v0 → v1` | Lệch vạch px `v0 → v1` | Kappa `v0 → v1` | ID switch `v0 → v1` | Flicker `v0 → v1` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `c01` | `B–C` | `0.291 → (chờ B, C nộp v1)` | `11.13 → (chờ)` | `0.596 → (chờ)` | `1 → (chờ)` | `0/0 → (chờ)` |
-| `c02` | `B–C` | `0.500 → (chờ B, C nộp v1)` | `14.59 → (chờ)` | `— → (chờ)` | `0 → (chờ)` | `0/0 → (chờ)` |
-| **Trung bình** | **`B–C`** | `0.396 → (chờ)` | `12.86 → (chờ)` | `0.596 → (chờ)` | `1 → (chờ)` | `0/0 → (chờ)` |
+| `c01` | `B–C` | `0.291 → 0.509` | `11.13 → 14.71` | `0.596 → 0.870` | `1 → 1` | `0/0 → 0/0` |
+| `c02` | `B–C` | `0.500 → 0.738` | `14.59 → 14.59` | `— → —` | `0 → 0` | `0/0 → 0/0` |
+| **Trung bình** | **`B–C`** | `0.396 → 0.624` | `12.86 → 14.65` | `0.596 → 0.870` | `1 → 1` | `0/0 → 0/0` |
 
-- **Điều kiện để đo v1:** có `cvat_export/v1/vtv24_c01_ann2.xml`, `vtv24_c02_ann2.xml` (B) và `vtv24_c01_ann3.xml`, `vtv24_c02_ann3.xml` (C).
-- **Lệnh đo (khi đủ file):** `python code/iaa_video.py ...` trên 2 cặp file trên (script nằm ở nhánh A).
+**F1 theo lớp, cặp `B–C`, `v0 → v1`:**
+
+| Lớp | `c01` | `c02` |
+| --- | --- | --- |
+| `drivable` | `0.000 → 1.000` | `0.000 → 0.950` |
+| `road_curb` | `0.000 → 1.000` | `1.000 → 1.000` |
+| `lane` | `0.367 → 0.275` | `0.000 → 0.000` |
+| `traffic_light` | `0.192 → 0.231` | — |
+| `traffic_sign` | `0.455 → 0.455` | — |
+
+Kappa thuộc tính `v1` (c01): `lane.type` `0.000 → 1.000`, `lane.color` `1.000`, `traffic_light.color` `1.000`, `traffic_sign.group` `0.000` (ghép nhầm 2 biển khác nhau, `EC-04`).
+
+**So với team-gold (`cvat_export/team-gold/`):**
+
+| Clip | B (`ann2`) vs gold | C (`ann3`) vs gold |
+| --- | --- | --- |
+| `c01` | F1 `0.632`, kappa `0.922`, ID switch `1` | F1 `0.917`, kappa `1.000` |
+| `c02` | F1 `0.750` | F1 `0.988` |
+
+- **Team-gold do Reviewer D chốt:**
+  - `c01`: nền là `ann3` của C, gồm `lane`, `road_curb`, đèn và biển. `drivable` lấy từ `ann2` của B (bản D đã sửa trên CVAT, đúng R2). Thêm 3 khung chỉ B có: 1 đèn, 2 biển, là các vật khác với khung của C.
+  - `c02`: dùng `ann3` của C, bỏ keyframe `drivable` cũ ở f10 (sót từ v0, chỉ phủ nửa đường) để CVAT nội suy lại.
+- **Lưu ý:** gold dựng chủ yếu từ bài C, nên C vs gold cao là đương nhiên. Ở `c02` có cảnh báo `F1 > 0,95` vì lý do này, không phải do sao chép bài.
+- **File đo:**
+  - B: `cvat_export/v1/vtv24_c01_ann2.xml` (export từ CVAT sau khi D sửa) và `vtv24_c02_ann2.xml`.
+  - C: `cvat_export/v1/vtv24_c01_ann3.xml`, `vtv24_c02_ann3.xml` (nhánh `feat/role-c-annotations-v1`).
+  - Lệnh: `python code/iaa_video.py --pair B C <B.xml> <C.xml> --gold <clip> <gold.xml> <B.xml> <C.xml>`. Script lấy từ nhánh A, cho đúng lại số v0.
 
 ### Giải thích nguyên nhân thay đổi `v0 → v1`
 
-- *(Điền sau khi đo v1. Kỳ vọng kiểm được: `F1(drivable)` tăng từ `0.000` nhờ `R1` + `R2`; `0%` shape `drivable` có `occluded=1`.)*
+- **`drivable` từ `0.000` lên `1.000` (c01) và `0.950` (c02):** đây là thay đổi lớn nhất. Nguyên nhân là R1 (B tắt `occluded`, `0%` shape còn bật) và R2 (cả hai cùng phủ mặt đường tới mép, vòng tránh xe).
+- **`road_curb` c01 từ `0.000` lên `1.000`:** C bổ sung bó vỉa trái (`EC-08`). Đây là sửa lỗi gán thiếu (loại A), không phải do guideline đổi.
+- **`lane.type` kappa từ `0` lên `1`:** B sửa vạch phải thành `lien` (`EC-02`, loại A).
+- **Chưa cải thiện:**
+  - `lane`: c01 `0.275`, c02 `0.000`. Vị trí vạch hai người vẫn lệch khoảng `14,6 px`, trên ngưỡng `10 px`. Vạch trái c01 của B nằm gần như trùng `road_curb`, còn của C nằm đúng vạch sơn.
+  - `traffic_light` / `traffic_sign`: B tách track theo lúc vào / ra khung, C giữ suốt 20 frame. Guideline v1 chưa có quy tắc rõ cho phần này.
+- **Phần tăng F1 chung (`0,396 → 0,624`)** chủ yếu nhờ R1 / R2 và việc sửa lỗi gán sai, không nhờ quy tắc vạch hay biển.

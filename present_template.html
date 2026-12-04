@@ -332,11 +332,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>F1 chung (IoU ≥ 0,5)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Càng gần 1 càng tốt (so với team-gold ≥ 0,85)</td></tr>
-            <tr><td><strong>F1 lớp thấp nhất ([tên lớp])</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Lớp từng gây bất đồng nhiều nhất ở v0</td></tr>
-            <tr><td><strong>Độ lệch đường vạch (px)</strong></td><td>[ ] px</td><td>[ ] px</td><td>[-... px]</td><td>Đạt khi ≤ 5 px</td></tr>
-            <tr><td><strong>Cohen's kappa (thuộc tính)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>≥ 0,8 tốt; &lt; 0,6 cần sửa quy tắc</td></tr>
-            <tr><td><strong>ID switch / Flicker (tổng)</strong></td><td>[ ] / [ ]</td><td>[ ] / [ ]</td><td>[-... / -...]</td><td>Ổn định ID &amp; thuộc tính theo thời gian</td></tr>
+            <tr><td><strong>F1 chung (IoU ≥ 0,5)</strong></td><td>0,396</td><td>0,624</td><td>+0,228</td><td>Càng gần 1 càng tốt (so với team-gold ≥ 0,85)</td></tr>
+            <tr><td><strong>F1 drivable (lớp bất đồng nhất ở v0)</strong></td><td>0,000</td><td>1,000 / 0,950</td><td>+0,975</td><td>Lớp từng gây bất đồng nhiều nhất ở v0</td></tr>
+            <tr><td><strong>Độ lệch đường vạch (px)</strong></td><td>12,86 px</td><td>14,65 px</td><td>+1,79 px</td><td>Đạt khi ≤ 5 px</td></tr>
+            <tr><td><strong>Cohen's kappa (thuộc tính)</strong></td><td>0,596</td><td>0,870</td><td>+0,274</td><td>≥ 0,8 tốt; &lt; 0,6 cần sửa quy tắc</td></tr>
+            <tr><td><strong>ID switch / Flicker (tổng)</strong></td><td>1 / 0</td><td>1 / 0</td><td>0 / 0</td><td>Ổn định ID &amp; thuộc tính theo thời gian</td></tr>
           </tbody>
         </table>
       </div>
@@ -344,16 +344,16 @@
         <div class="card">
           <h3>3 điểm đồng thuận thấp nhất ở v0</h3>
           <ul>
-            <li><strong>Điểm 1:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
-            <li><strong>Điểm 2:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
-            <li><strong>Điểm 3:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
+            <li><strong>Điểm 1:</strong> c01, c02 · drivable F1 0,000: B phủ cả mặt đường và bật occluded 20/20 shape, C chỉ phủ làn đang chạy</li>
+            <li><strong>Điểm 2:</strong> c01 · lane.type kappa 0,000: B gán đứt, C gán liền, thực tế là vạch liền (EC-02)</li>
+            <li><strong>Điểm 3:</strong> c01 · road_curb F1 0,000: C bỏ sót bó vỉa trái, B bỏ sót vạch sơn mép (EC-08)</li>
           </ul>
         </div>
         <div class="card">
           <h3>Giải thích chuyển biến v0 → v1</h3>
           <ul>
-            <li><strong>Tăng mạnh nhất:</strong> [Chỉ số / lớp nào nhờ form CR-... nào?]</li>
-            <li><strong>Điểm còn hạn chế:</strong> [Chỉ số còn thấp &amp; nguyên nhân thực tế]</li>
+            <li><strong>Tăng mạnh nhất:</strong> drivable 0,000 → 1,000 / 0,950 nhờ R1 (EC-09) và R2 (EC-03); kappa 0,596 → 0,870</li>
+            <li><strong>Điểm còn hạn chế:</strong> lane lệch 14,6 px (F1 c02 0,000) do vạch mờ; biển / đèn: B tách track theo lúc vào / ra khung, C giữ suốt 20 frame</li>
           </ul>
         </div>
       </div>
@@ -434,7 +434,7 @@
               <tr><td>Tổng mẫu clip riêng</td><td>60 nhãn khác nhau (67 dòng, 7 trùng)</td><td>≥ 60 nhãn</td></tr>
               <tr><td>F1 so với team-gold</td><td>Chưa đo, thiếu team-gold</td><td>≥ 0,85 đạt tối đa</td></tr>
               <tr><td>Lỗi nặng (gồm QCD-25)</td><td>0 lỗi</td><td>0 (≥ 1 → Rework / Hold)</td></tr>
-              <tr><td>Lỗi chính</td><td>13/60 = 21,67%</td><td>≤ 5% mẫu kiểm</td></tr>
+              <tr><td>Lỗi chính</td><td>13/60 = 21,67% → sau Rework 0/60</td><td>≤ 5% mẫu kiểm</td></tr>
               <tr><td>Lỗi nhẹ</td><td>7/60 = 11,67% (0 QCD-27)</td><td>Ghi nhận để sửa</td></tr>
             </tbody>
           </table>
@@ -448,7 +448,7 @@
         </div>
       </div>
       <div class="decision-banner">
-        <strong>QUYẾT ĐỊNH: REWORK</strong> — 13/60 lỗi chính = 21,67%, vượt ngưỡng 5%. Sửa nhãn và kiểm lại trước bàn giao.<br />
+        <strong>QUYẾT ĐỊNH: RELEASE</strong> (sau 1 vòng Rework). Lần 1: 13/60 lỗi chính = 21,67% → Rework; kiểm lại sau khi sửa: 0 lỗi nặng, 0/60 lỗi chính.<br />
         <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> 10 clip từ 1 video gốc; thiếu ann3 v1 và team-gold để đo đồng thuận; R1/R2 chưa có mã Form lớp.</span>
       </div>
     </div>

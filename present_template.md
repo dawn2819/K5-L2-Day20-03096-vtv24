@@ -41,17 +41,21 @@
 
 ## Slide 3 · Đồng thuận `v0 → v1` *(Phụ trách: **D** · ~45″)*
 
-- **Số liệu trung bình 3 cặp (`A–B`, `A–C`, `B–C`) trên `c01`, `c02`:**
+- **Số liệu trung bình cặp `B–C` trên `c01`, `c02`** (A bị bỏ qua vì chỉ có pre-label):
 
 | Chỉ số | `v0` (Round 1) | `v1` (Round 2) | Thay đổi | Mục tiêu đạt |
 | --- | --- | --- | --- | --- |
-| F1 chung / lớp thấp nhất | `[ ]` | `[ ]` | `[+...]` | `→ 1.0` (so `team-gold ≥ 0.85`) |
-| Độ lệch vạch (px) | `[ ] px` | `[ ] px` | `[-... px]` | `≤ 5 px` |
-| Cohen's kappa | `[ ]` | `[ ]` | `[+...]` | `≥ 0.8` |
-| ID switch (tổng) | `[ ]` | `[ ]` | `[-...]` | Giảm về `0` |
-| Flicker (tổng) | `[ ]` | `[ ]` | `[-...]` | Giảm về `0` |
+| F1 chung / lớp thấp nhất | `0.396` / `drivable 0.000` | `0.624` / `lane 0.000` (c02) | `+0.228` | `→ 1.0` (so team-gold: B `0.632–0.750`, C `0.917–0.988`) |
+| Độ lệch vạch (px) | `12.86 px` | `14.65 px` | `+1.79 px` | `≤ 5 px` (chưa đạt) |
+| Cohen's kappa | `0.596` | `0.870` | `+0.274` | `≥ 0.8` (đạt) |
+| ID switch (tổng) | `1` | `1` | `0` | Giảm về `0` (chưa đạt) |
+| Flicker (tổng) | `0` | `0` | `0` | Giảm về `0` (đạt) |
 
-- **Nhận xét nhanh:** `[Lớp/thuộc tính nào cải thiện rõ sau v1; điểm nào vẫn cần lưu ý]`
+- **Nhận xét nhanh:**
+  - **Cải thiện rõ:**
+    - `drivable` từ `0.000` lên `1.000` (c01) và `0.950` (c02) nhờ R1 (không bật `occluded`) và R2 (phủ tới mép đường, vòng tránh xe).
+    - `road_curb` c01 từ `0` lên `1.0`, `lane.type` kappa từ `0` lên `1.0`. Hai mục này là sửa lỗi gán sai (EC-08, EC-02), không phải do quy tắc mới.
+  - **Còn yếu:** `lane` (lệch `14.6 px`, F1 c02 `0.000`) và biển / đèn (B tách track theo lúc vào / ra khung, C giữ suốt 20 frame). Đây là ứng viên cho guideline v2.
 
 ---
 
@@ -72,9 +76,10 @@
 ## Slide 5 · Quyết định bàn giao & Bài học *(Phụ trách: **B** — Vũ Văn Đằng · ~45″)*
 
 - **Kết quả kiểm mẫu Phiếu QC 2 (`qc2_sheet.csv`):**
-  - Tổng nhãn đã kiểm (clip riêng): `60` nhãn khác nhau (`67` dòng, `7` trùng). F1 so với team-gold: chưa đo vì thiếu bản gold.
-  - Lỗi nặng: `0` · Lỗi chính: `13/60 = 21,67%` (ngưỡng `≤ 5%`) · Lỗi nhẹ: `7/60 = 11,67%` · Dữ liệu: `0` dòng thiếu nguồn, `0` lỗi QCD-27; ảnh nộp chờ D xác nhận QCD-26.
-- **Quyết định cuối cùng:** **`REWORK`**
-  - Lý do theo quy tắc: `13/60 = 21,67% > 5%` lỗi chính. Sửa nhãn, kiểm lại mẫu rồi mới bàn giao.
-  - Rủi ro còn lại: `10` clip từ `1` video gốc; thiếu `ann3` v1 và team-gold; R1/R2 mới chốt nội bộ, chưa có mã Form lớp.
+  - Tổng nhãn đã kiểm (clip riêng): `60` nhãn khác nhau (`67` dòng, `7` trùng). F1 so với team-gold (c01, c02): B `0.632 / 0.750`, C `0.917 / 0.988`.
+  - **Lần 1:** lỗi nặng `0` · lỗi chính `13/60 = 21,67%` · lỗi nhẹ `7/60` → Rework.
+  - **Sau Rework:** lỗi nặng `0` · lỗi chính `0/60` · lỗi nhẹ `0/60` · dữ liệu: `0` thiếu nguồn, `0` QCD-26 (D đã duyệt ảnh mờ), `0` QCD-27.
+- **Quyết định cuối cùng:** **`RELEASE`** (sau 1 vòng Rework)
+  - Lý do theo quy tắc: sau khi sửa, `0` lỗi nặng, lỗi chính `0% ≤ 5%`, không còn form chờ duyệt.
+  - Rủi ro còn lại: `10` clip từ `1` video gốc; bản sửa của B cho c03, c05, c06 do Reviewer D xác nhận trực tiếp, không có trong repo; R1, R2 chốt nội bộ, không gửi Form lớp.
 - **1 bài học lớn nhất của nhóm:** Đo thực tế sớm giúp phát hiện đúng nút thắt: pre-label `c03` chỉ giữ nguyên `13.3%` (`2/15`), xoá `66.7%` (`10/15`) và sót `100%` `lane`; ở overlap `v0`, `B–C` chỉ đạt `F1=0.291` (`c01`) và `0.500` (`c02`) vì `v0` chưa chốt rõ ranh giới `drivable` 2 chiều (`EC-03`). Nếu thu thập lại: thu thập đủ **10 video nguồn độc lập** (có thêm tối thiểu 1 cảnh đêm/mưa) thay vì cắt 10 đoạn từ 1 video.
