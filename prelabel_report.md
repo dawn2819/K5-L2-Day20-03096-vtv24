@@ -31,7 +31,23 @@
 | `4` | `traffic_light` | `f00..f09` (`7` kf, `do`) | **Sửa** | Đèn cột phải còn rõ tới `f15` (`outside=1` tại `f16`) nhưng bị đóng sớm ở `f09` và dính accel `12.1px` tại `f05`; nối thông `f00..f15`. |
 
 - **Tổng kết phần B kiểm tay (`id=0..4`):** Kiểm `5` track máy: **giữ `2`** (`#2`, `#3` — hoặc `1` giữ `#2`, `4` sửa nếu tính chỉnh viền `#3`), **sửa `3`** (`#0`, `#1`, `#4`), **xoá `0`**; vẽ thêm `2` track bị bỏ sót (`#20` `lane` `lien/vang` từ `f00`, `#21` `traffic_sign` `cam` `f00..f01`, `outside=1` tại `f02`).
-- **Phần kiểm tay 5 track sau (`id=5, 6, 7, 8, 10`) của D:** *(Đang chờ ghi chú định tính riêng từ D; toàn bộ `15` track gốc đã được đo tự động bằng `prelabel_eval.py` ở mục 2.2).*
+- **Phần kiểm tay 5 track sau (`id=5, 6, 7, 8, 10`) của D:** D đặt khung máy cạnh các track đèn B giữ lại (`#2`, `#3`, `#4`) trên frame gốc. Kết quả: **xoá cả 5**, khớp với `prelabel_eval.py` ở mục 2.2.
+
+| ID gốc | Lớp | Frame trong XML gốc | Kết quả | Ghi chú của D (frame kiểm) |
+| ---: | --- | --- | --- | --- |
+| `5` | `traffic_light` | `f00..f05` (`3` kf, `do`) | **Xoá** | f04: khung 17×14 px nằm sát bên trái đèn `#3` trên cần vươn. Đây là **đồng hồ đếm ngược** màu đỏ, không phải đèn (`EC-07`). |
+| `6` | `traffic_light` | `f01..f09` (`4` kf, `do`) | **Xoá** | f05: khung 13×15 px chỉ ôm bóng đèn đỏ, nằm **bên trong** khung `#4` của cùng một cụm đèn trên cột phải. Trùng vật với `#4`. |
+| `7` | `traffic_light` | `f04..f19` (`7` kf, `do`) | **Xoá** | f08: khung 9×8 px nằm ngay bên phải cụm đèn xa `#2`. Đây là đồng hồ đếm ngược của cụm đèn xa; nhỏ, sát ngưỡng 8 px (`EC-01`, `EC-07`). |
+| `8` | `traffic_light` | `f04..f19` (`6` kf, `do`) | **Xoá** | f08: khung 32×25 px là **cùng đồng hồ đếm ngược** với `#5`. Model tách một vật thành 2 track (`#5` f00–f05, `#8` f04–f19), lại chồng nhau ở f04–f05. |
+| `10` | `traffic_light` | `f09..f15` (`4` kf, `do`) | **Xoá** | f11: khung 34×61 px **lệch sang phải** cụm đèn `#4`, phần lớn rơi vào thân cột xám. Không ôm vật thật nào. |
+
+- **Nhận xét của D:**
+  - Cả 5 track là `traffic_light` do `yolo26s` sinh ra quanh 3 cụm đèn thật mà B đã giữ (`#2`, `#3`, `#4`). Lỗi chia 3 dạng:
+    - Đồng hồ đếm ngược bị nhận là đèn (`#5`, `#7`, `#8`).
+    - Khung trùng một phần với đèn thật (`#6`).
+    - Khung lệch khỏi vật (`#10`).
+  - Riêng đồng hồ đếm ngược trên cần vươn bị tách thành 2 track (`#5`, `#8`). `prelabel_eval.py` vẫn ghi `0` ID switch vì cả hai đều bị xoá, không ghép được với track nào sau sửa.
+  - **Đề xuất:** với lớp `traffic_light`, chỉ giữ khung khi cùng lúc thoả hai điều kiện: tỉ lệ cao/rộng > 1,5 (đèn dọc), và không nằm trong khung đèn khác. Bộ lọc này loại được cả 5 track trên mà không mất `#2`, `#3`, `#4`.
 
 ### 2.2. Đo tự động toàn bộ `15` track gốc bằng `prelabel_eval.py` (`teamA_c03_prelabel_cvat.xml` → `teamA_c03_edited_b.xml`)
 
