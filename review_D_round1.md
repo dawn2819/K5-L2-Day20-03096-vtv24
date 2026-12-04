@@ -29,7 +29,7 @@
 | Lỗi / việc | Phạm vi | Mã / mức | Việc C cần làm |
 |---|---|---|---|
 | Thiếu `road_curb` (A có 2 track, B có 1 track trên cùng clip) | c01 (`c01_ann3`) | thiếu nhãn · chính | Bổ sung `road_curb` |
-| `drivable` chỉ vẽ làn đang chạy | c01, c07 | không phải lỗi, đổi theo CR-2 | Mở rộng sang làn bên cạnh nếu ngăn cách bằng vạch đứt |
+| `drivable` chỉ vẽ làn đang chạy | c01, c07 | không phải lỗi, đổi theo CR-2 | Mở rộng tới mép đường / dải phân cách cứng |
 | Tên file thiếu mã nhóm / người gán (`teamA_c07.xml`, `teamA_c08.xml`) | c07, c08 | QCD-27 · nhẹ | Đổi thành `vtv24_cNN_ann3.xml` |
 
 Tên file của B cũng đang là `teamA_…`, cần đổi theo QCD-27.
@@ -48,7 +48,7 @@ Tên file của B cũng đang là `teamA_…`, cần đổi theo QCD-27.
 - **Bằng chứng:** ở c01 và c07, C chỉ vẽ làn đang chạy. Ở c09 và các clip của B, nhãn phủ cả mặt đường, trừ phần có xe.
 - **Quy tắc đang dùng:** v0 chỉ ghi "vùng xe chạy được (polygon)".
 - **Quy tắc đề xuất:**
-  - `drivable` gồm toàn bộ phần đường xe có thể chạy sang được: làn đang chạy cộng các làn liền kề ngăn cách bằng **vạch đứt**, kể cả làn ngược chiều.
-  - Dừng tại mép đường, dải phân cách, hoặc vạch **liền / đôi liền**.
+  - `drivable` gồm toàn bộ mặt đường xe chạy được giữa hai mép đường hoặc dải phân cách cứng, kể cả làn ngược chiều.
+  - Vạch sơn (đứt hay liền) không làm ranh giới. *(Đã đổi sau review: bản đầu dừng ở vạch liền; c09 có 2 vạch liền nằm trong vùng xe chạy nên nhóm bỏ điều kiện này.)*
   - Luôn vẽ vòng tránh xe và người.
-- **Ảnh hưởng:** `drivable` của C ở c01, c07 phải mở rộng; c02, c08 cần soát lại. B và D giữ nguyên, chỉ cần soát lại chỗ có vạch liền.
+- **Ảnh hưởng:** `drivable` của C ở c01, c07 phải mở rộng; c02, c08 cần soát lại. B và D giữ nguyên phạm vi.
