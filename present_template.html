@@ -264,7 +264,7 @@
   <section class="slide" id="slide-2">
     <div class="slide-header">
       <div class="slide-title">2. Quy trình thực hiện &amp; Phân vai hai vòng</div>
-      <div class="slide-badge">Slide 2 / 5 · Phụ trách: E (~45″)</div>
+      <div class="slide-badge">Slide 2 / 5 · Phụ trách: E — Bùi Thảo Linh (2A202603093) (~45″)</div>
     </div>
     <div class="slide-body">
       <div class="card">
@@ -280,11 +280,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>A</strong></td><td>[Tên A]</td><td>Data lead + Annotator 1</td><td>c01, c02 (ann1) + c03, c04</td><td>Reviewer (chốt team-gold, đo IAA v1)</td></tr>
-            <tr><td><strong>B</strong></td><td>[Tên B]</td><td>Annotator 2</td><td>c01, c02 (ann2) + c05, c06</td><td>Guideline owner (QCD-25..27, decision.md)</td></tr>
+            <tr><td><strong>A</strong></td><td>Đinh Hồng Hải</td><td>Data lead + Annotator 1</td><td>c01, c02 (ann1) + c03, c04</td><td>Reviewer (chốt team-gold, đo IAA v1)</td></tr>
+            <tr><td><strong>B</strong></td><td>Vũ Văn Đằng (2A202603046)</td><td>Annotator 2</td><td>c01, c02 (ann2) + c05, c06</td><td>Guideline owner (QCD-25..27, decision.md)</td></tr>
             <tr><td><strong>C</strong></td><td>[Tên C]</td><td>Annotator 3</td><td>c01, c02 (ann3) + c07, c08</td><td>Annotator (sửa ann3 theo v1, gom qc2_sheet)</td></tr>
             <tr><td><strong>D</strong></td><td>[Tên D]</td><td>Reviewer</td><td>c09 + kiểm chéo + IAA v0</td><td>Annotator (sửa ann1 theo v1, kiểm ≥30 nhãn)</td></tr>
-            <tr><td><strong>E</strong></td><td>[Tên E]</td><td>Guideline owner</td><td>c10 + sources + guideline + slide</td><td>Annotator (sửa ann2 theo v1, kiểm ≥30 nhãn)</td></tr>
+            <tr><td><strong>E</strong></td><td>Bùi Thảo Linh (2A202603093)</td><td>Guideline owner</td><td>c10 + sources + guideline + slide</td><td>Annotator (sửa ann2 theo v1, kiểm ≥30 nhãn)</td></tr>
           </tbody>
         </table>
       </div>
@@ -292,9 +292,9 @@
         <div class="card">
           <h3>Thiết kế Overlap &amp; Làm việc độc lập</h3>
           <ul>
-            <li><strong>2 overlap clip khó nhất:</strong> <code>c01</code> ([giao lộ đèn]) &amp; <code>c02</code> ([vạch mờ/xe che]).</li>
+            <li><strong>2 overlap clip khó nhất:</strong> <code>c01</code> (giao lộ có đèn · Hoàng Diệu) &amp; <code>c02</code> (hẻm–vạch mờ · Chùa Láng).</li>
             <li><strong>3 bản độc lập:</strong> A, B, C ngồi tách nhau, không trao đổi đến Task 5.</li>
-            <li><strong>8 clip riêng:</strong> <code>c03–c10</code> ([hoặc số clip thực tế nếu rút gọn]).</li>
+            <li><strong>8 clip riêng:</strong> <code>c03–c10</code> (tổng 10 clip × 20 frame = 200 frame).</li>
           </ul>
         </div>
         <div class="card">
@@ -307,7 +307,7 @@
       </div>
     </div>
     <div class="slide-footer">
-      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>Nhóm: vtv24 (teamA) · Lab Day 20 Road/SVM</span>
       <span>04/12/2026</span>
     </div>
   </section>
@@ -332,11 +332,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>F1 chung (IoU ≥ 0,5)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Càng gần 1 càng tốt (so với team-gold ≥ 0,85)</td></tr>
-            <tr><td><strong>F1 lớp thấp nhất ([tên lớp])</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>Lớp từng gây bất đồng nhiều nhất ở v0</td></tr>
-            <tr><td><strong>Độ lệch đường vạch (px)</strong></td><td>[ ] px</td><td>[ ] px</td><td>[-... px]</td><td>Đạt khi ≤ 5 px</td></tr>
-            <tr><td><strong>Cohen's kappa (thuộc tính)</strong></td><td>[ ]</td><td>[ ]</td><td>[+...]</td><td>≥ 0,8 tốt; &lt; 0,6 cần sửa quy tắc</td></tr>
-            <tr><td><strong>ID switch / Flicker (tổng)</strong></td><td>[ ] / [ ]</td><td>[ ] / [ ]</td><td>[-... / -...]</td><td>Ổn định ID &amp; thuộc tính theo thời gian</td></tr>
+            <tr><td><strong>F1 chung (IoU ≥ 0,5)</strong></td><td>0,396</td><td>0,624</td><td>+0,228</td><td>Càng gần 1 càng tốt (so với team-gold ≥ 0,85)</td></tr>
+            <tr><td><strong>F1 drivable (lớp bất đồng nhất ở v0)</strong></td><td>0,000</td><td>1,000 / 0,950</td><td>+0,975</td><td>Lớp từng gây bất đồng nhiều nhất ở v0</td></tr>
+            <tr><td><strong>Độ lệch đường vạch (px)</strong></td><td>12,86 px</td><td>14,65 px</td><td>+1,79 px</td><td>Đạt khi ≤ 5 px</td></tr>
+            <tr><td><strong>Cohen's kappa (thuộc tính)</strong></td><td>0,596</td><td>0,870</td><td>+0,274</td><td>≥ 0,8 tốt; &lt; 0,6 cần sửa quy tắc</td></tr>
+            <tr><td><strong>ID switch / Flicker (tổng)</strong></td><td>1 / 0</td><td>1 / 0</td><td>0 / 0</td><td>Ổn định ID &amp; thuộc tính theo thời gian</td></tr>
           </tbody>
         </table>
       </div>
@@ -344,16 +344,16 @@
         <div class="card">
           <h3>3 điểm đồng thuận thấp nhất ở v0</h3>
           <ul>
-            <li><strong>Điểm 1:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
-            <li><strong>Điểm 2:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
-            <li><strong>Điểm 3:</strong> [Clip/frame, lớp, chỉ số v0…]</li>
+            <li><strong>Điểm 1:</strong> c01, c02 · drivable F1 0,000: B phủ cả mặt đường và bật occluded 20/20 shape, C chỉ phủ làn đang chạy</li>
+            <li><strong>Điểm 2:</strong> c01 · lane.type kappa 0,000: B gán đứt, C gán liền, thực tế là vạch liền (EC-02)</li>
+            <li><strong>Điểm 3:</strong> c01 · road_curb F1 0,000: C bỏ sót bó vỉa trái, B bỏ sót vạch sơn mép (EC-08)</li>
           </ul>
         </div>
         <div class="card">
           <h3>Giải thích chuyển biến v0 → v1</h3>
           <ul>
-            <li><strong>Tăng mạnh nhất:</strong> [Chỉ số / lớp nào nhờ form CR-... nào?]</li>
-            <li><strong>Điểm còn hạn chế:</strong> [Chỉ số còn thấp &amp; nguyên nhân thực tế]</li>
+            <li><strong>Tăng mạnh nhất:</strong> drivable 0,000 → 1,000 / 0,950 nhờ R1 (EC-09) và R2 (EC-03); kappa 0,596 → 0,870</li>
+            <li><strong>Điểm còn hạn chế:</strong> lane lệch 14,6 px (F1 c02 0,000) do vạch mờ; biển / đèn: B tách track theo lúc vào / ra khung, C giữ suốt 20 frame</li>
           </ul>
         </div>
       </div>
@@ -420,7 +420,7 @@
   <section class="slide" id="slide-5">
     <div class="slide-header">
       <div class="slide-title">5. Kiểm tra chất lượng, Quyết định &amp; Bài học</div>
-      <div class="slide-badge">Slide 5 / 5 · Phụ trách: B (~45″)</div>
+      <div class="slide-badge">Slide 5 / 5 · Phụ trách: B (Vũ Văn Đằng · ~45″)</div>
     </div>
     <div class="slide-body">
       <div class="grid-2">
@@ -431,29 +431,29 @@
               <tr><th>Hạng mục kiểm tra</th><th>Kết quả</th><th>Ngưỡng quy tắc</th></tr>
             </thead>
             <tbody>
-              <tr><td>Tổng mẫu clip riêng</td><td>[ ] nhãn</td><td>≥ 60 nhãn khác nhau</td></tr>
-              <tr><td>F1 so với team-gold</td><td>[ ]</td><td>≥ 0,85 đạt tối đa</td></tr>
-              <tr><td>Lỗi nặng (gồm QCD-25)</td><td>[ ] lỗi</td><td>0 (≥ 1 → Rework / Hold)</td></tr>
-              <tr><td>Lỗi chính (gồm QCV-21/22/24, QCD-26)</td><td>[ ] ([ ]%)</td><td>≤ 5% mẫu kiểm</td></tr>
-              <tr><td>Lỗi nhẹ (QCV-23, QCD-27)</td><td>[ ] lỗi</td><td>Ghi nhận sửa dần</td></tr>
+              <tr><td>Tổng mẫu clip riêng</td><td>60 nhãn khác nhau (67 dòng, 7 trùng)</td><td>≥ 60 nhãn</td></tr>
+              <tr><td>F1 so với team-gold</td><td>Chưa đo, thiếu team-gold</td><td>≥ 0,85 đạt tối đa</td></tr>
+              <tr><td>Lỗi nặng (gồm QCD-25)</td><td>0 lỗi</td><td>0 (≥ 1 → Rework / Hold)</td></tr>
+              <tr><td>Lỗi chính</td><td>13/60 = 21,67% → sau Rework 0/60</td><td>≤ 5% mẫu kiểm</td></tr>
+              <tr><td>Lỗi nhẹ</td><td>7/60 = 11,67% (0 QCD-27)</td><td>Ghi nhận để sửa</td></tr>
             </tbody>
           </table>
         </div>
         <div class="card">
           <h3>1 Bài học cốt lõi của nhóm</h3>
           <ul>
-            <li><strong>Điều rút ra:</strong> [Viết 1–2 câu súc tích gắn với số liệu thực tế của nhóm ở Task 0–6]</li>
-            <li><strong>Nếu thu thập lại dữ liệu:</strong> [Nhóm sẽ đổi gì về nguồn / cảnh / overlap clip?]</li>
+            <li><strong>Điều rút ra:</strong> Pre-label <code>c03</code> chỉ giữ <code>13,3%</code> (<code>2/15</code>), xoá <code>66,7%</code>, sót <code>100%</code> làn; ở v0, cặp <code>B–C</code> đạt <code>F1=0,291</code> (<code>c01</code>) và <code>0,500</code> (<code>c02</code>) do chưa chốt ranh giới <code>drivable</code> 2 chiều (<code>EC-03</code>).</li>
+            <li><strong>Nếu thu thập lại dữ liệu:</strong> Thu đủ <code>10</code> video nguồn độc lập (bổ sung cảnh đêm/mưa) thay vì cắt <code>10</code> đoạn từ <code>1</code> video (<code>unique_videos=1</code>).</li>
           </ul>
         </div>
       </div>
       <div class="decision-banner">
-        <strong>QUYẾT ĐỊNH BÀN GIAO: [RELEASE / HOLD / REWORK]</strong> — Lý do: [Khớp đúng quy tắc 5 bước &amp; số liệu trên].<br />
-        <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> [Ghi rõ clip/lớp/form còn tồn đọng nếu có].</span>
+        <strong>QUYẾT ĐỊNH: RELEASE</strong> (sau 1 vòng Rework). Lần 1: 13/60 lỗi chính = 21,67% → Rework; kiểm lại sau khi sửa: 0 lỗi nặng, 0/60 lỗi chính.<br />
+        <span style="font-size: 15px; color: #374151;"><strong>Rủi ro còn lại:</strong> 10 clip từ 1 video gốc; thiếu ann3 v1 và team-gold để đo đồng thuận; R1/R2 chưa có mã Form lớp.</span>
       </div>
     </div>
     <div class="slide-footer">
-      <span>Nhóm: [teamX] · Lab Day 20 Road/SVM</span>
+      <span>Nhóm: vtv24 (teamA) · Lab Day 20 Road/SVM</span>
       <span>04/12/2026</span>
     </div>
   </section>

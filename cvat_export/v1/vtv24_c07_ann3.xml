@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>36</id>
+      <name>v1_C_vtv24_c07_ann3</name>
+      <size>20</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-04 14:48:04.166432+00:00</created>
+      <updated>2026-12-04 15:21:01.651630+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>34</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>http://localhost:8080/api/tasks/36/dataset/export/api/jobs/34</url>
+        </segment>
+      </segments>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#b8e2ef</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>lien</default_value>
+              <values>lien
+dut</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>trang</default_value>
+              <values>trang
+vang</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_curb</name>
+          <color>#5e7c94</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#802040</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <color>#47b772</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#d0a000</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value>khong_ro</default_value>
+              <values>do
+vang
+xanh
+tat
+khong_ro</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#502080</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>cam</default_value>
+              <values>cam
+nguy_hiem
+hieu_lenh
+chi_dan
+phu</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>stop_line</name>
+          <color>#86d67b</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>road_arrow</name>
+          <color>#2a50a3</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>road_text</name>
+          <color>#cc3ef0</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="lane" source="file">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="378.62,720.00;492.34,591.20;554.03,521.99" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="1" keyframe="0" outside="0" occluded="0" points="380.62,720.00;493.35,592.00;555.39,522.97" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="0" points="382.62,720.00;494.35,592.80;556.76,523.95" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="0" outside="0" occluded="0" points="384.61,720.00;495.36,593.60;558.12,524.93" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="4" keyframe="0" outside="0" occluded="0" points="386.61,720.00;496.37,594.40;559.48,525.91" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="0" points="388.61,720.00;497.37,595.20;560.85,526.88" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="6" keyframe="0" outside="0" occluded="0" points="390.61,720.00;498.38,596.00;562.21,527.86" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="7" keyframe="0" outside="0" occluded="0" points="392.60,720.00;499.39,596.80;563.57,528.84" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="8" keyframe="0" outside="0" occluded="0" points="394.60,720.00;500.39,597.60;564.94,529.82" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="9" keyframe="1" outside="0" occluded="0" points="396.60,720.00;501.40,598.40;566.30,530.80" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="10" keyframe="0" outside="0" occluded="0" points="399.63,720.00;502.57,598.63;566.77,526.60" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="11" keyframe="0" outside="0" occluded="0" points="402.67,720.00;503.73,598.87;567.23,522.40" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="12" keyframe="1" outside="0" occluded="0" points="405.70,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="13" keyframe="0" outside="0" occluded="0" points="408.10,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="410.50,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" points="412.90,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="16" keyframe="0" outside="0" occluded="0" points="412.90,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="17" keyframe="0" outside="0" occluded="0" points="412.90,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="18" keyframe="0" outside="0" occluded="0" points="412.90,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+    <polyline frame="19" keyframe="0" outside="0" occluded="0" points="412.90,720.00;504.90,599.10;567.70,518.20" z_order="0">
+      <attribute name="color">trang</attribute>
+      <attribute name="type">dut</attribute>
+    </polyline>
+  </track>
+  <track id="1" label="road_curb" source="file">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;744.09,509.04" z_order="0">
+    </polyline>
+    <polyline frame="1" keyframe="1" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;756.43,514.73" z_order="0">
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;768.76,520.41" z_order="0">
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;781.10,526.10" z_order="0">
+    </polyline>
+    <polyline frame="4" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;760.30,517.13" z_order="0">
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;739.50,508.17" z_order="0">
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="7" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="8" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="9" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="10" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="11" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="12" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="13" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="14" keyframe="0" outside="0" occluded="1" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="17" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="18" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+    <polyline frame="19" keyframe="0" outside="0" occluded="0" points="1195.94,720.00;889.24,579.00;718.70,499.20" z_order="0">
+    </polyline>
+  </track>
+  <track id="2" label="lane" source="file">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1066.71,720.00;899.23,616.51;741.07,524.14" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="1" keyframe="0" outside="0" occluded="0" points="1072.77,720.00;899.23,616.51;747.85,527.46" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="0" points="1078.84,720.00;899.23,616.51;754.62,530.78" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="1084.90,720.00;899.23,616.51;761.40,534.10" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="4" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;899.23,616.51;748.33,526.30" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;899.23,616.51;735.27,518.50" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="0" occluded="1" points="1084.90,720.00;899.23,616.51;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="7" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;899.75,615.98;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="8" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;900.28,615.45;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="9" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;900.80,614.92;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="10" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;901.33,614.39;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="11" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;901.85,613.86;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="12" keyframe="0" outside="0" occluded="1" points="1084.90,720.00;902.38,613.33;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="1084.90,720.00;902.90,612.80;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="14" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;902.17,613.54;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="15" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;901.43,614.28;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="16" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;900.70,615.03;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="17" keyframe="0" outside="0" occluded="0" points="1084.90,720.00;899.96,615.77;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="0" occluded="0" points="1084.90,720.00;899.23,616.51;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" points="1093.80,720.00;903.70,613.60;722.20,510.70" z_order="0">
+      <attribute name="type">lien</attribute>
+      <attribute name="color">trang</attribute>
+    </polyline>
+  </track>
+  <track id="3" label="road_curb" source="file">
+    <polyline frame="0" keyframe="1" outside="0" occluded="1" points="0.00,596.70;232.05,536.31;332.24,515.59" z_order="0">
+    </polyline>
+    <polyline frame="1" keyframe="0" outside="0" occluded="1" points="0.00,596.70;232.05,536.31;307.19,520.77" z_order="0">
+    </polyline>
+    <polyline frame="2" keyframe="0" outside="0" occluded="1" points="0.00,596.70;232.05,536.31;282.14,525.95" z_order="0">
+    </polyline>
+    <polyline frame="3" keyframe="0" outside="0" occluded="1" points="0.00,596.70;232.05,536.31;257.10,531.13" z_order="0">
+    </polyline>
+    <polyline frame="4" keyframe="1" outside="0" occluded="1" points="0.00,596.70;232.05,536.31" z_order="0">
+    </polyline>
+    <polyline frame="5" keyframe="0" outside="0" occluded="1" points="0.00,596.70;164.12,552.55" z_order="0">
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="0" occluded="1" points="0.00,596.70;96.20,568.80" z_order="0">
+    </polyline>
+    <polyline frame="7" keyframe="1" outside="1" occluded="0" points="0.00,596.70;164.12,552.55" z_order="0">
+    </polyline>
+    <polyline frame="8" keyframe="1" outside="1" occluded="0" points="0.00,596.70;232.05,536.31" z_order="0">
+    </polyline>
+  </track>
+  <track id="4" label="traffic_sign" source="file">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="709.18" ytl="406.77" xbr="720.74" ybr="420.93" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="712.16" ytl="405.70" xbr="725.13" ybr="420.42" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="0" xtl="715.14" ytl="404.63" xbr="729.52" ybr="419.91" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="718.12" ytl="403.57" xbr="733.91" ybr="419.41" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="721.10" ytl="402.50" xbr="738.30" ybr="418.90" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="725.24" ytl="400.85" xbr="743.42" ybr="417.65" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="6" keyframe="0" outside="0" occluded="0" xtl="729.38" ytl="399.19" xbr="748.55" ybr="416.40" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="733.53" ytl="397.53" xbr="753.67" ybr="415.15" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="737.67" ytl="395.88" xbr="758.80" ybr="413.90" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="743.80" ytl="394.06" xbr="764.93" ybr="412.08" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="0" xtl="749.92" ytl="392.24" xbr="771.06" ybr="410.25" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="756.05" ytl="390.41" xbr="777.19" ybr="408.43" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="762.18" ytl="388.59" xbr="783.32" ybr="406.61" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="769.47" ytl="384.79" xbr="791.94" ybr="405.11" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="0" xtl="776.76" ytl="381.00" xbr="800.56" ybr="403.61" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="784.05" ytl="377.20" xbr="809.18" ybr="402.10" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="791.34" ytl="373.40" xbr="817.80" ybr="400.60" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="17" keyframe="0" outside="0" occluded="0" xtl="799.84" ytl="368.65" xbr="828.83" ybr="397.63" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="0" xtl="808.35" ytl="363.91" xbr="839.87" ybr="394.67" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="816.85" ytl="359.16" xbr="850.90" ybr="391.70" z_order="0">
+      <attribute name="group">nguy_hiem</attribute>
+    </box>
+  </track>
+  <track id="5" label="drivable" source="manual">
+    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="0.00,674.84;148.47,637.02;185.01,554.51;323.15,517.97;439.60,530.00;540.25,483.91;551.09,516.32;560.76,537.30;693.59,537.66;717.99,525.16;751.70,518.21;1194.81,720.00;490.31,720.00;0.00,720.00" z_order="0">
+    </polygon>
+    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="67.85,677.56;194.79,627.89;234.53,554.93;248.66,548.38;377.42,509.46;469.52,533.05;579.14,497.61;587.27,521.92;601.47,531.60;709.24,541.35;722.77,540.97;741.07,531.60;766.35,526.38;1194.81,720.00;490.31,720.00;38.88,720.00;67.85,711.42" z_order="0">
+    </polygon>
+    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="135.70,680.27;239.13,640.41;243.08,597.11;284.06,555.36;312.31,542.25;431.70,500.94;499.45,536.10;618.02,511.31;623.44,527.51;642.18,525.90;724.89,545.03;751.94,544.28;764.14,538.03;781.00,534.56;1194.81,720.00;490.31,720.00;77.75,720.00;135.70,702.85" z_order="0">
+    </polygon>
+    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="203.55,682.99;284.47,642.11;290.39,577.15;333.58,555.78;375.95,536.13;485.98,492.43;529.38,539.15;658.27,529.05;682.89,520.20;740.55,548.71;781.12,547.59;791.44,543.60;1194.81,720.00;490.31,720.00;116.62,720.00;203.55,694.28" z_order="0">
+    </polygon>
+    <polygon frame="4" keyframe="1" outside="0" occluded="0" points="271.40,685.70;329.80,643.80;337.70,557.20;383.10,556.20;439.60,530.00;540.25,483.91;559.30,542.20;695.80,538.70;723.60,514.50;756.20,552.40;810.30,550.90;1194.81,720.00;490.31,720.00;155.50,720.00" z_order="0">
+    </polygon>
+    <polygon frame="5" keyframe="0" outside="0" occluded="0" points="203.55,676.15;247.35,644.72;313.57,571.70;347.62,570.95;414.12,536.80;498.31,507.75;525.90,558.65;540.20,535.05;656.60,528.80;683.38,523.02;707.83,551.45;788.54,546.83;1194.81,720.00;490.31,720.00;116.62,720.00" z_order="0">
+    </polygon>
+    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="135.70,666.60;164.90,645.65;289.45,586.20;312.15,585.70;388.65,543.60;452.82,520.75;459.93,542.40;492.50,575.10;521.10,527.90;617.40,518.90;643.15,531.55;659.45,550.50;760.75,551.65;772.80,533.85;1194.81,720.00;490.31,720.00;77.75,720.00" z_order="0">
+    </polygon>
+    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="75.15,651.81;265.32,600.70;276.68,600.45;363.18,550.40;409.11,539.18;419.76,571.65;459.10,591.55;502.00,520.75;578.20,509.00;607.00,544.81;735.98,552.02;754.05,525.32;1194.81,720.00;490.31,720.00;38.88,720.00" z_order="0">
+    </polygon>
+    <polygon frame="8" keyframe="1" outside="0" occluded="0" points="0.00,647.50;241.20,615.20;337.70,557.20;365.40,557.60;379.60,600.90;425.70,608.00;482.90,513.60;539.00,499.10;562.70,548.60;711.20,552.40;735.30,516.80;1194.81,720.00;490.31,720.00;0.00,720.00" z_order="0">
+    </polygon>
+    <polygon frame="9" keyframe="1" outside="0" occluded="0" points="0.00,720.00;148.50,641.30;363.60,560.50;378.50,577.40;488.60,597.40;506.90,553.80;774.40,545.60;822.50,602.00;921.00,645.40;1101.41,717.30;163.50,720.00" z_order="0">
+    </polygon>
+    <polygon frame="10" keyframe="1" outside="0" occluded="0" points="154.20,654.10;120.60,667.60;0.00,720.00;116.90,720.00;626.00,720.00;1008.00,714.60;863.60,625.50;797.30,567.10;693.50,567.00;570.00,565.40;429.80,568.30;363.80,581.30" z_order="0">
+    </polygon>
+    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="191.65,633.05;174.85,639.80;0.00,720.00;58.45,720.00;558.15,720.00;1101.40,717.30;1029.21,672.75;766.30,541.95;714.40,541.90;640.60,558.90;497.60,557.75;489.85,532.35;438.35,564.50;422.70,564.65;411.95,554.95;403.45,555.15;254.80,612.45;225.65,614.90" z_order="0">
+    </polygon>
+    <polygon frame="12" keyframe="1" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;735.30,516.80;711.20,552.40;565.40,547.20;549.90,496.40;512.90,547.70;481.60,548.00;460.10,528.60;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;733.14,521.25;711.20,552.40;565.40,547.20;549.90,496.40;512.91,545.18;487.15,538.38;455.85,528.70;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="14" keyframe="0" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;738.70,516.80;723.25,534.60;711.20,552.40;565.40,547.20;549.90,496.40;512.90,547.70;512.95,537.60;492.70,528.75;451.60,528.80;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="15" keyframe="0" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;740.40,516.80;717.23,543.50;711.20,552.40;565.40,547.20;549.90,496.40;512.90,547.70;512.98,532.55;498.25,519.12;447.35,528.90;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="16" keyframe="1" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;742.10,516.80;711.20,552.40;565.40,547.20;549.90,496.40;512.90,547.70;513.00,527.50;503.80,509.50;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="17" keyframe="0" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;742.10,516.80;721.50,540.53;711.20,552.40;565.40,547.20;555.07,513.33;554.00,504.13;526.07,534.07;519.30,536.87;513.57,520.13;507.43,508.13;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;742.10,516.80;731.80,528.67;711.20,552.40;565.40,547.20;560.23,530.27;558.10,511.87;539.23,520.43;525.70,526.03;514.13,512.77;511.07,506.77;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+    <polygon frame="19" keyframe="1" outside="0" occluded="0" points="229.10,612.00;0.00,720.00;490.31,720.00;1194.81,720.00;742.10,516.80;711.20,552.40;565.40,547.20;562.20,519.60;552.40,506.80;532.10,515.20;514.70,505.40;443.10,529.00;355.40,570.80;297.10,575.70" z_order="0">
+    </polygon>
+  </track>
+</annotations>
