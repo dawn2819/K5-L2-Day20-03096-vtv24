@@ -1,68 +1,61 @@
 # Hồ sơ chuẩn bị & tác nghiệp vai C (`prep_C.md`)
 
-- **Vai trò:** `C` — Phụ trách tạo **14 task CVAT** cho cả nhóm; Round 1: **Annotator 3** (`c01_ann3`, `c02_ann3`, `c07`, `c08`); Round 2 (Task 6): sửa `ann3` theo `guideline_v1.pdf` + gom `qc2_sheet.csv` cho B; Task 7: **Slide 4** (Edge case & form).
+- **Vai trò:** `C` — Làm trên **CVAT local (`http://localhost:8080`)** theo nguyên tắc **ai làm phần nấy**:
+  - Round 1: **Annotator 3** — tự tạo và gán `c01_ann3`, `c02_ann3` (overlap), sau đó `c07`, `c08` (riêng của C) — tổng `80` frame. *(Tuỳ chọn mở thêm `c03` để kiểm bản pre-label ở Task 2).*
+  - Round 2 (Task 6): sửa `ann3` theo `guideline_v1.pdf` + gom `qc2_sheet.csv` cho B.
+  - Task 7: **Slide 4** (Edge case & form).
 - **Đối chiếu:** [Plan_C.md](Plan_C.md) · [Lab_Day_20.html](Lab_Day_20.html) · [phan_cong.md](phan_cong.md) · [group.md](group.md)
 
 ---
 
-## 1. Kết quả kiểm tra đầu vào từ `Day20_data_frames.zip` (Bước 2 & 3 của C)
+## 1. Kết quả kiểm tra hạ tầng CVAT local & dữ liệu đầu vào
 
-Đã giải nén [sources.csv](sources.csv) và toàn bộ thư mục [frames/](frames), sinh [contact_sheet.jpg](contact_sheet.jpg) bằng [code/make_contact_sheet.py](code/make_contact_sheet.py) và kiểm tra tự động bằng [code/check_dataset.py](code/check_dataset.py):
+- **CVAT local:** Docker đang chạy `cvat/server:v2.83.0` + `cvat/ui:v2.83.0-vf3d` tại `http://localhost:8080`, `manage.py health_check` toàn bộ backend báo `working`, `cvat_sdk 2.83.0` đã cài sẵn.
+- **Dữ liệu (`Day20_data_frames.zip` → `frames/` & `sources.csv`):**
+  - Đã giải nén [sources.csv](sources.csv) và `frames/c01`–`frames/c10`, tạo [contact_sheet.jpg](contact_sheet.jpg) bằng [code/make_contact_sheet.py](code/make_contact_sheet.py) và chạy [code/check_dataset.py](code/check_dataset.py).
+  - **Quy cách ảnh (`QCD-27`):** `10/10` clip đủ `20` JPG `001`–`020`, `1280×720` quay ngang, `200/200` mã băm SHA-256 duy nhất, không dính chữ giờ/tốc độ/GPS hay nắp capo.
+  - **Nguồn Creative Commons (`QCD-25`):** Cả 10 dòng trỏ tới https://www.youtube.com/watch?v=-dmbiBVPVZg (*Vietnam Silent Routes*, đăng `2024-12-05`, xác nhận trực tiếp có `Creative Commons Attribution license (reuse allowed)`).
+  - **4 loại cảnh & overlap:** Đủ `giao lộ có đèn` (`c01`, `c03`), `vạch rõ` (`c04`, `c05`, `c10`), `hẻm/vạch mờ` (`c02`, `c08`), `nhiều biển` (`c06`, `c07`, `c09`); overlap là `c01`, `c02`.
 
-- **Quy cách ảnh (`QCD-27`):** Đạt `10/10` clip (`c01`–`c10`), mỗi clip đúng `20` ảnh JPG liên tục đánh số `001`–`020` (`teamA_cNN_001.jpg` … `teamA_cNN_020.jpg`), kích thước đồng nhất `1280×720` (quay ngang), `200/200` mã băm SHA-256 duy nhất (0 ảnh trùng lặp).
-- **Nguồn & giấy phép (`QCD-25`):** Toàn bộ 10 dòng trong [sources.csv](sources.csv) trỏ tới video `https://www.youtube.com/watch?v=-dmbiBVPVZg` (*Exploring HANOI - Scenic Downtown Driving Tour - Vietnam 4K*, kênh `Vietnam Silent Routes`, ngày đăng `2024-12-05`). Đã kiểm tra trực tiếp trang YouTube xác nhận video gắn giấy phép **`Creative Commons Attribution license (reuse allowed)`**.
-- **Phân bổ 4 loại cảnh:** Đủ mỗi loại `≥ 2` clip:
-  - Giao lộ có đèn (`2`): `c01` (overlap), `c03` (clip thử pre-label)
-  - Vạch rõ (`3`): `c04`, `c05`, `c10`
-  - Hẻm / vạch mờ (`2`): `c02` (overlap), `c08`
-  - Nhiều biển (`3`): `c06`, `c07`, `c09`
+### Cảnh báo & điểm cần báo A, B, D, E, Coach
 
-### Cảnh báo & điểm cần báo A, B, D, E, Coach trước 10:05
-
-1. **Cảnh báo `10 video khác nhau` (`Lab_Day_20.html` mục 3):** Cả 10 clip trong gói zip hiện cắt ở 10 mốc thời gian khác nhau từ **cùng 1 video gốc `-dmbiBVPVZg`** (chưa có clip ban đêm/mưa). Báo ngay A/E hỏi coach ở Kickoff xem gói dữ liệu này có được chấp nhận trực tiếp không hay cần thay bớt bằng các video Creative Commons khác.
-2. **Tiền tố tên file `teamA`:** Các ảnh đang mang tên `teamA_cNN_001.jpg`. Đối chiếu lại mã nhóm thực tế (`teamX` trong [group.md](group.md)) trước khi tạo task CVAT và khi xuất file XML `teamX_cNN_annN.xml`.
-3. **Quan sát thực tế trên `contact_sheet.jpg` & các clip của C / overlap / pre-label:**
-   - `c01` (*Hoàng Diệu* — overlap): Giao lộ có đèn xanh + đồng hồ đếm ngược (`21`→`17`), vạch đường mờ bị ô tô/xe máy che, biển chỉ dẫn tròn xanh bị xe máy che ở `f020`, mép phân cách sơn đỏ-trắng ở trái. **Biển số rõ** (`29D-023.95`, `29-B1 355.19`, `30A-503.26`).
-   - `c02` (*Chùa Láng* — overlap): Phố hẹp bóng cây, vạch tim đường rất mờ, xe máy đỗ kín lề phải; có **mặt người** bên vỉa hè trái (`f001`).
-   - `c03` (*Hùng Vương* — clip thử pre-label Task 2): Ngã tư rộng có đèn đỏ + bộ đếm giây (`44`→`42`), biển cấm rẽ trái (`f001`), vạch đi bộ mờ, vạch vàng kép dưới bóng râm.
-   - `c07` (*Bưởi* — riêng của C): [sources.csv](sources.csv) ghi cảnh `nhiều biển`, nhưng ảnh thực tế bị xe buýt `MINH TÂN` (`51B-013.39`) che giữa đường và chủ yếu chỉ thấy 1 cột biển trạm xe buýt + 1 biển tam giác vàng khuất tán cây bên phải → **báo B kiểm lại phân loại cảnh hoặc ghi chú vào `note`**.
-   - `c08` (*Thụy Khuê* — riêng của C): Phố nhỏ, vạch vàng tim đường rất mờ dưới bóng cây, có `road_curb`, nhiều xe máy đi ngược chiều (mặt người rõ ở `f020`), biển cấm dừng/đỗ phía xa bên phải.
-4. **Quyền riêng tư (`QCD-26` & `Lab_Day_20.html` mục 3):** Không đẩy `Day20_data_frames.zip` / `frames/` / `raw/` lên repo GitHub công khai (dữ liệu chỉ lưu trong Drive nhóm của lớp). Mọi ảnh chụp gửi vào Google Form (Task 5) hoặc Slide 4 (Task 7) đều phải **làm mờ biển số và mặt người** rồi đưa D kiểm trước.
+1. **Cả `10` clip cắt từ `1` video gốc (`-dmbiBVPVZg`):** `Lab_Day_20.html` mục 3 ghi *"10 video khác nhau. Mỗi video chỉ lấy 1 đoạn"*. Cần báo A/E hỏi coach xem gói zip này có được dùng thẳng không; nếu coach yêu cầu thêm nguồn khác nhau, có sẵn 2 link CC `1080p` từ Wikimedia Commons đã kiểm: `Saigon_traffic-oVbn3HeLDA0.webm` (Gò Vấp, TP.HCM, `CC BY-SA 4.0`) và `Veturado_sur_motorciklo_apud_Hue.webm` (Huế, `CC BY-SA 4.0`).
+2. **Tiền tố tên file `teamA`:** Các JPG trong `frames/` đang đặt `teamA_cNN_001.jpg`. Xác nhận mã nhóm thật (`teamX` trong [group.md](group.md)) để đặt tên task và file export `teamX_cNN_annN.xml` đồng bộ.
+3. **Quan sát thực tế trên clip của C & overlap / pre-label:**
+   - `c01` (*Hoàng Diệu* — `c01_ann3`): Đèn xanh + bộ đếm giây (`21`→`17`), biển chỉ dẫn tròn xanh bị xe máy che ở `f020`, mép phân cách đỏ-trắng bên trái, vạch mờ; biển số rõ (`29D-023.95`, `29-B1 355.19`, `30A-503.26`).
+   - `c02` (*Chùa Láng* — `c02_ann3`): Hẻm/phố bóng cây, vạch tim đường rất mờ, xe máy đỗ kín lề phải; mặt người ở vỉa hè trái (`f001`).
+   - `c03` (*Hùng Vương* — Task 2 pre-label): Ngã tư đèn đỏ + đếm giây (`44`→`42`), biển cấm rẽ trái (`f001`), vạch đi bộ mờ, vạch vàng kép dưới bóng cây.
+   - `c07` (*Bưởi* — riêng C): `sources.csv` ghi `nhiều biển` nhưng thực tế xe buýt `MINH TÂN` (`51B-013.39`) che giữa đường, chỉ thấy 1 biển trạm xe buýt + 1 biển cảnh báo tam giác vàng khuất tán cây → **báo B kiểm lại phân loại cảnh**.
+   - `c08` (*Thụy Khuê* — riêng C): Phố nhỏ, vạch vàng tim đường cực mờ dưới bóng cây, nhiều xe máy ngược chiều (mặt người rõ ở `f020`), biển cấm dừng/đỗ phía xa bên phải.
+4. **Quyền riêng tư (`QCD-26`):** Không đẩy `Day20_data_frames.zip` / `frames/` / `raw/` lên GitHub công khai; mọi ảnh đưa vào Form (T5) hoặc Slide 4 (T7) phải làm mờ biển số và mặt người rồi đưa D kiểm trước.
 
 ---
 
-## 2. Danh sách 14 Task CVAT cần tạo (Bước 4 của C · trước 10:05)
+## 2. Phần việc CVAT local của C (ai làm phần nấy)
 
-> Thay `teamX` bằng mã nhóm thực tế trước khi tạo task trên Project CVAT của lớp. Mỗi task upload đủ `20` ảnh JPG trong thư mục nguồn tương ứng và mở job kiểm ảnh `001` & `020`.
+- **Script tự động tạo & xuất XML:** [code/setup_cvat_c.py](code/setup_cvat_c.py)
+- **Schema nhãn Road v2.0 (dùng cho Project hoặc dán vào Raw labels trong UI):** [code/road_v2_labels.json](code/road_v2_labels.json)
+  - Gồm 9 lớp Road v2.0 (`lane`, `drivable`, `traffic_light` có thuộc tính `color` bật `mutable=true`, `traffic_sign` có `group`, `road_curb`, `crosswalk`, `stop_line`, `road_arrow`, `road_text`). Nếu nhóm chọn 4–5 lớp chính ở Task 1, chỉ dùng đúng các lớp đã chốt trong `guideline_v0.pdf`.
 
-| STT | Tên Task CVAT | Nguồn ảnh (`20` JPG) | Loại clip / Cảnh (`sources.csv`) | Người nhận | Trạng thái | Link Job / Task CVAT |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | `teamX_c01_ann1` | `frames/c01/` | Overlap · Giao lộ có đèn (`Hoàng Diệu`) | **A** | `[ ]` Chưa tạo | `[Dán link]` |
-| 2 | `teamX_c01_ann2` | `frames/c01/` | Overlap · Giao lộ có đèn (`Hoàng Diệu`) | **B** | `[ ]` Chưa tạo | `[Dán link]` |
-| 3 | `teamX_c01_ann3` | `frames/c01/` | Overlap · Giao lộ có đèn (`Hoàng Diệu`) | **C** | `[ ]` Chưa tạo | `[Dán link]` |
-| 4 | `teamX_c02_ann1` | `frames/c02/` | Overlap · Hẻm–vạch mờ (`Chùa Láng`) | **A** | `[ ]` Chưa tạo | `[Dán link]` |
-| 5 | `teamX_c02_ann2` | `frames/c02/` | Overlap · Hẻm–vạch mờ (`Chùa Láng`) | **B** | `[ ]` Chưa tạo | `[Dán link]` |
-| 6 | `teamX_c02_ann3` | `frames/c02/` | Overlap · Hẻm–vạch mờ (`Chùa Láng`) | **C** | `[ ]` Chưa tạo | `[Dán link]` |
-| 7 | `teamX_c03` | `frames/c03/` | Riêng (+ thử Pre-label T2) · Giao lộ có đèn (`Hùng Vương`) | **A** | `[ ]` Chưa tạo | `[Dán link]` |
-| 8 | `teamX_c04` | `frames/c04/` | Riêng · Vạch rõ (`Văn Cao`) | **A** | `[ ]` Chưa tạo | `[Dán link]` |
-| 9 | `teamX_c05` | `frames/c05/` | Riêng · Vạch rõ (`Huỳnh Thúc Kháng`) | **B** | `[ ]` Chưa tạo | `[Dán link]` |
-| 10 | `teamX_c06` | `frames/c06/` | Riêng · Nhiều biển (`Trần Duy Hưng`) | **B** | `[ ]` Chưa tạo | `[Dán link]` |
-| 11 | `teamX_c07` | `frames/c07/` | Riêng · Nhiều biển (`Bưởi`) | **C** | `[ ]` Chưa tạo | `[Dán link]` |
-| 12 | `teamX_c08` | `frames/c08/` | Riêng · Hẻm–vạch mờ (`Thụy Khuê`) | **C** | `[ ]` Chưa tạo | `[Dán link]` |
-| 13 | `teamX_c09` | `frames/c09/` | Riêng · Nhiều biển (`Cầu Giấy`) | **D** | `[ ]` Chưa tạo | `[Dán link]` |
-| 14 | `teamX_c10` | `frames/c10/` | Riêng · Vạch rõ (`Nguyễn Chí Thanh`) | **E** | `[ ]` Chưa tạo | `[Dán link]` |
+| STT | Tên Task trên CVAT local | Nguồn ảnh (`20` JPG) | Vai trò trong buổi | Trạng thái |
+| --- | --- | --- | --- | --- |
+| 1 | `{team}_c01_ann3` | `frames/c01/` | Overlap 1 · Giao lộ có đèn (`Hoàng Diệu`) | `[ ]` Chưa tạo |
+| 2 | `{team}_c02_ann3` | `frames/c02/` | Overlap 2 · Hẻm–vạch mờ (`Chùa Láng`) | `[ ]` Chưa tạo |
+| 3 | `{team}_c07` | `frames/c07/` | Riêng của C · Nhiều biển (`Bưởi`) | `[ ]` Chưa tạo |
+| 4 | `{team}_c08` | `frames/c08/` | Riêng của C · Hẻm–vạch mờ (`Thụy Khuê`) | `[ ]` Chưa tạo |
+| *(Tuỳ chọn T2)* | `{team}_c03` | `frames/c03/` | Chỉ tạo nếu cần mở xem pre-label `c03` ở Task 2 | `[ ]` Tuỳ chọn |
 
----
+### Lệnh chạy nhanh cho C (không cần gửi mật khẩu lên chat)
 
-## 3. Checklist cá nhân của C trước và đầu buổi học
+```powershell
+# 1. Kiểm tra thử schema & đủ 80 ảnh (không cần đăng nhập)
+python code/setup_cvat_c.py --dry-run --team teamA
 
-### Việc cần người dùng (vai C) tự thao tác trên tài khoản cá nhân
-- [ ] Điền tên thật 5 thành viên (`A–E`), mã nhóm (`teamX`), link Drive nhóm và link Project CVAT vào [group.md](group.md).
-- [ ] Đăng nhập được vào **Google Drive nhóm** và **Project CVAT của lớp**; xác nhận tài khoản có quyền tạo task.
-- [ ] Xem lại **slide Day 11** (hệ nhãn, QCVN 41, Phiếu QC 1) và **bài giảng Day 20**.
-- [ ] Lên giao diện web CVAT tạo đủ **14 task** theo bảng mục 2, kiểm ảnh đầu/cuối (`001`, `020`), gửi link cho từng thành viên và báo **A** đủ `10` clip / `14` task lúc `10:05`.
+# 2. Tạo Project + 4 task của C trên http://localhost:8080 (hỏi username/password trực tiếp trong terminal)
+python code/setup_cvat_c.py --team teamA --username <cvat_username>
 
-### Nhật ký ghi chú sẵn sàng cho T1–T3 của C
-- **T1 (10:05–10:20):** Mở frame khó nhất trên `teamX_c01_ann3` hoặc `teamX_c02_ann3` theo `guideline_v0.pdf` để tìm câu quy tắc có thể hiểu theo 2 cách (ví dụ: có gán `traffic_light` phụ ở phía xa hay không; tách/nối track vạch tim đường mờ dưới bóng cây khi bị xe che ở `c02`; đồng hồ đếm ngược gắn kèm hay tách khỏi `traffic_light` ở `c01`).
-- **T2 (10:20–10:35):** Trên bản pre-label gốc của `c03`, đếm đủ số **ID switch** qua 20 frame trước khi sửa và ghi **3 vị trí model bỏ sót** (gửi E viết [prelabel_report.md](prelabel_report.md)).
-- **T3 (10:35–11:05):** Gán `c01_ann3` → `c02_ann3` (ngồi tách A, B; không trao đổi đến T5; sửa ở keyframe + nội suy, ghi ≥ 2 chỗ đã sửa pre-label) → xuất `CVAT for video 1.1` (`cvat_export/v0/teamX_c01_ann3.xml`, `teamX_c02_ann3.xml`) → gán `c07`, `c08` (nếu trễ > 5′ thì bớt `c08` trước).
+# (Tuỳ chọn: thêm --include-c03 nếu muốn tạo thêm task c03 để soi pre-label Task 2)
+# (Sau khi gán xong Round 1 / Round 2, export tự động CVAT for video 1.1 XML:)
+python code/setup_cvat_c.py --team teamA --username <cvat_username> --export v0
+python code/setup_cvat_c.py --team teamA --username <cvat_username> --export v1
+```
