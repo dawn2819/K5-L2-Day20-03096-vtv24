@@ -1,0 +1,262 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>teamA_c03</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <overlap>0</overlap>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+    </task>
+  </meta>
+  <track id="0" label="drivable" source="file">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" points="0.00,545.00;0.00,719.00;1279.00,719.00;1279.00,562.00;1079.00,539.00;1033.00,581.00;978.00,568.00;962.00,516.00;432.00,492.00" z_order="0" />
+    <polygon frame="4" outside="0" occluded="0" keyframe="1" points="0.00,546.00;0.00,719.00;1279.00,719.00;1279.00,562.00;1145.00,547.00;1108.00,603.00;892.00,497.00;684.00,528.00;640.00,490.00;251.00,500.00" z_order="0" />
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" points="0.00,563.00;0.00,719.00;1279.00,719.00;1279.00,565.00;1193.00,632.00;1103.00,614.00;1073.00,548.00;962.00,505.00;815.00,501.00;760.00,537.00;732.00,498.00;668.00,538.00;616.00,492.00;252.00,501.00" z_order="0" />
+    <polygon frame="12" outside="0" occluded="0" keyframe="1" points="0.00,560.00;0.00,719.00;1279.00,719.00;1279.00,663.00;1153.00,638.00;1117.00,551.00;1025.00,511.00;849.00,506.00;824.00,561.00;782.00,556.00;768.00,506.00;735.00,559.00;627.00,554.00;614.00,502.00;113.00,522.00" z_order="0" />
+    <polygon frame="16" outside="0" occluded="0" keyframe="1" points="1279.00,657.00;1167.00,639.00;1151.00,562.00;1053.00,507.00;898.00,509.00;878.00,589.00;777.00,501.00;751.00,590.00;709.00,575.00;696.00,500.00;670.00,582.00;617.00,573.00;605.00,503.00;0.00,555.00;0.00,719.00;1279.00,719.00" z_order="0" />
+    <polygon frame="19" outside="0" occluded="0" keyframe="1" points="0.00,534.00;0.00,719.00;1279.00,719.00;1160.00,517.00;959.00,518.00;941.00,615.00;869.00,601.00;861.00,506.00;800.00,514.00;779.00,616.00;721.00,506.00;679.00,608.00;603.00,505.00" z_order="0" />
+  </track>
+  <track id="1" label="road_curb" source="file">
+    <polyline frame="12" outside="0" occluded="0" keyframe="1" points="1216.00,640.00;1121.00,604.00;1120.00,568.00;1041.00,532.00" z_order="0" />
+    <polyline frame="16" outside="0" occluded="0" keyframe="1" points="1170.00,639.00;1149.00,602.00;1152.00,566.00;1100.00,530.00" z_order="0" />
+    <polyline frame="19" outside="0" occluded="0" keyframe="1" points="1195.00,640.00;1181.00,605.00;1185.00,569.00;1144.00,534.00" z_order="0" />
+  </track>
+  <track id="2" label="traffic_light" source="file">
+    <box frame="0" outside="0" occluded="0" keyframe="1" xtl="617.99" ytl="410.37" xbr="624.03" ybr="422.64" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="617.60" ytl="403.69" xbr="624.39" ybr="420.51" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" xtl="616.77" ytl="403.26" xbr="623.08" ybr="417.98" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" xtl="613.95" ytl="403.55" xbr="621.17" ybr="419.85" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" xtl="613.05" ytl="401.38" xbr="619.60" ybr="418.15" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="613.07" ytl="399.31" xbr="619.64" ybr="416.90" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_light" source="file">
+    <box frame="0" outside="0" occluded="0" keyframe="1" xtl="840.38" ytl="314.22" xbr="851.33" ybr="335.48" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="884.50" ytl="282.21" xbr="900.41" ybr="317.68" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" xtl="949.67" ytl="237.39" xbr="967.83" ybr="282.46" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" xtl="1020.94" ytl="185.67" xbr="1045.19" ybr="243.89" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" xtl="1110.44" ytl="117.90" xbr="1142.32" ybr="191.58" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="1191.11" ytl="59.52" xbr="1233.08" ybr="144.91" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="4" label="traffic_light" source="file">
+    <box frame="0" outside="0" occluded="0" keyframe="1" xtl="919.36" ytl="408.73" xbr="932.01" ybr="441.33" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="3" outside="0" occluded="1" keyframe="1" xtl="964.85" ytl="397.15" xbr="978.80" ybr="422.33" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="981.56" ytl="390.47" xbr="995.43" ybr="411.27" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="1" keyframe="1" xtl="987.61" ytl="388.10" xbr="1003.50" ybr="410.53" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="6" outside="0" occluded="1" keyframe="1" xtl="993.66" ytl="385.72" xbr="1011.57" ybr="409.80" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" xtl="1005.78" ytl="383.07" xbr="1025.15" ybr="409.70" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="9" outside="1" occluded="0" keyframe="1" xtl="1005.78" ytl="383.07" xbr="1025.15" ybr="409.70" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="5" label="traffic_light" source="file">
+    <box frame="0" outside="0" occluded="0" keyframe="1" xtl="809.40" ytl="323.24" xbr="825.20" ybr="336.17" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="849.51" ytl="293.10" xbr="866.82" ybr="306.81" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" xtl="861.04" ytl="284.37" xbr="880.21" ybr="299.28" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="6" outside="1" occluded="0" keyframe="1" xtl="861.04" ytl="284.37" xbr="880.21" ybr="299.28" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="6" label="traffic_light" source="file">
+    <box frame="1" outside="0" occluded="0" keyframe="1" xtl="960.70" ytl="394.57" xbr="969.32" ybr="415.93" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="1" keyframe="1" xtl="963.13" ytl="397.80" xbr="974.62" ybr="423.93" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="0" keyframe="1" xtl="1003.85" ytl="391.79" xbr="1016.73" ybr="406.99" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" xtl="1061.34" ytl="375.94" xbr="1071.92" ybr="402.55" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="10" outside="1" occluded="0" keyframe="1" xtl="1061.34" ytl="375.94" xbr="1071.92" ybr="402.55" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="7" label="traffic_light" source="file">
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="585.76" ytl="439.06" xbr="594.58" ybr="458.86" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="1" keyframe="1" xtl="606.87" ytl="422.48" xbr="615.53" ybr="436.43" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" xtl="627.28" ytl="405.30" xbr="636.58" ybr="413.71" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="1" keyframe="1" xtl="626.22" ytl="406.33" xbr="635.02" ybr="414.51" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" xtl="625.17" ytl="403.87" xbr="634.34" ybr="412.81" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="1" keyframe="1" xtl="625.31" ytl="403.25" xbr="634.45" ybr="411.94" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="625.73" ytl="402.79" xbr="634.37" ybr="411.30" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="8" label="traffic_light" source="file">
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="886.67" ytl="281.43" xbr="900.54" ybr="297.18" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="5" outside="0" occluded="1" keyframe="1" xtl="880.83" ytl="277.20" xbr="897.23" ybr="293.49" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" xtl="902.37" ytl="249.82" xbr="925.76" ybr="267.73" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" xtl="961.54" ytl="201.46" xbr="993.96" ybr="225.98" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" xtl="1037.02" ytl="137.65" xbr="1079.02" ybr="172.06" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="1104.62" ytl="82.90" xbr="1156.44" ybr="125.01" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="10" label="traffic_light" source="file">
+    <box frame="9" outside="0" occluded="0" keyframe="1" xtl="1094.21" ytl="375.72" xbr="1116.85" ybr="426.34" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="1" keyframe="1" xtl="1162.38" ytl="374.14" xbr="1183.49" ybr="422.42" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="13" outside="0" occluded="0" keyframe="1" xtl="1199.26" ytl="358.44" xbr="1232.77" ybr="419.67" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="15" outside="0" occluded="0" keyframe="1" xtl="1247.57" ytl="343.54" xbr="1280.00" ybr="415.79" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="1" occluded="0" keyframe="1" xtl="1247.57" ytl="343.54" xbr="1280.00" ybr="415.79" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="11" label="traffic_light" source="file">
+    <box frame="10" outside="0" occluded="0" keyframe="1" xtl="1148.29" ytl="387.12" xbr="1162.77" ybr="425.06" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="13" outside="0" occluded="1" keyframe="1" xtl="1204.67" ytl="357.11" xbr="1227.29" ybr="402.95" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="14" outside="0" occluded="1" keyframe="1" xtl="1237.01" ytl="350.18" xbr="1253.65" ybr="384.02" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="15" outside="0" occluded="0" keyframe="1" xtl="1269.34" ytl="343.24" xbr="1280.00" ybr="365.08" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="1" occluded="0" keyframe="1" xtl="1269.34" ytl="343.24" xbr="1280.00" ybr="365.08" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="13" label="traffic_light" source="file">
+    <box frame="15" outside="0" occluded="0" keyframe="1" xtl="257.82" ytl="454.44" xbr="267.13" ybr="470.37" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="1" keyframe="1" xtl="252.00" ytl="454.38" xbr="261.44" ybr="470.33" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="1" keyframe="1" xtl="246.18" ytl="454.32" xbr="255.75" ybr="470.29" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="18" outside="0" occluded="0" keyframe="1" xtl="240.36" ytl="454.26" xbr="250.06" ybr="470.25" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+    <box frame="19" outside="1" occluded="0" keyframe="1" xtl="240.36" ytl="454.26" xbr="250.06" ybr="470.25" z_order="0">
+      <attribute name="color">do</attribute>
+    </box>
+  </track>
+  <track id="15" label="traffic_sign" source="file">
+    <box frame="0" outside="0" occluded="0" keyframe="1" xtl="220.20" ytl="361.19" xbr="241.76" ybr="374.47" z_order="0">
+      <attribute name="group">phu</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" xtl="129.69" ytl="337.86" xbr="157.91" ybr="354.32" z_order="0">
+      <attribute name="group">phu</attribute>
+    </box>
+    <box frame="7" outside="0" occluded="0" keyframe="1" xtl="33.73" ytl="313.68" xbr="67.32" ybr="331.53" z_order="0">
+      <attribute name="group">phu</attribute>
+    </box>
+    <box frame="8" outside="1" occluded="0" keyframe="1" xtl="33.73" ytl="313.68" xbr="67.32" ybr="331.53" z_order="0">
+      <attribute name="group">phu</attribute>
+    </box>
+  </track>
+  <track id="17" label="traffic_sign" source="file">
+    <box frame="5" outside="0" occluded="0" keyframe="1" xtl="970.53" ytl="427.47" xbr="993.79" ybr="440.72" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="9" outside="0" occluded="0" keyframe="1" xtl="1031.97" ytl="423.16" xbr="1057.93" ybr="437.61" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="13" outside="0" occluded="0" keyframe="1" xtl="1093.51" ytl="420.37" xbr="1123.34" ybr="436.79" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="0" keyframe="1" xtl="1163.08" ytl="413.03" xbr="1196.52" ybr="432.19" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="1199.41" ytl="409.72" xbr="1235.59" ybr="429.82" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+  </track>
+  <track id="19" label="traffic_sign" source="file">
+    <box frame="7" outside="0" occluded="0" keyframe="1" xtl="998.18" ytl="412.03" xbr="1012.73" ybr="424.54" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="11" outside="0" occluded="0" keyframe="1" xtl="1058.21" ytl="406.34" xbr="1077.05" ybr="421.08" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="15" outside="0" occluded="0" keyframe="1" xtl="1122.45" ytl="398.45" xbr="1148.05" ybr="416.10" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" xtl="1194.46" ytl="388.99" xbr="1224.10" ybr="410.68" z_order="0">
+      <attribute name="group">chi_dan</attribute>
+    </box>
+  </track>
+</annotations>

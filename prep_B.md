@@ -1,0 +1,107 @@
+# Hồ sơ khởi động & tác nghiệp vai B (`prep_B.md`)
+
+- **Vai trò:** `B` — Nhóm `vtv24` (tiền tố ảnh/XML hiện dùng: `teamA`)
+  - **Round 1 (T0–T5):** **Annotator 2** — kiểm pre-label `c03` (T2, track `0..4`), gán độc lập `c01_ann2`, `c02_ann2` (overlap) rồi `c05`, `c06` (riêng của B) — tổng `80` frame Round 1.
+  - **Round 2 (Task 6):** **Guideline owner** — kiểm `QCD-25..27` (`code/check_dataset.py`), đối chiếu `team-gold` (`code/iaa_video.py --gold`), rà `qc2_sheet.csv` (≥ 60 nhãn không trùng) và chốt memo 5 dòng trong [decision.md](decision.md).
+  - **Task 7:** **Slide 5** (Quyết định + bài học) trong [present_template.md](present_template.md) / [present_template.html](present_template.html).
+- **Đối chiếu:** [plan_B.md](plan_B.md) · [guideline_v0.md](guideline_v0.md) · [guideline_v0.pdf](guideline_v0.pdf) · [cvat_labels.json](cvat_labels.json) · [prelabel_report.md](prelabel_report.md)
+- **Trạng thái phối hợp A & E:** Việc báo A và E (nguồn video hiện tại, mốc cắt `sources.csv`, bộ nhãn `cvat_labels.json`, guideline v0) **đã thực hiện**.
+
+---
+
+## 1. Kết quả kiểm tra điểm khởi đầu của B
+
+- **Dữ liệu (`python code/check_dataset.py`):**
+  - `10` clip × `20` JPG = `200` frame (`1280×720` ngang), `200` hash SHA-256 duy nhất, tiền tố `teamA`.
+  - Phân bố `sources.csv`: `giao lộ có đèn: 2` (`c01, c03`), `vạch rõ: 3` (`c04, c05, c10`), `hẻm/vạch mờ: 2` (`c02, c08`), `nhiều biển: 3` (`c06, c07, c09`); overlap: `c01, c02`.
+  - Cảnh báo duy nhất từ script: `only 1 unique source video(s) across 10 clips` (cùng video YouTube `-dmbiBVPVZg`, `CC BY` — đã báo A/E; ghi nhận hướng xử lý của coach khi chốt `decision.md`).
+- **Kiểm tra `c07` (*Bưởi, Hà Nội*) theo lưu ý của C:**
+  - Qua kiểm tra trực quan `frames/c07/teamA_c07_001.jpg`, `010.jpg`, `020.jpg`: xe buýt `MINH TÂN` (`51B-013.39`) che giữa đường, nhưng phía lề phải vẫn thấy `2` biển (`trạm xe buýt` và biển cảnh báo tam giác vàng khuất tán cây ở `f010–f020`). Giữ `c07` là `nhiều biển` thì nhóm có `3` clip; kể cả khi đổi phân loại `c07` thì nhóm vẫn còn `c06` và `c09` (`2` clip `nhiều biển`, đạt ngưỡng `>= 2`).
+- **Hiện trạng thư mục nộp & mẫu phiếu:**
+  - `cvat_export/v0/`: hiện có `5` XML (`teamA_c01_ann3.xml`, `teamA_c02_ann3.xml`, `teamA_c07.xml`, `teamA_c08.xml` của C; `teamA_c10_ann5.xml` của E). Chưa có XML của B (`teamA_c01_ann2.xml`, `teamA_c02_ann2.xml`, `teamA_c05_ann2.xml`, `teamA_c06_ann2.xml`).
+  - `qc2_sheet.csv`: mới có 1 hàng tiêu đề.
+  - `group.md`: hàng **B** hiện vẫn ghi `[Điền tên thật]` — B cần điền họ tên thật trước khi trình bày/nộp.
+
+---
+
+## 2. Pre-label đã lấy từ nhánh A & quy đổi sang `cvat_labels.json`
+
+Từ nhánh `origin/feat/role-a-prelabel-and-code`, đã trích nguyên bản gốc (để C đếm ID switch trước sửa và đối chiếu `prelabel_eval.py`) và tạo bản tương thích `cvat_labels.json` bằng [code/convert_prelabel_cvat.py](code/convert_prelabel_cvat.py) (sắp xếp `<track>` theo `id` tăng dần để khớp thứ tự `0, 1, 2, 3, 4` khi nạp lên CVAT):
+
+| Clip | Bản gốc từ nhánh A (giữ nguyên cho C) | Bản tương thích `cvat_labels.json` (nạp vào CVAT) | Số track | Ghi chú rà khi mở CVAT |
+| --- | --- | --- | ---: | --- |
+| `c03` (T2) | `prelabel_out/vtv24_c03_prelabel.xml` | `prelabel_out/teamA_c03_prelabel_cvat.xml` | 15 | Kiểm 5 track đầu (`id=0..4`); track `#8` là đồng hồ đếm ngược; track `#15` (`other→phu`) cần xác nhận/xoá; thiếu `lane` và biển cấm rẽ trái `f00–f04`. |
+| `c01` (T3) | `prelabel_out/vtv24_c01_prelabel.xml` | `prelabel_out/teamA_c01_prelabel_cvat.xml` | 14 | Track `#9`, `#12` (`other→phu`, trong đó `#12` là hộp đếm ngược); kéo `drivable` qua đuôi xe KIA bạc; vẽ thêm `lane`. |
+| `c02` (T3) | `prelabel_out/vtv24_c02_prelabel.xml` | `prelabel_out/teamA_c02_prelabel_cvat.xml` | 3 | Chỉ có `drivable` + `2` `road_curb`; gán tay bổ sung `lane` và biển nếu đạt `>= 8 px`. |
+| `c05`, `c06` | *(chưa có pre-label từ A)* | *(gán tay từ keyframe + nội suy CVAT)* | — | Làm sau khi xuất xong `c01_ann2` và `c02_ann2`. |
+
+**Bảng quy đổi thuộc tính đã dùng (từ `configs/road_v2_video_labels.json` → `cvat_labels.json`):**
+
+- `drivable`: bỏ thuộc tính `area_type` (`cvat_labels.json` không có thuộc tính cho lớp này).
+- `road_curb`: giữ nguyên (không có thuộc tính).
+- `traffic_light`: bỏ `type`, `facing`, `edge_zone`; quy `color`: `red → do`, `yellow → vang`, `green → xanh`, `off → tat`, `unknown → khong_ro`.
+- `traffic_sign`: bỏ `facing`, `edge_zone`; quy `group`: `prohibitory → cam`, `warning → nguy_hiem`, `mandatory → hieu_lenh`, `information → chi_dan`, `supplementary → phu`, `other → phu` *(đã đánh dấu các track `#15` ở `c03` và `#9, #12` ở `c01` để B rà tay)*.
+- `lane` *(dự phòng)*: `type`: `dashed / double_dashed / other → dut`, `solid / double_solid / solid_dashed → lien`; `color`: `white / other → trang`, `yellow → vang`.
+
+---
+
+## 3. Lệnh khởi động trên CVAT local (`http://localhost:8080`)
+
+Script của B: [code/setup_cvat_b.py](code/setup_cvat_b.py) (tự kiểm tra task có sẵn từ C và **không ghi đè** task đã có nhãn đang làm).
+
+```powershell
+# 1. Kiểm tra dry-run cấu hình, 100 ảnh của B (c01, c02, c05, c06, c03) và file pre-label
+python code/setup_cvat_b.py --include-c03 --dry-run
+
+# 2. Kiểm tra trên CVAT local xem C đã tạo task nào và task nào đang có nhãn dở
+python code/setup_cvat_b.py --include-c03 --status --username <cvat_username>
+
+# 3. Tạo task còn thiếu và nạp pre-label tương thích (chỉ nạp vào task đang rỗng)
+python code/setup_cvat_b.py --include-c03 --import-prelabel --username <cvat_username>
+
+# (Hoặc chỉ tạo & nạp riêng task c03 cho bước T2 trước:)
+python code/setup_cvat_b.py --clips c03 --import-prelabel --username <cvat_username>
+
+# 4. Sau khi gán xong Round 1 (c01_ann2, c02_ann2, c05, c06), export ra cvat_export/v0/
+python code/setup_cvat_b.py --export v0 --username <cvat_username>
+
+# 5. Tự kiểm lỗi QCV-21..24 trước khi gửi D/E
+python code/check_tracks.py cvat_export/v0/teamA_c01_ann2.xml cvat_export/v0/teamA_c02_ann2.xml cvat_export/v0/teamA_c05_ann2.xml cvat_export/v0/teamA_c06_ann2.xml
+```
+
+---
+
+## 4. Kết quả gán nhãn bằng tool + kiểm tra & sửa thủ công cho B (`code/prelabel_b.py` + `code/refine_b.py`)
+
+Đã chạy tool offline (`YOLOP + YOLOv8n`) qua [code/prelabel_b.py](code/prelabel_b.py) (`prelabel_out/tool_b/`), đối chiếu trực quan từng clip trên lưới tọa độ và sửa toàn bộ lỗi/thiếu sót qua [code/refine_b.py](code/refine_b.py) với nội suy PCHIP mượt. Kiểm tra tự động bằng [code/check_tracks.py](code/check_tracks.py): **0 lỗi (`[QC PASSED: 0 issues across all exported XMLs]`)** trên cả 5 file.
+
+| Clip | File XML đã xuất & kiểm tra | Số track | Những chỗ tool sai/thiếu đã được sửa lại |
+| --- | --- | ---: | --- |
+| `c01_ann2` | [teamA_c01_ann2.xml](cvat_export/v0/teamA_c01_ann2.xml) | 10 | Kéo `drivable` phủ qua đuôi KIA bạc (`occluded=1`), bổ sung `lane` phải (`dut/trang`, `occluded=1` f09..19), tách 2 track đèn (`xanh`, đóng `outside=1` f12 cho đèn phụ), giữ đủ `5` track `traffic_sign` (`hieu_lenh` + `cam`), loại bỏ banner quảng cáo & hộp đếm ngược. |
+| `c02_ann2` | [teamA_c02_ann2.xml](cvat_export/v0/teamA_c02_ann2.xml) | 4 | Xoá chữ V khoét quanh xe máy ở `drivable` và loại phần đỗ xe máy sát lề phải; sửa lại `road_curb` trái/phải bám đúng mép rãnh vỉa hè; sửa `lane` vạch đứt trắng mờ giữa đường (`type=dut`, `color=trang`) thay cho 17 đoạn gãy của tool. |
+| `c05_ann2` | [teamA_c05_ann2.xml](cvat_export/v0/teamA_c05_ann2.xml) | 8 | Khôi phục nửa trái `drivable` bị `YOLOP` cắt mất; tách đúng `2` `road_curb` trái/phải + `2` `lane` trắng đứt (`f00..f11`, đóng `outside=1` f12); thêm `crosswalk` (`f08..f17`, đóng `outside=1` f18) và `2` biển bên phải (`chi_dan` + `cam`) mà tool bỏ sót 100%. |
+| `c06_ann2` | [teamA_c06_ann2.xml](cvat_export/v0/teamA_c06_ann2.xml) | 13 | Khôi phục `road_curb` dải phân cách vàng-đen trái, `2` `lane` trắng đứt, `4` `traffic_sign` (biển cấm rẽ trái/quay đầu đóng `outside=1` f08, biển cầu vượt, biển cấm xa, biển chỉ dẫn phải đóng `outside=1` f13), và `5` `traffic_light` (`xanh`, `tat`, `2` đèn `do` xa, `1` đèn `do` cạnh xe tải `f17..19`) — không gắn hộp đếm ngược. |
+| `c03` *(T2)* | [teamA_c03_edited_b.xml](prelabel_out/teamA_c03_edited_b.xml) | 9 | Giữ `2` (`#2` đèn xa, `#19` biển chỉ dẫn), sửa `3` (`#0` `drivable` lấp lỗ quanh 3 xe máy, `#17`, `#3`), bổ sung `road_curb` phải đủ `f00..19`, nối thông `#4` đến `f15` (`outside=1` f16), thêm vạch vàng kép tim đường (`#20`, `lien/vang`) và biển cấm rẽ trái (`#21`, `f00..01`, `outside=1` f02), xoá các track nhiễu/đếm ngược. |
+
+*(Ảnh preview đối chiếu đã lưu tại `prelabel_out/tool_b/refined_preview_c01.jpg`, `c02.jpg`, `c03.jpg`, `c05.jpg`, `c06.jpg`.)*
+
+### T2 · Kiểm 5 track đầu của `c03` (ID gốc `0, 1, 2, 3, 4` — gửi E)
+
+| ID gốc | Lớp | Frame trong XML gốc | Kết quả (`giữ / sửa / xoá`) | Chi tiết kiểm tra & thao tác của B |
+| ---: | --- | --- | --- | --- |
+| `0` | `drivable` | `f00..f19` (`6` kf) | **Sửa** | SAM2 khoét lõm quanh 3 xe máy đứng chờ đèn đỏ (`f08..f19`); kéo thẳng cạnh trên phủ qua xe máy (`occluded=1`). |
+| `1` | `road_curb` | `f12..f19` (`3` kf) | **Sửa** | Thiếu hẳn `f00..f11` và đoạn `f12..f19` bám lệch theo bánh xe máy; vẽ lại đủ `f00..f19` bám mép bó vỉa phải từ gần ra xa. |
+| `2` | `traffic_light` | `f00..f19` (`6` kf, `do`) | **Giữ** | Box khớp sát cụm đèn đỏ xa bên trái xuyên suốt `f00..f19`, màu `do` ổn định (lưu ý `prelabel_eval` trên bản đã sửa đạt `IoU=0.964` → `accept`). |
+| `3` | `traffic_light` | `f00..f19` (`6` kf, `do`) | **Giữ / sửa nhẹ** | Theo sát cụm đèn đỏ trên cao bên phải `f00..f19`, không đổi ID; giữ nguyên làm khung, chỉnh nhẹ viền keyframe nếu cần. |
+| `4` | `traffic_light` | `f00..f09` (`7` kf, `do`) | **Sửa** | Đèn gắn cột bên phải vẫn còn rõ tới `f15` (`outside=1` tại `f16`) nhưng bị pre-label đóng sớm ở `f09` và dính `QCV-23` accel `12.1px` tại `f05`; nối thông `f00..f15`. |
+
+- **Dòng tổng gửi E (5 track đầu):** Đã kiểm `5` track máy (`id=0..4`), giữ `2` (`#2`, `#3` — hoặc `1` giữ `#2`, `4` sửa nếu tính chỉnh viền `#3`), sửa `3` (`#0`, `#1`, `#4`), xoá `0` *(đồng hồ đếm ngược `#8` nằm ở nhóm `6–10` của D)*. Đã thêm `2` track máy bỏ sót chính (`#20` `lane` `lien/vang` từ `f00`, `#21` `traffic_sign` `cam` từ `f00..f01`, `outside=1` `f02`).
+
+### T3 · Ghi nhận `>= 2` chỗ B thực sự sửa pre-label (đối chiếu báo cáo nhóm)
+
+| Clip | Track ID | Frame | Trước khi sửa (pre-label) | Sau khi B sửa |
+| --- | --- | --- | --- | --- |
+| `c01_ann2` | `drivable` (`#0`) | `f00..f19` | Khoét lõm quanh đuôi xe KIA bạc & xe máy | Kéo thẳng polygon phủ mặt đường qua xe bị che (`occluded=1`) |
+| `c01_ann2` | `lane` (`#2`), `traffic_sign` (`#9`) | `f00..f19` | Bỏ sót hoàn toàn `lane` (`0` track); `#12` gán nhầm hộp đếm ngược `21` là biển | Vẽ bổ sung `lane` (`dut/trang`, `occluded=1` `f09..19`), xoá `#12` đếm ngược & banner nhiễu `#9` |
+| `c02_ann2` | `drivable` (`#0`), `lane` (`#1`) | `f00..f19` | Khoét chữ V quanh xe máy giữa đường & lấy vào hàng xe máy đỗ lề phải; thiếu `lane` | Phủ mượt qua xe máy đi thẳng, trừ vùng xe máy đỗ sát lề; vẽ thêm `lane` trắng đứt mờ |
+| `c02_ann2` | `road_curb` (`#2, #3`) | `f00..f19` | `tool` bám lệch lên vỉa hè / cắt đứt nhiều mảnh | Kéo 2 polyline mượt từ gần ra xa bám đúng mép rãnh bó vỉa (`occluded=1` khi bị xe che) |

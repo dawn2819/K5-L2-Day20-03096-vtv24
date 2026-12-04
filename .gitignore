@@ -15,3 +15,7 @@ Lab_Day_20.html
 # Python cache
 __pycache__/
 *.pyc
+
+# Preview pre-label (giu cuc bo, tranh lo bien so/mat nguoi)
+prelabel_out/*.jpg
+prelabel_out/**/*.jpg
